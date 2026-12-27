@@ -1,0 +1,17 @@
+# Dependencias: se instalan con npm install
+node_modules/
+
+# Se rearman con sus comandos (npm run excel, csv, enlaces)
+dist/*.xlsx
+dist/csv/
+dist/enlaces.csv
+
+# Candidatos de la semana: se rearman con npm run actualizar
+data/pendientes.json
+
+# Claves: este proyecto no usa ninguna
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
