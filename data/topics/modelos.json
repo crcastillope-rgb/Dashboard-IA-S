@@ -178,6 +178,7 @@
   "kpis": [
     {
       "titulo": "modelos",
+      "uno": "modelo",
       "regla": "count"
     },
     {
@@ -189,6 +190,7 @@
     },
     {
       "titulo": "se pueden descargar",
+      "uno": "se puede descargar",
       "regla": "count",
       "donde": {
         "acceso": "Pesos abiertos"

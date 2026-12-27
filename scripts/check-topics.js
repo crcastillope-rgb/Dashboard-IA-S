@@ -63,6 +63,11 @@ export function revisarTopico(topico) {
     if (v.medida?.startsWith('sum:')) existe(v.medida.slice(4), d);
     if (v.tarjeta) for (const c of [v.tarjeta.titulo, v.tarjeta.subtitulo, v.tarjeta.valor, v.tarjeta.badge, ...(v.tarjeta.lineas || []), ...(v.tarjeta.enlaces || [])]) existe(c, `${d}.tarjeta`);
   }
+  for (const [k, { vence, tonos }] of Object.entries(topico.campos || {})) {
+    if (!vence) continue;
+    existe(vence.fecha, `campos.${k}.vence`);
+    if (tonos) for (const v of [vence.de, vence.a]) if (!tonos[v]) errores.push(`campos.${k}.vence: el valor «${v}» no tiene tono`);
+  }
   const estados = Object.entries(topico.campos || {}).filter(([k, c]) => c.tipo === 'estado' && columnas.has(k));
   if (estados.length > 1) errores.push(`tiene ${estados.length} columnas de tipo «estado» (${estados.map(([k]) => k).join(', ')}): solo puede haber una`);
   for (const [k, c] of estados) for (const v of new Set(topico.datos.map((r) => r[k]).filter((x) => !vacio(x)))) if (c.tonos && !c.tonos[v]) errores.push(`${k}: el valor «${v}» no tiene tono`);

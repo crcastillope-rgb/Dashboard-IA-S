@@ -4,10 +4,10 @@ import { useMemo } from 'preact/hooks';
 import type { Cambio, Registro, Valor } from '../nucleo/tipos.ts';
 import { claveRegistro } from '../nucleo/buscar.ts';
 import { relacionados } from '../nucleo/entidades.ts';
-import { partesFicha, resumen } from '../nucleo/ficha.ts';
+import { avisoVencido, partesFicha, resumen } from '../nucleo/ficha.ts';
 import type { Dato } from '../nucleo/ficha.ts';
 import { fuentesDe } from '../nucleo/fuentes.ts';
-import { nombreFila, origen } from '../nucleo/tema.ts';
+import { cambioSolo, nombreFila, origen } from '../nucleo/tema.ts';
 import { comparar } from '../nucleo/texto.ts';
 import { fmtFechaLarga, vacio } from '../nucleo/util.ts';
 import { catalogo, indice, registroPorClave } from '../datos.ts';
@@ -113,6 +113,7 @@ export function Ficha({ r: pedido, idTitulo, conTema = false, propia = null }: P
   const otros = useMemo(() => relacionados(indice, t, f, 6), [t, f]);
   const guardado = estaGuardado(r);
   const cambio = (f.cambios as Cambio | undefined) || null;
+  const vencio = cambioSolo(f);
   // Lo confirmado y lo filtrado van en listas distintas.
   const firmes = otros.filter((o) => !o.t.sinConfirmar);
   const dudosos = otros.filter((o) => o.t.sinConfirmar);
@@ -209,6 +210,11 @@ export function Ficha({ r: pedido, idTitulo, conTema = false, propia = null }: P
       )}
 
       <div class="grupo">
+        {vencio && (
+          <Renglon titulo="Ojo con la fecha">
+            <p>{avisoVencido(vencio)}</p>
+          </Renglon>
+        )}
         {cambio && (
           <Renglon titulo={`Qué cambió el ${fmtFechaLarga(cambio.fecha)}`}>
             <Cambios r={r} cambio={cambio} />

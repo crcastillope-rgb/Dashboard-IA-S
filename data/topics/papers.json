@@ -109,10 +109,12 @@
   "kpis": [
     {
       "titulo": "estudios",
+      "uno": "estudio",
       "regla": "count"
     },
     {
       "titulo": "revisados por pares",
+      "uno": "revisado por pares",
       "regla": "count",
       "donde": {
         "revision": "Revisado por pares"

@@ -99,10 +99,12 @@
   "kpis": [
     {
       "titulo": "fechas",
+      "uno": "fecha",
       "regla": "count"
     },
     {
       "titulo": "apagados o precios",
+      "uno": "apagado o precio",
       "regla": "count",
       "donde": {
         "tipo": "Apagado o precio"
@@ -110,6 +112,7 @@
     },
     {
       "titulo": "leyes o juicios",
+      "uno": "ley o juicio",
       "regla": "count",
       "donde": {
         "tipo": "Ley o juicio"

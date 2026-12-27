@@ -20,7 +20,7 @@ export const ICONOS_TEMA = [
 export type IconoTema = (typeof ICONOS_TEMA)[number];
 
 /** Columnas que agregan las actualizaciones; no se muestran como columnas normales. */
-export const INTERNOS = new Set(['nuevo', 'fecha_detectado', 'fecha_actualizado', 'cambios', '__i']);
+export const INTERNOS = new Set(['nuevo', 'fecha_detectado', 'fecha_actualizado', 'cambios', 'fecha_tentativa', '__i']);
 
 type Crudo = Record<string, unknown>;
 export const esObjeto = (v: unknown): v is Crudo => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -113,6 +113,27 @@ function normalizarPanel(p: unknown): Panel | null {
   const x = { hoy: unir(texto(p.hoy)), disputa: unir(texto(p.disputa)), importa: unir(texto(p.importa)) };
   return x.hoy && x.disputa && x.importa ? x : null;
 }
+
+/**
+ * Lo que cambia solo cuando llega su fecha: el modelo que «se apaga» ya se apagó y la ley aprobada ya rige.
+ * Así la página no dice algo viejo entre una actualización y la siguiente. Los archivos de datos no se tocan, y la
+ * ficha avisa que hay que confirmarlo. Con «fecha_tentativa» no cambia: el día anunciado todavía puede moverse.
+ */
+export function ponerAlDia(t: Tema, hoy: string): void {
+  for (const [campo, { vence }] of Object.entries(t.campos)) {
+    if (!vence) continue;
+    for (const f of t.filas) {
+      const dia = f[vence.fecha];
+      if (f[campo] !== vence.de || f.fecha_tentativa === true || !esFechaIso(dia)) continue;
+      if (vence.mismo_dia ? hoy < dia : hoy <= dia) continue;
+      f[campo] = vence.a;
+      vencidos.set(f, dia);
+    }
+  }
+}
+const vencidos = new WeakMap<Fila, string>();
+/** La fecha que hizo cambiar solo a este registro, si pasó. */
+export const cambioSolo = (f: Fila): string | null => vencidos.get(f) || null;
 
 /** Título de una noticia en una lista de novedades. El nombre de un modelo, solo, no dice qué pasó. */
 export function tituloNoticia(t: Tema, f: Fila): string {

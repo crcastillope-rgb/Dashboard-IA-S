@@ -2,6 +2,8 @@
 
 Modelos, código y chips: noticias de inteligencia artificial con su fecha, su fuente y por qué importan. La página se arma con los archivos de `data/` y queda en un solo archivo HTML, que se abre con doble clic y sin internet.
 
+**Verla:** [crcastillope-rgb.github.io/Dashboard-IA-S](https://crcastillope-rgb.github.io/Dashboard-IA-S/). Para tenerla sin internet, descarga `dist/IA_al_dia.html` y ábrelo con doble clic.
+
 > **El archivo no se actualiza solo.** Muestra los datos del día en que se armó. Esta edición es del 27 de diciembre de 2026. Más abajo está [cómo ponerlo al día](#cómo-se-mantiene-al-día).
 
 Para agregar noticias no hay que tocar código: basta con editar los archivos de `data/topics/`.
@@ -26,6 +28,15 @@ No necesitas ninguna cuenta ni clave.
 | `npm run types` | Revisa que el código no tenga errores de tipos. |
 | `npm run excel` | Crea `dist/IA_al_dia.xlsx`, con una hoja por tema. |
 | `npm run csv` | Crea un CSV por tema en `dist/csv/`. Para algunos: `npm run csv -- modelos leyes`. |
+
+## Publicar los cambios
+
+La página pública sale de la rama `main`, con GitHub Pages. Para ponerla al día:
+
+1. Corre `npm run build`.
+2. Sube a GitHub lo que cambió, también `dist/IA_al_dia.html`.
+
+La versión nueva aparece en un par de minutos. `index.html` solo lleva a ese archivo: no hay que tocarlo. No subas la carpeta `node_modules`.
 
 ## Cómo se usa la página
 
@@ -150,7 +161,7 @@ Las partes de un tema (todas opcionales menos `datos`):
 | `actualizado` | El día en que se revisaron los datos. |
 | `campos` | Nombre visible y tipo de cada columna: `texto`, `categoria`, `estado` (con colores en `tonos`), `numero`, `fecha` (AAAA-MM-DD), `url`, `urls`, `enlace` (una descarga o una licencia) y `registro` (apunta a otro: `tema.id`). |
 | `filtros` | Columnas con filtro. Con `"global": "empresa"` (o `area`, `fecha`, `certeza`) la columna queda conectada a los filtros de arriba. |
-| `kpis` | Cifras del comienzo: `count`, `sum`, `unique`, `max` o `min`. Con `donde` cuentas solo algunos registros. |
+| `kpis` | Cifras del comienzo: `count`, `sum`, `unique`, `max` o `min`. Con `donde` cuentas solo algunos registros. `uno` es el nombre cuando hay uno solo. |
 | `visuales` | Gráficos: `bar`, `horizontal-bar`, `donut`, `timeline`, `table` o `cards`. `span` es el ancho, de 1 a 12. |
 | `panel` | Tres textos para quien llega sin contexto: `hoy`, `disputa` e `importa`. |
 | `deriva` | El tema muestra registros de otro. Así funciona «Modelos abiertos». |
@@ -158,6 +169,14 @@ Las partes de un tema (todas opcionales menos `datos`):
 | `datos` | Los registros. |
 
 En una columna, `"destacado": true` la muestra en amarillo, `"opcional": true` permite que falte sin decir «Sin dato» y `"derivado": true` la usa solo para ordenar.
+
+Con `vence`, un valor cambia solo cuando llega su fecha. Así un modelo que «Se apaga» el 14 de enero dice «Ya se apagó» desde el 15, aunque nadie haya actualizado la página:
+
+```json
+"vence": { "fecha": "fecha_efectiva", "de": "Se apaga", "a": "Ya se apagó" }
+```
+
+El archivo de datos no se toca, y la ficha avisa que falta confirmarlo. Si el día anunciado puede moverse, pon `"fecha_tentativa": true` en el registro y no cambia.
 
 Un registro nuevo lleva `"nuevo": true` y `fecha_detectado`. La etiqueta «Nuevo» dura 7 días desde que pasó el hecho.
 
@@ -181,9 +200,10 @@ src/estilos/          colores, letra y diseño
 tests/                pruebas de las reglas, de los datos y de la actualización
 scripts/              revisión, exportación, actualización, enlaces, Excel y CSV
 dist/                 lo que se exporta
+index.html            la entrada de la página pública: lleva a dist/IA_al_dia.html
 DESIGN.md             las reglas de diseño: léelas antes de cambiar algo que se vea
 ```
 
 Está escrito en TypeScript con [Preact](https://preactjs.com) y se arma con [Vite](https://vite.dev). El archivo exportado trae un candado de seguridad que le impide cargar o enviar cualquier cosa por internet; solo se abren afuera los enlaces a las fuentes, cuando los tocas.
 
-El diseño y el motor vienen del dashboard de minería y túneles. Letra: [Archivo](https://fonts.google.com/specimen/Archivo), de Omnibus-Type (licencia SIL OFL, incluida en `src/recursos/`). Íconos: [Lucide](https://lucide.dev) (licencia ISC). Rankings de Arena: conjunto [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0). Índice de Epoch: [Epoch AI](https://epoch.ai/eci) (CC BY).
+El diseño y el motor vienen del dashboard de minería y túneles. Letra: [Archivo](https://fonts.google.com/specimen/Archivo), de Omnibus-Type (licencia SIL OFL, incluida en `src/recursos/`). Íconos: [Lucide](https://lucide.dev) (licencia ISC). Rankings de Arena: conjunto [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0). Índice de Epoch: [Epoch AI](https://epoch.ai/eci) (CC BY). Uso por modelo: [OpenRouter](https://openrouter.ai/rankings) (CC BY 4.0).
