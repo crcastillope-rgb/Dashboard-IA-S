@@ -1,0 +1,129 @@
+{
+  "id": "abiertos",
+  "titulo": "Modelos abiertos",
+  "categoria": "Modelos",
+  "icono": "candado",
+  "orden": 12,
+  "descripcion": "Los modelos que puedes descargar y correr en tu propio equipo, con su licencia y lo que piden. «Pesos abiertos» no es lo mismo que código abierto: puedes usar el modelo, pero no siempre se publica con qué se entrenó.",
+  "actualizado": "2026-12-27",
+  "ordenado": "Más recientes primero",
+  "deriva": {
+    "de": "modelos",
+    "donde": {
+      "descarga": {
+        "existe": true
+      }
+    }
+  },
+  "campos": {
+    "licencia": {
+      "etiqueta": "Licencia",
+      "tipo": "texto"
+    },
+    "uso_comercial": {
+      "etiqueta": "Uso comercial",
+      "tipo": "estado",
+      "tonos": {
+        "Sí": "ok",
+        "Con condiciones": "warn",
+        "No": "bad"
+      },
+      "nombres": {
+        "Sí": "Uso comercial libre",
+        "Con condiciones": "Uso comercial con condiciones",
+        "No": "Sin uso comercial"
+      }
+    },
+    "estado": {
+      "etiqueta": "Estado",
+      "tipo": "categoria"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "uso_comercial"
+    },
+    {
+      "campo": "requisitos_origen"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "modelos para descargar",
+      "regla": "count"
+    },
+    {
+      "titulo": "con uso comercial libre",
+      "regla": "count",
+      "donde": {
+        "uso_comercial": "Sí"
+      }
+    },
+    {
+      "titulo": "con condiciones",
+      "regla": "count",
+      "donde": {
+        "uso_comercial": "Con condiciones"
+      }
+    },
+    {
+      "titulo": "con requisitos oficiales",
+      "regla": "count",
+      "donde": {
+        "requisitos_origen": "Oficial"
+      }
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "donut",
+      "titulo": "Cuáles puedes usar en un producto que vendes",
+      "campo": "uso_comercial",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa",
+      "campo": "empresa",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De dónde salen los requisitos",
+      "campo": "requisitos_origen",
+      "span": 4
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todos los modelos abiertos",
+      "span": 12,
+      "columnas": [
+        "modelo",
+        "empresa",
+        "uso_comercial",
+        "licencia",
+        "parametros",
+        "contexto",
+        "requisitos",
+        "requisitos_origen",
+        "fecha"
+      ]
+    }
+  ]
+}

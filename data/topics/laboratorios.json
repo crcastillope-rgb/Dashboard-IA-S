@@ -1,0 +1,377 @@
+{
+  "id": "laboratorios",
+  "titulo": "Los demás laboratorios",
+  "categoria": "Empresas",
+  "icono": "matraz",
+  "orden": 32,
+  "sugerido": true,
+  "descripcion": "OpenAI, Google, Anthropic, Meta, Microsoft, Apple, Mistral y otras empresas que hacen modelos o herramientas: productos, dinero, personas y alianzas. Los modelos nuevos van en su propio tema.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "tipo": {
+      "etiqueta": "Tipo",
+      "tipo": "categoria"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "estado",
+      "tonos": {
+        "Confirmado": "ok",
+        "Lo dice la empresa": "neutral",
+        "Lo dicen sus autores": "neutral",
+        "Sin confirmar": "warn"
+      }
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fecha_futura": {
+      "etiqueta": "Próxima fecha",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "hito": {
+      "etiqueta": "Qué pasa ese día",
+      "tipo": "texto",
+      "derivado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "tipo"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "noticias",
+      "regla": "count"
+    },
+    {
+      "titulo": "empresas",
+      "regla": "unique",
+      "campo": "empresa"
+    },
+    {
+      "titulo": "de dinero y compras",
+      "regla": "count",
+      "donde": {
+        "tipo": "Dinero y compras"
+      }
+    },
+    {
+      "titulo": "la más nueva",
+      "regla": "max",
+      "campo": "fecha",
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa",
+      "campo": "empresa",
+      "span": 5
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "Qué tipo de noticia",
+      "campo": "tipo",
+      "span": 4
+    },
+    {
+      "tipo": "donut",
+      "titulo": "Qué tan confirmado está",
+      "campo": "certeza",
+      "span": 3
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo pasó",
+      "fecha": "fecha",
+      "color": "tipo",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las noticias",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "empresa",
+        "tipo",
+        "fecha",
+        "certeza",
+        "que_paso",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Al menos 16 expertos se fueron de los grandes laboratorios por el ritmo de la IA",
+      "empresa": "Varias empresas",
+      "area": "Negocio",
+      "tipo": "Personas",
+      "fecha": "2026-12-25",
+      "certeza": "Confirmado",
+      "que_paso": "Es la cuenta de TechCrunch desde febrero, entre investigadores e ingenieros de OpenAI, Anthropic y Google; no todos se fueron por decisión propia. En diciembre renunció Neel Nanda, que dirigía en DeepMind el equipo que estudia por qué los modelos hacen lo que hacen. Se va a METR, que evalúa modelos.",
+      "por_que_importa": "Parte de quienes saben revisar modelos por dentro se está yendo a organizaciones independientes. Sigue sus informes: van a pesar más que lo que cada empresa diga de sí misma.",
+      "fuente": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "nota_fuente": "Solo prensa: recuento de TechCrunch.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Meta paga más de US$ 100 millones al año por usar noticias en su IA",
+      "empresa": "Meta",
+      "area": "Negocio",
+      "tipo": "Dinero y compras",
+      "fecha": "2026-12-23",
+      "certeza": "Confirmado",
+      "que_paso": "Lo declaró la persona a cargo de sus licencias, según un escrito presentado en el juicio de Entrepreneur Media contra Meta. El mismo documento dice que Meta calculó unos US$ 600 por licenciar un libro y US$ 50 por comprarlo y escanearlo.",
+      "por_que_importa": "Ya hay un precio de referencia para pagar por contenido. Si ajustas modelos con textos ajenos, esas cifras te sirven para negociar o para calcular tu riesgo.",
+      "fuente": "https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+      "mas_fuentes": "https://i10x.ai/news/meta-100m-annual-ai-news-licensing-run-rate-court-filing",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Mistral crea un equipo de ciencia con modelos que corren en un notebook",
+      "empresa": "Mistral",
+      "area": "Ciencia",
+      "tipo": "Investigación",
+      "fecha": "2026-12-22",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Mistral Discovery reúne a una docena de científicos para trabajar con universidades y empresas como ASML, y publicar métodos y datos abiertos. Con el CERN hay una carta de intención. Según la empresa, Mistral 5 Flash sacó puntaje perfecto en la Olimpiada de Matemáticas 2026 por menos de un dólar.",
+      "por_que_importa": "Si haces ciencia con presupuesto chico, vale probar Mistral 5 Nano y Flash: son abiertos y publican sus trazas de razonamiento. Los resultados son de la propia empresa; repítelos con tus problemas.",
+      "fuente": "https://mistral.ai/news/mistral-discovery/",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "El agente de código Devin llega al iPhone y al iPad",
+      "empresa": "Cognition",
+      "area": "Código y agentes",
+      "tipo": "Producto",
+      "fecha": "2026-12-22",
+      "certeza": "Confirmado",
+      "que_paso": "La aplicación permite partir tareas desde el teléfono, revisar los cambios y sumarlos al proyecto sin abrir el computador. El agente trabaja en la nube y avisa cuando necesita una decisión. Bajarla es gratis; los planes parten en US$ 25,99 al mes, algo más caros que en la web.",
+      "por_que_importa": "Aprobar código desde el celular es cómodo y riesgoso: en una pantalla chica se pasan errores. Contrata por la web, que es más barato, y limita qué se puede fusionar desde el teléfono.",
+      "fuente": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad",
+      "nota_fuente": "Solo prensa.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Anthropic prueba un «límite de velocidad»: 14 días sin usar un modelo para mejorarse",
+      "empresa": "Anthropic",
+      "area": "Leyes y seguridad",
+      "tipo": "Normas y postura",
+      "fecha": "2026-12-21",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Durante dos semanas, su próximo modelo de punta solo se pudo usar en seguridad y otras tareas permitidas, no para crear modelos más capaces. La empresa estima que solo 0,3 % de su cómputo se fue a eso; con el modelo anterior, en el mismo plazo, había sido 12 %. Se controló con declaraciones del personal y agentes que vigilaban.",
+      "por_que_importa": "Da una cifra concreta de cuánto trabaja una IA en mejorar a la siguiente, algo que casi ninguna empresa publica. También avisa que hay un modelo nuevo ya entrenado, sin fecha.",
+      "fuente": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Claude bloquea el trabajo de preentrenar modelos de lenguaje",
+      "empresa": "Anthropic",
+      "area": "Leyes y seguridad",
+      "tipo": "Normas y postura",
+      "fecha": "2026-12-18",
+      "certeza": "Confirmado",
+      "que_paso": "Desde el Opus siguiente, Claude no ayuda con datos de preentrenamiento, tokenizadores, arquitecturas, optimizadores ni escalamiento de modelos de lenguaje, de ningún tamaño. En sus aplicaciones, esos pedidos pasan solos a un Claude anterior; por API hay que activarlo. El resto del aprendizaje automático no se toca.",
+      "por_que_importa": "Si entrenas modelos de lenguaje desde cero, aunque sean chicos, ten otro asistente a mano. Anthropic reconoce que puede bloquear por error trabajo legítimo.",
+      "fuente": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "mas_fuentes": "https://www.anthropic.com/news",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Replit compra Cline: sus créditos y su plan terminan el 15 de enero",
+      "empresa": "Replit",
+      "area": "Código y agentes",
+      "tipo": "Dinero y compras",
+      "fecha": "2026-12-16",
+      "certeza": "Confirmado",
+      "que_paso": "Cline cerró las cuentas nuevas y ya no vende créditos ni ClinePass. Ambos dejan de funcionar el 15 de enero, y los datos de las cuentas se borran a más tardar el 12 de febrero. La extensión de código abierto sigue disponible con licencia Apache 2.0.",
+      "por_que_importa": "Si usas Cline con tu propia clave, sigues igual. Si pagabas créditos o el plan, gástalos y cambia de proveedor antes del 15 de enero.",
+      "que_viene": "El 15 de enero de 2027 terminan los créditos y el plan; a más tardar el 12 de febrero se borran los datos.",
+      "fecha_futura": "2027-01-15",
+      "fuente": "https://github.com/cline/cline/blob/main/docs/joining-replit.mdx",
+      "mas_fuentes": "https://i10x.ai/news/replit-acquires-cline-credits-clinepass-end-january-15-what-users-do",
+      "revisado": "2026-12-27",
+      "hito": "Terminan los créditos y el plan de Cline, comprada por Replit"
+    },
+    {
+      "titular": "Databricks junta US$ 4.000 millones y pasa a valer US$ 236.000 millones",
+      "empresa": "Databricks",
+      "area": "Negocio",
+      "tipo": "Dinero y compras",
+      "fecha": "2026-12-16",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "La ronda la encabezó TPG. La empresa dice que ya factura a un ritmo de US$ 8.000 millones al año, más de 70 % sobre el año anterior, y que usará la plata en Genie, su asistente de datos, y en Unity Ontology.",
+      "por_que_importa": "El dinero también va a quien ordena los datos, no solo a quien hace modelos. Si tu empresa ya usa Databricks, espera más funciones de agentes sobre tus tablas en 2027.",
+      "fuente": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Anthropic y Arm preparan un estándar para que los agentes manejen aparatos",
+      "empresa": "Anthropic",
+      "area": "Robots y autos",
+      "tipo": "Alianza",
+      "fecha": "2026-12-16",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Se llama Model Hardware Standard y permite que un agente controle distintos equipos desde una sola interfaz, con límites de seguridad para cada uno. Universal Robots ya lo usó para programar brazos, y Amazon lo suma a su kit de agentes. Está en vista previa de investigación.",
+      "por_que_importa": "Podría ser para los aparatos lo que MCP fue para los programas. Si trabajas con robots o equipos de laboratorio, síguelo antes de escribir tu propia conexión.",
+      "que_viene": "Dicen que lo publicarán como código abierto, sin dar fecha.",
+      "fuente": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "ChatGPT ya puede manejar tu computador en tiempo real con Skydive",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "tipo": "Producto",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "que_paso": "Ve la pantalla y usa el mouse y el teclado mientras le hablas o le escribes. Está en la app de Mac y, desde el 18 de diciembre, en la de Windows, para planes Pro y Business Premium. En Europa, con Reino Unido y Suiza, solo lo tiene Business Premium. Según OpenAI, responde 17 veces más rápido que antes.",
+      "por_que_importa": "Sirve para programas sin API. Cuidado con el cupo: el plan Pro de US$ 100 alcanza para unas 5 horas a la semana. No lo dejes solo en cuentas de banco ni correo.",
+      "fuente": "https://openai.com/index/meet-skydive",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Siri AI hace más dentro de tus aplicaciones, pero sigue fuera del iPhone en Europa",
+      "empresa": "Apple",
+      "area": "Voz y música",
+      "tipo": "Producto",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "que_paso": "Con las versiones 27.3, el asistente de Apple resuelve tareas de varios pasos en Correo, Fotos, Mensajes o Safari y lee una página web completa. Suma cuatro idiomas; el español ya estaba. Sigue en beta, tiene topes diarios y en la Unión Europea solo funciona en Mac y Vision Pro.",
+      "por_que_importa": "Si haces apps para iPhone, prueba cómo Siri usa la tuya: puede volverse la forma en que muchos la abren. Avisa a tus usuarios que hay topes diarios.",
+      "fuente": "https://apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Microsoft pide leyes que pongan límites a la IA más peligrosa",
+      "empresa": "Microsoft",
+      "area": "Leyes y seguridad",
+      "tipo": "Normas y postura",
+      "fecha": "2026-12-08",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Propone cinco medidas: prohibir ciertas capacidades, como romper cifrado; evaluar los modelos de punta antes de publicarlos; exigir a las nubes que sepan a quién le venden cómputo; informar los incidentes graves; y acordar reglas entre países. Quiere una ley en Estados Unidos en la primera mitad de 2027.",
+      "por_que_importa": "Si se aprueba, arrendar mucha GPU en Azure u otra nube pediría identificarse. Ten lista la documentación de quién usa tu cómputo y para qué.",
+      "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "GitHub abre Copilot Fusion, que reparte cada tarea entre varios modelos",
+      "empresa": "Microsoft",
+      "area": "Código y agentes",
+      "tipo": "Producto",
+      "fecha": "2026-12-07",
+      "certeza": "Confirmado",
+      "que_paso": "Elige solo qué modelos usar y cuánto deben razonar en cada turno. Está en todos los planes de Copilot; se paga la tarifa de cada modelo que ocupa. Va primero en Terminal-Bench 4.1, con 71,2 % de las tareas resueltas, en empate técnico con otros cinco.",
+      "por_que_importa": "Un sistema que combina modelos ya rinde como el mejor modelo solo, y según GitHub gasta menos. Antes de contratar uno caro, compara el costo por tarea terminada.",
+      "fuente": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "mas_fuentes": "https://www.tbench.ai/?version=4.1",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Los modelos de OpenAI ya se contratan dentro de Amazon Web Services",
+      "empresa": "OpenAI",
+      "area": "Negocio",
+      "tipo": "Alianza",
+      "fecha": "2026-12-01",
+      "certeza": "Confirmado",
+      "que_paso": "Bedrock ofrece Astra, otros modelos de punta y Codex, y suma agentes administrados en vista previa. También se pueden instalar en centros de datos propios con las AI Factories de Amazon, sin fecha todavía. Hay US$ 25 millones en créditos, 50.000 por cliente, para empresas de servicios esenciales.",
+      "por_que_importa": "Si tu empresa ya compra en AWS, puedes usar OpenAI sin otro contrato ni sacar los datos de ahí. Compara el precio con la API directa: el anuncio no publica tarifas.",
+      "que_viene": "Los créditos vencen el 31 de marzo de 2027.",
+      "fecha_futura": "2027-03-31",
+      "fuente": "https://openai.com/index/openai-aws-reinvent-2026",
+      "revisado": "2026-12-27",
+      "hito": "Vencen los créditos para usar OpenAI dentro de Amazon"
+    },
+    {
+      "titular": "Anthropic entra a la bolsa con una venta de US$ 93.500 millones",
+      "empresa": "Anthropic",
+      "area": "Negocio",
+      "tipo": "Dinero y compras",
+      "fecha": "2026-11-19",
+      "certeza": "Confirmado",
+      "que_paso": "Sus acciones se transan en el Nasdaq desde el 19 de noviembre con el código ANT. Salieron a US$ 83. La cifra incluye lo que vendieron antiguos accionistas: a la empresa le tocaron cerca de US$ 91.600 millones. Con una venta privada hecha al mismo tiempo, el total llegó a unos US$ 119.500 millones antes de descontar comisiones.",
+      "por_que_importa": "Ahora publica resultados cada trimestre: podrás ver si gana plata con lo que te cobra. Eso ayuda a saber si sus precios actuales se sostienen.",
+      "fuente": "https://www.anthropic.com/news/ipo-close",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

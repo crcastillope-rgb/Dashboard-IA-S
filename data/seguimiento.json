@@ -1,0 +1,35 @@
+{
+  "_nota": "Qué lee «npm run actualizar» y qué hay que mirar a mano. «dias»: cuántos días hacia atrás interesan. «{desde}» se reemplaza por esa fecha. Para sumar un sitio con RSS basta con agregar una línea.",
+  "dias": 10,
+  "fuentes": [
+    { "nombre": "OpenAI", "tipo": "rss", "url": "https://openai.com/news/rss.xml", "tema": "laboratorios" },
+    { "nombre": "Google DeepMind", "tipo": "rss", "url": "https://deepmind.google/blog/rss.xml", "tema": "laboratorios" },
+    { "nombre": "NVIDIA, comunicados", "tipo": "rss", "url": "https://nvidianews.nvidia.com/releases.xml", "tema": "nvidia" },
+    { "nombre": "NVIDIA, blog", "tipo": "rss", "url": "https://blogs.nvidia.com/feed/", "tema": "nvidia" },
+    { "nombre": "Hugging Face, modelos de moda", "tipo": "modelos-hf", "url": "https://huggingface.co/api/models?sort=trendingScore&limit=50", "tema": "modelos", "dias": 30 },
+    { "nombre": "Hugging Face, papers del día", "tipo": "papers-hf", "url": "https://huggingface.co/api/daily_papers?limit=100", "tema": "papers", "votos": 25 },
+    { "nombre": "GitHub, repositorios nuevos", "tipo": "github", "url": "https://api.github.com/search/repositories?q=created:%3E={desde}+stars:%3E500&sort=stars&per_page=100", "tema": "repositorios", "dias": 30 }
+  ],
+  "rankings": [
+    { "ranking": "Arena Texto", "tipo": "arena", "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=text_style_control&split=latest&offset=0&length=100" },
+    { "ranking": "Arena Web", "tipo": "arena", "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=webdev&split=latest&offset=0&length=100" },
+    { "ranking": "Arena Agentes", "tipo": "arena", "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=agent&split=latest&offset=0&length=100" },
+    { "ranking": "Arena Imagen", "tipo": "arena", "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=text_to_image&split=latest&offset=0&length=100" },
+    { "ranking": "Arena Video", "tipo": "arena", "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=text_to_video&split=latest&offset=0&length=100" },
+    { "ranking": "Epoch ECI", "tipo": "epoch", "url": "https://epoch.ai/data/eci_scores.csv" }
+  ],
+  "a_mano": [
+    { "que": "Anthropic: noticias", "enlace": "https://www.anthropic.com/news" },
+    { "que": "Anthropic: modelos que se apagan", "enlace": "https://platform.claude.com/docs/en/about-claude/model-deprecations" },
+    { "que": "OpenAI: modelos que se apagan", "enlace": "https://developers.openai.com/api/docs/deprecations" },
+    { "que": "Gemini: modelos que se apagan", "enlace": "https://aistudio.google.com/docs/deprecations" },
+    { "que": "SpaceX Super Intelligence (la antigua xAI): noticias", "enlace": "https://spacexsi.com/news" },
+    { "que": "Mistral: noticias", "enlace": "https://mistral.ai/news" },
+    { "que": "DeepSeek: cambios", "enlace": "https://api-docs.deepseek.com/updates" },
+    { "que": "Artificial Analysis: solo los tres primeros, por sus condiciones", "enlace": "https://artificialanalysis.ai/leaderboards/models" },
+    { "que": "Terminal-Bench: anota la versión", "enlace": "https://www.tbench.ai" },
+    { "que": "SWE-bench Pro", "enlace": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2" },
+    { "que": "OpenRouter: uso de la semana (su API pide clave; la página, no)", "enlace": "https://openrouter.ai/rankings" },
+    { "que": "TestingCatalog: pistas de filtraciones", "enlace": "https://www.testingcatalog.com" }
+  ]
+}

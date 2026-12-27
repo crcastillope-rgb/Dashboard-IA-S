@@ -1,0 +1,561 @@
+{
+  "id": "filtraciones",
+  "titulo": "Filtraciones",
+  "categoria": "Sin confirmar",
+  "icono": "oreja",
+  "orden": 50,
+  "descripcion": "Lo que se dice pero nadie ha confirmado, y cuánto creerle. No cuenta en las cifras de lo confirmado. Cuando se sabe qué pasó, la filtración no se borra: queda anotado si acertó.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué se dice en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "fiabilidad": {
+      "etiqueta": "Fiabilidad",
+      "tipo": "estado",
+      "tonos": {
+        "Alta": "warn",
+        "Media": "warn",
+        "Baja": "neutral"
+      }
+    },
+    "resultado": {
+      "etiqueta": "Resultado",
+      "tipo": "categoria"
+    },
+    "tipo": {
+      "etiqueta": "De qué se trata",
+      "tipo": "categoria"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha en que apareció",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "categoria"
+    },
+    "que_se_dice": {
+      "etiqueta": "Qué se dice",
+      "tipo": "texto"
+    },
+    "quien_lo_dice": {
+      "etiqueta": "Quién lo dice",
+      "tipo": "texto"
+    },
+    "evidencia": {
+      "etiqueta": "Qué prueba muestra",
+      "tipo": "texto"
+    },
+    "por_que_ese_nivel": {
+      "etiqueta": "Por qué esa fiabilidad",
+      "tipo": "texto"
+    },
+    "que_significaria": {
+      "etiqueta": "Qué significaría",
+      "tipo": "texto",
+      "lampara": true
+    },
+    "prometido_para": {
+      "etiqueta": "Se espera para",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "fecha_resultado": {
+      "etiqueta": "Fecha del resultado",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "confirmada_en": {
+      "etiqueta": "La noticia confirmada",
+      "tipo": "registro",
+      "opcional": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "fiabilidad"
+    },
+    {
+      "campo": "resultado"
+    },
+    {
+      "campo": "tipo"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "pendientes",
+      "regla": "count",
+      "donde": {
+        "resultado": "Pendiente"
+      }
+    },
+    {
+      "titulo": "se confirmaron",
+      "regla": "count",
+      "donde": {
+        "resultado": "Se confirmó"
+      }
+    },
+    {
+      "titulo": "no se cumplieron",
+      "regla": "count",
+      "donde": {
+        "resultado": "No se cumplió"
+      }
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "donut",
+      "titulo": "Qué pasó con ellas",
+      "campo": "resultado",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "Cuánto creerles",
+      "campo": "fiabilidad",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa",
+      "campo": "empresa",
+      "span": 4
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las filtraciones",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "empresa",
+        "fiabilidad",
+        "resultado",
+        "quien_lo_dice",
+        "fecha",
+        "prometido_para"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "DeepSeek V5 llegaría en el primer trimestre de 2027",
+      "empresa": "DeepSeek",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-23",
+      "fiabilidad": "Baja",
+      "resultado": "Pendiente",
+      "prometido_para": "2027-03-31",
+      "que_se_dice": "Estaría terminando su entrenamiento. En noviembre, el medio chino Caiwen había dicho que se entrenaría en chips de Huawei y que recién se estaba planificando.",
+      "quien_lo_dice": "Una cuenta de X. DeepSeek no ha dicho nada de V5.",
+      "evidencia": "Ninguna. El propio mensaje se presenta como rumor.",
+      "por_que_ese_nivel": "Es un comentario sin pruebas y contradice lo que publicó Caiwen un mes antes.",
+      "que_significaria": "Podría cambiar otra vez los precios de los modelos abiertos. No esperes por él: V4.1 Flash 1214 es el que existe hoy.",
+      "fuente": "https://cellcog.ai/blog/deepseek-v5-release-date/",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI pagaría con créditos a las empresas que le dejen usar sus datos",
+      "empresa": "OpenAI",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-22",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "que_se_dice": "Los espacios de ChatGPT Business podrían ganar créditos si permiten que OpenAI entrene con su contenido. Lo activaría solo el dueño de la cuenta, y los miembros recibirían un aviso.",
+      "quien_lo_dice": "TestingCatalog, un sitio que busca funciones escondidas en las aplicaciones.",
+      "evidencia": "Dos capturas de una pantalla que todavía no está publicada. No dice cómo las consiguió.",
+      "por_que_ese_nivel": "Lo cuenta un solo medio, con buen historial y capturas. OpenAI no ha dicho nada, y su ayuda todavía asegura que no entrena con datos de empresas sin permiso.",
+      "que_significaria": "Un administrador podría entregar los datos de tu equipo a cambio de descuento. Conviene dejar por escrito quién decide eso antes de que aparezca el botón.",
+      "fuente": "https://www.testingcatalog.com/openai-prepares-chatgpt-business-credits-for-data-sharing/",
+      "tipo": "Producto",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Alibaba, ByteDance y Tencent comprarían dos millones de chips a Intel",
+      "empresa": "Intel",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-12-22",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "prometido_para": "2027-06-30",
+      "que_se_dice": "Las tres empresas chinas se habrían comprometido a comprar entre US$ 16.000 y 22.000 millones en Crescent Island, el próximo chip de IA de Intel. La producción en volumen partiría en el segundo trimestre de 2027.",
+      "quien_lo_dice": "Reuters, con fuentes que no nombra. Lo resume Tom’s Hardware.",
+      "evidencia": "Personas que conocen las conversaciones. Las mismas fuentes dicen que todavía no hay pedidos firmes.",
+      "por_que_ese_nivel": "Un solo medio serio, y aclara que nada está firmado. Intel confirmó un cliente por casi US$ 2.200 millones, sin nombrarlo, y dijo que venía otro.",
+      "que_significaria": "Habría un tercer fabricante con peso en chips de IA. También podría chocar con la ley de exportación que aprobó el Congreso de Estados Unidos.",
+      "fuente": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+      "tipo": "Chips",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI prepara «Biz», un agente de ChatGPT para administrar negocios",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "fecha": "2026-12-20",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "que_se_dice": "Sería un segundo agente personal para quien dirige una empresa. Revisaría las cifras de cada negocio, propondría mejoras y redactaría cambios en su perfil, pero la persona elegiría cuáles enviar.",
+      "quien_lo_dice": "TestingCatalog.",
+      "evidencia": "Tres capturas: la presentación, el chat y una tarjeta para empezar. No explica de dónde salieron.",
+      "por_que_ese_nivel": "Un solo medio, con capturas claras. No hay fecha ni palabra de OpenAI.",
+      "que_significaria": "Si vendes paneles o reportes para negocios chicos, ChatGPT entraría a ese terreno con los datos que el cliente ya tiene cargados.",
+      "fuente": "https://www.testingcatalog.com/openai-prepares-biz-a-private-business-dot-for-chatgpt/",
+      "tipo": "Producto",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "El primer aparato de OpenAI saldría en marzo o abril de 2027",
+      "empresa": "OpenAI",
+      "area": "Voz y música",
+      "fecha": "2026-12-17",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "prometido_para": "2027-04-30",
+      "que_se_dice": "Sería un parlante sin pantalla, con forma de dona, hecho con el diseñador Jony Ive y con ChatGPT adentro. Costaría más de US$ 300. Se habría atrasado desde febrero por problemas con los proveedores.",
+      "quien_lo_dice": "The Information. Otros datos vienen de Bloomberg.",
+      "evidencia": "Fuentes que no se nombran. Sí es oficial que no se mostrará en 2026: lo dijo Sam Altman el 11 de diciembre.",
+      "por_que_ese_nivel": "El atraso a 2027 está confirmado; el mes, el precio y la forma los cuenta un medio cada uno.",
+      "que_significaria": "OpenAI pasaría a competir en la casa con Amazon, Google y Apple. Si haces productos de voz, tendrás otro lugar donde estar.",
+      "fuente": "https://www.archyde.com/openais-jony-ive-device-ship-until-march-april-2027/",
+      "mas_fuentes": "https://insertfuture.com/en/article/openai-jony-ive-device-delayed-2027",
+      "tipo": "Producto",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Google alista un modelo llamado Helium",
+      "empresa": "Google",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-17",
+      "fiabilidad": "Alta",
+      "resultado": "Se confirmó",
+      "fecha_resultado": "2026-12-18",
+      "confirmada_en": "modelos.gemini-helium",
+      "que_se_dice": "El nombre «gemini-helium-medium» apareció en una versión de prueba de Antigravity, la herramienta de código de Google. La API pública también sumó un nivel de razonamiento nuevo, llamado MAX.",
+      "quien_lo_dice": "TestingCatalog, con hallazgos de dos usuarios de X.",
+      "evidencia": "Nombres dentro de programas de Google.",
+      "por_que_ese_nivel": "El rastro estaba en un programa y en una API de la propia Google. TestingCatalog acertó el modelo, pero creyó que no saldría esa semana: salió al día siguiente.",
+      "que_significaria": "Se cumplió: es Gemini Helium, para mucho volumen, al mismo precio que Gemini 4 Hydrogen.",
+      "fuente": "https://www.testingcatalog.com/google-prepares-gemini-helium-and-antigravity-agents-menu/",
+      "mas_fuentes": "https://www.testingcatalog.com/google-launches-gemini-4-helium-on-gemini-apps-and-apis/",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI abrirá una lista para probar modelos antes que el resto",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "fecha": "2026-12-17",
+      "fiabilidad": "Media",
+      "resultado": "Se confirmó",
+      "fecha_resultado": "2026-12-21",
+      "confirmada_en": "modelos.gpt-ada",
+      "que_se_dice": "En los ajustes de ChatGPT aparecía una lista de espera para modelos de Codex sin publicar, con revisión de identidad y un cuestionario.",
+      "quien_lo_dice": "TestingCatalog.",
+      "evidencia": "TestingCatalog encontró la opción en los ajustes de ChatGPT.",
+      "por_que_ese_nivel": "Un solo medio, con una captura de la opción. Las novedades oficiales de ChatGPT no la mencionaban.",
+      "que_significaria": "Se cumplió en parte: el 21 de diciembre OpenAI abrió Voyager, para un grupo chico de empresas y centros, con el modelo GPT-Ada.",
+      "fuente": "https://www.testingcatalog.com/openai-prepares-model-preview-waitlist-under-trusted-access/",
+      "mas_fuentes": "https://www.testingcatalog.com/openai-launches-voyager-program-with-new-gpt-ada-model/",
+      "tipo": "Producto",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI entraría a la bolsa en la primera mitad de 2027",
+      "empresa": "OpenAI",
+      "area": "Negocio",
+      "fecha": "2026-12-16",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "prometido_para": "2027-06-30",
+      "que_se_dice": "Habría corrido el estreno, que esperaba para fines de 2026. También le estaría costando completar una ronda de hasta US$ 20.000 millones: juntó unos 11.000 en noviembre, y bajó el valor que pide a US$ 1,25 billones.",
+      "quien_lo_dice": "Financial Times, según CoinDesk. Fortune cuenta por su lado las dificultades para juntar la plata.",
+      "evidencia": "Inversionistas y exempleados. OpenAI no respondió, pero su presidente, Greg Brockman, dijo que 2027 es lo más probable.",
+      "por_que_ese_nivel": "El año lo respalda el presidente de OpenAI; que sea en la primera mitad lo cuenta un solo medio.",
+      "que_significaria": "Si le falta plata, podría subir precios o poner más avisos. No dejes que todo tu producto dependa de un solo proveedor.",
+      "fuente": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/",
+      "mas_fuentes": "https://www.coindesk.com/markets/2026/12/01/openai-struggles-to-close-usd20-billion-round-after-cutting-valuation",
+      "tipo": "Negocio",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "SpaceX tiene un modelo sin anunciar: «Grok 1.6T»",
+      "empresa": "SpaceX",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-11",
+      "fiabilidad": "Alta",
+      "resultado": "Pendiente",
+      "que_se_dice": "Un documento que exige la ley europea dice que Grok 1.6T está en el mercado de la Unión Europea desde el 11 de diciembre. Se entrenó con conversaciones de Grok, mensajes de X y datos anónimos de Cursor. La empresa no lo ha presentado.",
+      "quien_lo_dice": "La propia SpaceX, en el resumen de datos de entrenamiento que publicó en su sitio.",
+      "evidencia": "El documento oficial, que abrimos. No dice cuántos parámetros tiene ni si es Grok 4.8.",
+      "por_que_ese_nivel": "El rastro está en un documento oficial de la empresa. Lo que falta saber es qué producto lo usa.",
+      "que_significaria": "Podría ser la base de Grok 4.8. Si programas con Cursor, revisa tu ajuste de privacidad: el documento confirma que parte de esos datos sirvió para entrenar.",
+      "fuente": "https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-1.6t-aeab7182.pdf",
+      "mas_fuentes": "https://fourweekmba.com/ai-eu-filing-shows-spacex-put-grok-1-6t-on-market-on-dec-11/",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "DeepSeek saldría a la bolsa en Shanghái valiendo US$ 250.000 millones",
+      "empresa": "DeepSeek",
+      "area": "Negocio",
+      "fecha": "2026-12-10",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "prometido_para": "2027-02-06",
+      "que_se_dice": "Pediría el permiso antes del Año Nuevo chino, que cae el 6 de febrero, y se estrenaría hacia mediados de 2027. El valor es casi el triple del que tenía en octubre.",
+      "quien_lo_dice": "Reuters, con personas que conocen el plan.",
+      "evidencia": "Fuentes que no se nombran. El valor puede cambiar.",
+      "por_que_ese_nivel": "Lo cuenta un solo medio serio.",
+      "que_significaria": "Una empresa en bolsa necesita ingresos: podrían cambiar los precios bajos o la costumbre de publicar los pesos. Guarda copia de los modelos que uses.",
+      "fuente": "https://stockanalysis.com/news/deepseek-weighs-250b-ipo-valuation/",
+      "tipo": "Negocio",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "GPT-6.3 Astra sale esta semana",
+      "empresa": "OpenAI",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-10",
+      "fiabilidad": "Media",
+      "resultado": "Se confirmó",
+      "fecha_resultado": "2026-12-11",
+      "confirmada_en": "modelos.gpt-6-3-astra",
+      "que_se_dice": "Los permisos de «gpt-6.3-astra» habrían aparecido en una página de Codex para empresas, y TestingCatalog marcó el lanzamiento para «hoy», con signo de pregunta.",
+      "quien_lo_dice": "TestingCatalog y un usuario de X.",
+      "evidencia": "El aviso de un usuario de X. FourWeekMBA no pudo ver esa página.",
+      "por_que_ese_nivel": "Varias personas mostraban la misma pista, pero sin confirmarla.",
+      "que_significaria": "Se cumplió con un día de diferencia: OpenAI lo lanzó el 11 de diciembre.",
+      "fuente": "https://fourweekmba.com/ai-0-of-11-tipped-ai-models-confirmed-gpt-6-3-tipped-today/",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Grok 4.8 sale el 9 de diciembre",
+      "empresa": "SpaceX",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-06",
+      "fiabilidad": "Baja",
+      "resultado": "No se cumplió",
+      "prometido_para": "2026-12-09",
+      "fecha_resultado": "2026-12-09",
+      "que_se_dice": "Una imagen de Grok 4.8 que circuló en X tenía un 9 grande y tenue. Se leyó como el día del lanzamiento.",
+      "quien_lo_dice": "Un usuario de X; lo recogió TestingCatalog.",
+      "evidencia": "Un número tenue en una imagen que no era oficial.",
+      "por_que_ese_nivel": "Era una interpretación, sin ninguna otra prueba.",
+      "que_significaria": "No pasó nada ese día. El propio sitio lo corrigió y lo llamó falso positivo.",
+      "fuente": "https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Meta arrendaría chips TPU de Google por cinco años",
+      "empresa": "Meta",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-12-02",
+      "fiabilidad": "Media",
+      "resultado": "Pendiente",
+      "que_se_dice": "Negocia arrendar unos 375 megavatios por cinco años a Crux AI, una empresa de Blackstone y Google, y estaría cerca de otro contrato con Google Cloud. Cada uno podría valer decenas de miles de millones de dólares.",
+      "quien_lo_dice": "Bloomberg, con personas que conocen las conversaciones.",
+      "evidencia": "Fuentes que no se nombran. Los términos todavía pueden cambiar.",
+      "por_que_ese_nivel": "Un solo medio serio; las empresas no lo confirman.",
+      "que_significaria": "Los TPU ocuparían tres cuartos de lo que Crux planea para 2027. Quedaría poco para otros clientes, y NVIDIA perdería un contrato grande.",
+      "fuente": "https://www.mobileworldlive.com/meta/meta-closes-in-on-big-tpu-leases-with-crux-ai-google-cloud/",
+      "mas_fuentes": "https://news.bgov.com/artificial-intelligence/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture",
+      "tipo": "Chips",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Investigadores de Google nombran un «Gemini 5»",
+      "empresa": "Google",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-11-30",
+      "fiabilidad": "Baja",
+      "resultado": "Pendiente",
+      "que_se_dice": "Varias personas de Google DeepMind habrían respondido «Gemini 5» en una conversación en línea sobre Gemini 4 Neon. Una de las respuestas habría cambiado después a «Gemini Next». Hay quienes apuntan a 2027.",
+      "quien_lo_dice": "VidAU, un sitio de herramientas de video.",
+      "evidencia": "Ninguna que se pueda revisar: el artículo no enlaza los mensajes originales.",
+      "por_que_ese_nivel": "Lo cuenta un solo sitio, sin pruebas, y Google no ha dicho nada.",
+      "que_significaria": "No cambia nada por ahora. Gemini 4 Neon y Gemini Helium recién salieron; no frenes un proyecto por un nombre suelto.",
+      "fuente": "https://www.vidau.ai/gemini-5-leaks-what-we-know-and-how-to-prepare-next/",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "El próximo Opus se llama «Opus 5.6»",
+      "empresa": "Anthropic",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-11-24",
+      "fiabilidad": "Media",
+      "resultado": "Se confirmó",
+      "fecha_resultado": "2026-12-21",
+      "confirmada_en": "modelos.claude-opus-5-6",
+      "que_se_dice": "Personas que probaban un Opus sin publicar lo llamaron Opus 5.6. Otras pistas de comienzos de diciembre apuntaban a un lanzamiento ese mes.",
+      "quien_lo_dice": "Varios usuarios de X, reunidos por AIToolsReview.",
+      "evidencia": "Respuestas de prueba rotuladas «Opus-next», sin el número de versión.",
+      "por_que_ese_nivel": "Varias personas mostraban lo mismo, pero nadie pudo verificar el nombre.",
+      "que_significaria": "Se cumplió en el nombre y en el mes: salió el 21 de diciembre.",
+      "fuente": "https://aitoolsreview.co.uk/insights/next-claude-model",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Claude Fable 5.5 saldría justo antes de la entrada de Anthropic a la bolsa",
+      "empresa": "Anthropic",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-11-12",
+      "fiabilidad": "Baja",
+      "resultado": "No se cumplió",
+      "prometido_para": "2026-11-18",
+      "fecha_resultado": "2026-11-19",
+      "que_se_dice": "Una cuenta de X aseguró que Anthropic podía lanzar «Fable 5.5» la semana siguiente, un día antes de su estreno en la bolsa.",
+      "quien_lo_dice": "Una cuenta de X sin nombre; la siguió AIToolsReview.",
+      "evidencia": "Ninguna. En octubre otra cuenta dijo haberlo visto en una lista de precios, de donde habría desaparecido al día siguiente.",
+      "por_que_ese_nivel": "Un comentario sin pruebas.",
+      "que_significaria": "No se cumplió: Anthropic entró a la bolsa el 19 de noviembre sin modelo nuevo.",
+      "fuente": "https://aitoolsreview.co.uk/insights/next-claude-model",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "«Claude Mythos 5.5» aparece en el código de una página de Anthropic",
+      "empresa": "Anthropic",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-11-01",
+      "fiabilidad": "Baja",
+      "resultado": "Pendiente",
+      "que_se_dice": "El nombre se habría visto en el código de la página de Mythos, con la idea de que saldría a la semana siguiente.",
+      "quien_lo_dice": "Usuarios de X, recogidos por TestingCatalog; lo revisó AIToolsReview.",
+      "evidencia": "Un nombre dentro de una página web, que ya no se puede comprobar.",
+      "por_que_ese_nivel": "Es un nombre visto una vez. El modelo que salió el 9 de noviembre fue Mythos 5.2, no 5.5.",
+      "que_significaria": "Si existe, sería otro modelo de acceso restringido. Para casi todos no cambia nada: los Mythos solo se entregan a organizaciones aprobadas.",
+      "fuente": "https://aitoolsreview.co.uk/insights/next-claude-model",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Se filtró Claude Opus 6",
+      "empresa": "Anthropic",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-10-12",
+      "fiabilidad": "Baja",
+      "resultado": "No se cumplió",
+      "fecha_resultado": "2026-12-21",
+      "que_se_dice": "Un video mostró escenas en 3D hechas con un modelo «misterioso» y lo llamó Opus 6.",
+      "quien_lo_dice": "Un canal de YouTube.",
+      "evidencia": "Las demostraciones del video, sin nombre de modelo ni enlace.",
+      "por_que_ese_nivel": "Una sola persona, sin nada que se pudiera revisar.",
+      "que_significaria": "No se cumplió: el siguiente Opus fue el 5.6. Un video con buenas demostraciones no prueba un nombre ni una fecha.",
+      "fuente": "https://aitoolsreview.co.uk/insights/next-claude-model",
+      "tipo": "Modelo",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "NVIDIA comprará Hugging Face",
+      "empresa": "NVIDIA",
+      "area": "Negocio",
+      "fecha": "2026-08-27",
+      "fiabilidad": "Media",
+      "resultado": "Se confirmó",
+      "fecha_resultado": "2026-09-03",
+      "confirmada_en": "nvidia.bruselas-revisara-la-compra-de-hugging-face-por-nvidia",
+      "que_se_dice": "Las dos empresas habrían acordado la compra por US$ 12.900 millones.",
+      "quien_lo_dice": "The Information.",
+      "evidencia": "Fuentes que no se nombran.",
+      "por_que_ese_nivel": "Un solo medio, con buen historial en este tipo de noticias.",
+      "que_significaria": "Se cumplió una semana después, con el mismo monto. Ahora falta que la autorice Europa.",
+      "fuente": "https://dealroom.co/news/147219-nvidias-12-9b-hugging-face-deal-could-be-blocked-by-europe/",
+      "tipo": "Negocio",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Los servidores con chips de NVIDIA subirán entre 15 y 17 % en 2027",
+      "empresa": "NVIDIA",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-08-22",
+      "fiabilidad": "Alta",
+      "resultado": "Pendiente",
+      "prometido_para": "2027-03-31",
+      "que_se_dice": "El alza tocaría los equipos Vera Rubin y Grace Blackwell que se entreguen desde comienzos de 2027. La causa sería el precio de la memoria.",
+      "quien_lo_dice": "Bloomberg habla de más de 15 %; The Information, de cerca de 17 %.",
+      "evidencia": "Avisos de los armadores de servidores a sus clientes. NVIDIA no respondió.",
+      "por_que_ese_nivel": "Dos medios serios con fuentes propias, y cifras parecidas. Lo que dijo Micron en diciembre va en el mismo sentido.",
+      "que_significaria": "Las nubes podrían traspasar el alza. Si vas a contratar GPU para 2027, pide que el precio quede fijo en el contrato.",
+      "fuente": "https://thenextweb.com/news/nvidia-ai-server-price-increase-memory-costs",
+      "mas_fuentes": "https://wccftech.com/nvidias-vera-rubin-blackwell-gpu-server-prices-could-soar-by-as-much-as-17-as-memory-prices-bite-say-reports/",
+      "tipo": "Chips",
+      "certeza": "Sin confirmar",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

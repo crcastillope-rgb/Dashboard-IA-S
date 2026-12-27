@@ -1,0 +1,137 @@
+/* Armazón: la cabecera es la superficie; el menú es un rack de servidores que cuelga del chip del logo.
+   Las clases conservan el nombre del diseño de origen (castillete, pique, jaula, cable). */
+
+.app { display: grid; grid-template-columns: var(--lateral) minmax(0, 1fr); grid-template-rows: auto 1fr; min-block-size: 100dvh; }
+.saltar { position: fixed; inset: 0.5rem auto auto 0.5rem; z-index: 60; padding: 0.625rem 1rem; background: var(--papel); border-radius: var(--r); translate: 0 -200%; }
+.saltar:focus { translate: 0 0; }
+
+/* ------------------------------------------------------------ superficie */
+.cabecera { --nivel: light-dark(#0a2a30, #2d5058); grid-column: 1 / -1; position: sticky; inset-block-start: 0; z-index: 20; display: flex; align-items: center; gap: 0.75rem; block-size: var(--suelo); padding-inline-end: var(--margen); background: var(--fondo); border-block-end: 3px solid var(--nivel); }
+.marca { display: flex; align-items: center; gap: 0.75rem; flex: none; inline-size: var(--lateral); align-self: stretch; padding-inline-start: 0.5rem; color: var(--tinta); text-decoration: none; line-height: 1.2; }
+@media (hover: hover) { .marca:hover { color: var(--tinta); } }
+.marca strong { display: block; font-size: var(--t-h3); font-weight: var(--w-fuerte); font-stretch: var(--a-ancha); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marca-sub { font-size: var(--t-nota); color: var(--tinta-2); }
+.castillete { align-self: end; block-size: 100%; inline-size: auto; aspect-ratio: 40 / 60; fill: none; stroke: var(--nivel); stroke-width: 2.4; stroke-linecap: round; }
+.castillete .fina { stroke-width: 1.2; opacity: 0.75; }
+.castillete circle { fill: var(--fondo); }
+.castillete .cable-marca { stroke: light-dark(#e3a600, #ffc83d); stroke-width: 2; stroke-linecap: butt; }
+
+.globales { display: flex; align-items: center; gap: 0.375rem; min-inline-size: 0; padding-inline-start: var(--margen); }
+.abrir-buscador { display: flex; align-items: center; gap: 0.5rem; flex: 0 1 19rem; min-inline-size: 2.5rem; margin-inline-start: auto; min-block-size: 2.25rem; padding-inline: 0.75rem 0.375rem; border: 1px solid var(--borde); border-radius: var(--r); background: var(--papel); font-size: var(--t-mando); color: var(--tinta-2); white-space: nowrap; overflow: hidden; transition: border-color var(--tinte), scale var(--toque); }
+.abrir-buscador:active { scale: 0.985; }
+@media (hover: hover) { .abrir-buscador:hover { border-color: var(--marca); color: var(--tinta); } }
+.ab-texto { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+kbd { font: var(--w-medio) var(--t-marca)/1 var(--letra); padding: 0.25rem 0.375rem; border: 1px solid var(--linea); border-block-end-width: 2px; border-radius: 4px; background: var(--papel-2); color: var(--tinta-2); white-space: nowrap; }
+.herramientas { display: flex; flex: none; margin-inline-end: -0.625rem; }
+.boton-icono.con-texto { display: inline-flex; align-items: center; gap: 0.5rem; inline-size: auto; padding-inline: 0.625rem; font-size: var(--t-mando); font-weight: var(--w-medio); }
+
+.filtro { display: inline-flex; flex: none; max-inline-size: 15rem; border: 1px solid var(--borde); border-radius: var(--r); background: var(--papel); transition: border-color var(--tinte), scale var(--toque); }
+.filtro:has(> .filtro-boton:active) { scale: 0.97; }
+.filtro-boton { display: inline-flex; align-items: center; gap: 0.25rem; min-block-size: 2.125rem; padding-inline: 0.75rem 0.5rem; font-weight: var(--w-medio); font-size: var(--t-mando); }
+.filtro-boton .ico { color: var(--tinta-3); }
+@media (hover: hover) { .filtro:not(.activo):hover { border-color: var(--marca); } }
+.filtro-texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filtro.activo { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+@media (hover: hover) { .filtro.activo .filtro-boton:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.filtro.activo .filtro-boton { padding-inline-end: 0.25rem; }
+.filtro.activo .filtro-boton .ico { display: none; }
+.filtro-quitar { display: grid; place-items: center; inline-size: 1.875rem; border-inline-start: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+@media (hover: hover) { .filtro-quitar:hover { background: color-mix(in srgb, currentColor 18%, transparent); } }
+/* Puesto, pero sin efecto en esta página: se apaga, y su nota lo explica. La línea discontinua queda para lo no confirmado. */
+.filtro.sin-efecto { background: transparent; color: var(--tinta-2); border-color: var(--borde); }
+
+/* La lista crece desde su botón y se va más rápido de lo que llegó. */
+.filtro-panel { position: fixed; margin: 0; padding: 0; border: 1px solid var(--linea); border-radius: var(--r2); background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); overflow: hidden; opacity: 0; scale: 0.97; transition: opacity 90ms ease, scale 90ms ease, display 90ms allow-discrete, overlay 90ms allow-discrete; }
+.filtro-panel:popover-open { display: flex; flex-direction: column; opacity: 1; scale: 1; transition: opacity 130ms ease, scale var(--entra), display 130ms allow-discrete, overlay 130ms allow-discrete; }
+@starting-style { .filtro-panel:popover-open { opacity: 0; scale: 0.97; } }
+.filtro-buscar { margin: 0.625rem 0.625rem 0.25rem; flex: none; }
+.filtro-lista { flex: 1; min-block-size: 0; overflow-y: auto; scrollbar-width: thin; padding: 0.375rem; }
+.filtro-lista fieldset { border: 0; padding: 0; }
+.filtro-lista fieldset + fieldset { margin-block-start: 0.5rem; padding-block-start: 0.375rem; border-block-start: 1px solid var(--linea); }
+.filtro-lista legend { float: inline-start; inline-size: 100%; padding: 0.25rem 0.5rem; font-size: var(--t-nota); font-weight: var(--w-medio); color: var(--tinta-3); }
+.filtro-lista legend + * { clear: both; }
+.filtro-opcion { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 0.625rem; padding: 0.375rem 0.5rem; border-radius: var(--r); cursor: pointer; font-size: var(--t-mando); line-height: 1.4; }
+@media (hover: hover) { .filtro-opcion:hover { background: var(--papel-2); } }
+.filtro-opcion:has(:checked) { background: var(--marca-suave); font-weight: var(--w-medio); }
+.filtro-opcion input { inline-size: 1rem; block-size: 1rem; margin-block-start: 0.125rem; }
+.filtro-nota { padding: 0.75rem; background: var(--papel-2); color: var(--tinta-2); flex: none; }
+.filtro-pie { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-block-start: 1px solid var(--linea); flex: none; }
+.filtro-pie > :first-child { margin-inline-end: auto; }
+@media (pointer: coarse) { .filtro-boton { min-block-size: 2.5rem; } .filtro-opcion { padding-block: 0.625rem; font-size: var(--t-texto); } }
+
+/* ------------------------------------------------------------ menú */
+.lateral { position: sticky; inset-block-start: var(--suelo); block-size: calc(100dvh - var(--suelo)); overflow-y: auto; overscroll-behavior: contain; background: var(--roca); color: var(--roca-texto); scrollbar-width: thin; scrollbar-color: var(--roca-3) transparent; }
+.lateral-cont { position: relative; min-block-size: 100%; padding: 0.75rem 0.5rem 1rem 3rem; }
+/* El rack: dos rieles y una marca cada 24 px. La jaula es el equipo encendido. */
+.pique { position: absolute; inset-block: 0; inset-inline-start: 1rem; inline-size: 1.5rem; border-inline: 2px solid var(--roca-3); }
+.pique, .mina::before { background-image: linear-gradient(to bottom, var(--roca-3) 1px, transparent 1px); background-size: 100% var(--marco, 1.5rem); background-color: var(--roca-hueco); }
+.cable { position: absolute; inset-block: 0; inset-inline-start: calc(50% - 1px); inline-size: 2px; background: var(--lampara); clip-path: inset(0 0 calc(100% - var(--jaula, 0px)) 0); transition: clip-path var(--mueve); }
+.jaula { position: absolute; inset-inline: 2px; inset-block-start: 0; block-size: 1.375rem; translate: 0 calc(var(--jaula, 0px) - 0.6875rem); background: var(--lampara); border-radius: 2px; box-shadow: inset 0 0 0 2px var(--lampara), inset 0 0 0 4px var(--roca); transition: translate var(--mueve); }
+.lateral h2 { margin: 0.75rem 0 0.125rem; padding-inline: 0.5rem; font-size: var(--t-nota); font-weight: var(--w-medio); font-stretch: 100%; letter-spacing: 0; color: var(--roca-texto-2); }
+.nav-item { position: relative; display: flex; align-items: center; gap: 0.5rem; min-block-size: 1.875rem; padding: 0.25rem 0.5rem; border-radius: var(--r); color: var(--roca-texto); text-decoration: none; font-size: var(--t-mando); font-stretch: var(--a-angosta); line-height: 1.2; transition: background-color var(--tinte); }
+.nav-item::before { content: ''; position: absolute; inset-inline-start: -0.5rem; inline-size: 0.5rem; block-size: 2px; background: var(--roca-3); }
+.nav-item.dudoso::before { inset-inline-start: -0.625rem; inline-size: 0.625rem; background: repeating-linear-gradient(to right, var(--roca-texto-2) 0 3px, transparent 3px 5px); }
+.nav-item .ico { color: var(--roca-texto-2); }
+.nav-item:active { background: var(--roca-3); }
+@media (hover: hover) { .nav-item:hover { background: var(--roca-2); color: #fff; } }
+/* Sin cambiar el grosor de la letra: el menú no puede moverse al elegir. */
+.nav-item[aria-current='page'] { background: var(--roca-2); color: #fff; }
+.nav-item[aria-current='page']::before { background: var(--lampara); }
+.nav-item[aria-current='page'] .ico { color: var(--lampara); }
+.nav-texto { flex: 1; }
+.nav-n { font-size: var(--t-nota); color: var(--roca-texto-2); }
+/* El número en verde agua avisa que ese tema trae novedades. */
+.nav-n.con-novedad { color: #6bd6cf; font-weight: var(--w-medio); }
+.nav-item.apagado .nav-texto { color: var(--roca-texto-2); }
+.velo { position: fixed; inset: 0; z-index: 14; background: rgb(3 14 17 / 55%); transition: opacity var(--tinte); @starting-style { opacity: 0; } }
+
+main { min-inline-size: 0; }
+.pagina { max-inline-size: calc(90rem + var(--margen) * 2); padding: 1.5rem var(--margen) 3.5rem; }
+.pagina-cab { display: grid; gap: 0.375rem; margin-block-end: 1rem; }
+.pagina-cab h1:focus, .portada h1:focus, .ficha h2:focus, .seccion:focus { outline: none; }
+.pagina-cab h1 .novedad { margin-inline-start: 0.75rem; font-stretch: 100%; letter-spacing: 0; vertical-align: 0.3em; }
+.pagina-desc { max-inline-size: 78ch; color: var(--tinta-2); text-wrap: balance; }
+.pagina-pie { margin-block-start: 2rem; max-inline-size: var(--medida); color: var(--tinta-2); }
+.aviso-datos { display: flex; gap: 0.625rem; margin: 1rem var(--margen) 0; padding: 0.75rem 1rem; border: 1px solid var(--warn); border-radius: var(--r); background: var(--papel); color: var(--warn); }
+
+/* ------------------------------------------------------------ modo presentación */
+.barra-presentar { position: fixed; inset: auto auto 1rem 50%; translate: -50% 0; z-index: 25; display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: var(--r2); background: var(--roca); color: var(--roca-texto); box-shadow: var(--sombra); white-space: nowrap; }
+html[data-presentar] .app { grid-template-columns: minmax(0, 1fr); }
+html[data-presentar] .lateral, html[data-presentar] .abrir-buscador, html[data-presentar] .herramientas, html[data-presentar] .menu-boton { display: none; }
+html[data-presentar] .pagina { padding-block-end: 6rem; margin-inline: auto; }
+html[data-presentar] .globales { margin-inline-start: auto; }
+html[data-presentar] .aviso { inset-block-end: 5.5rem; }
+
+@media (max-width: 1360px) {
+  .abrir-buscador { flex-basis: 13rem; }
+  .abrir-buscador kbd { display: none; }
+}
+@media (max-width: 1240px) {
+  .boton-icono.con-texto { inline-size: 2.5rem; padding: 0; justify-content: center; }
+  .boton-icono .bi-texto { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 1100px) {
+  :root { --lateral: 15rem; }
+  .abrir-buscador { flex: none; inline-size: 2.5rem; padding: 0; justify-content: center; }
+  .ab-texto { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 960px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .cabecera { gap: 0 0.25rem; padding-inline-end: 0.5rem; }
+  .marca { inline-size: auto; flex: 1; padding-inline-start: 0; }
+  .castillete { display: none; }
+  .menu-boton { order: -1; margin-inline-start: 0.375rem; }
+  /* En el celular los filtros se van con la página: arriba queda fijo solo lo indispensable. */
+  .franja-globales { background: var(--fondo); }
+  .franja-globales .globales { overflow-x: auto; padding: 0.625rem 1rem; scrollbar-width: none; }
+  .abrir-buscador { border: 0; background: none; margin: 0; min-block-size: 2.5rem; }
+  .herramientas { margin: 0; }
+  .herramientas button:not(:last-child) { display: none; }
+  .lateral { position: fixed; inset: 0 auto 0 0; z-index: 15; inline-size: min(19rem, 86vw); block-size: 100dvh; padding-block-start: var(--suelo); translate: -102% 0; visibility: hidden; transition: translate 190ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 190ms; }
+  .menu-abierto .lateral { translate: 0 0; visibility: visible; box-shadow: var(--sombra); transition: translate 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s; }
+  .nav-item { min-block-size: 2.75rem; font-size: var(--t-texto); font-stretch: 95%; }
+  .barra-presentar { inline-size: calc(100% - 1rem); justify-content: center; flex-wrap: wrap; }
+}
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) { .lateral, .menu-abierto .lateral { transition: none; } }
+@media (max-width: 420px) { .marca-sub { display: none; } }
+@media (max-width: 370px) { .marca strong { font-size: var(--t-texto); font-stretch: 96%; } }

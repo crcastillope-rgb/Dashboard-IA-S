@@ -1,0 +1,326 @@
+{
+  "id": "nvidia",
+  "titulo": "NVIDIA",
+  "categoria": "Empresas",
+  "icono": "chip",
+  "orden": 30,
+  "descripcion": "Qué lanza NVIDIA, dónde invierte, cuánto gana, qué le permiten exportar y quién la dirige.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "frente": {
+      "etiqueta": "Frente",
+      "tipo": "categoria"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "estado",
+      "tonos": {
+        "Confirmado": "ok",
+        "Lo dice la empresa": "neutral",
+        "Sin confirmar": "warn"
+      }
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "frente"
+    }
+  ],
+  "panel": {
+    "hoy": "NVIDIA vende más que nunca: US$ 115.800 millones en el último trimestre, y su nueva generación, Vera Rubin, ya se arrienda en Amazon. Pero vive su peor crisis de dirección: Jensen Huang renunció en noviembre, volvió a los 12 días y hoy la investigan tres agencias.",
+    "disputa": "A quién le puede vender. Dejó de enviar chips a China, y el Congreso aprobó una ley que endurece los controles. En Europa, la Comisión revisará si puede comprar Hugging Face, el sitio donde se comparten los modelos abiertos.",
+    "importa": "Sus precios y su stock definen cuánto cuesta usar IA. Si arriendas GPU, la demanda no afloja. Si publicas o bajas modelos en Hugging Face, sigue la decisión de Bruselas."
+  },
+  "kpis": [
+    {
+      "titulo": "noticias",
+      "regla": "count"
+    },
+    {
+      "titulo": "confirmadas",
+      "regla": "count",
+      "donde": {
+        "certeza": "Confirmado"
+      }
+    },
+    {
+      "titulo": "sobre su dirección",
+      "regla": "count",
+      "donde": {
+        "frente": "Dirección y controles"
+      }
+    },
+    {
+      "titulo": "la más nueva",
+      "regla": "max",
+      "campo": "fecha",
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué tratan",
+      "campo": "frente",
+      "span": 6
+    },
+    {
+      "tipo": "donut",
+      "titulo": "Qué tan confirmado está",
+      "campo": "certeza",
+      "span": 6
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo pasó",
+      "fecha": "fecha",
+      "color": "frente",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las noticias",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "frente",
+        "fecha",
+        "certeza",
+        "que_paso",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "S&P le baja la nota de crédito a NVIDIA por cómo la dirigen",
+      "area": "Negocio",
+      "frente": "Dirección y controles",
+      "fecha": "2026-12-22",
+      "certeza": "Confirmado",
+      "que_paso": "La nota bajó de AA a AA-, y S&P avisó que podría bajarla otra vez. Dice que el negocio sigue fuerte: su duda es la dirección, porque los altos ejecutivos supervisaron mal y no se enteraron de alertas internas. De fondo hay fallas en los controles contables e investigaciones sobre exportaciones, que todavía no prueban una infracción.",
+      "por_que_importa": "El riesgo de NVIDIA hoy está en su dirección y en las reglas, no en sus ventas. Si dependes solo de sus chips, conviene tener probado un segundo proveedor.",
+      "que_viene": "La nota quedó con perspectiva negativa: S&P la bajaría de nuevo si se rompieron reglas de exportación, si NVIDIA pierde mercado o si su deuda crece demasiado.",
+      "fuente": "https://virginiabusiness.com/sp-downgrades-nvidia-by-one-notch-amid-governance-concerns-export-scrutiny/",
+      "mas_fuentes": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/  |  https://247wallst.com/investing/2026/12/23/sp-just-cut-nvidias-credit-rating-and-its-not-about-the-money/",
+      "nota_fuente": "Solo prensa: la nota principal es de Reuters. No abrimos el informe original de S&P.",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Bruselas revisará la compra de Hugging Face por NVIDIA",
+      "area": "Negocio",
+      "frente": "Compras e inversiones",
+      "fecha": "2026-12-21",
+      "certeza": "Confirmado",
+      "que_paso": "La Comisión Europea revisará la compra, de unos US$ 12.900 millones, en lugar de Alemania, Irlanda e Italia, porque ningún país se opuso. NVIDIA todavía tiene que presentarla formalmente y no puede cerrarla antes de la decisión. Promete que el sitio seguirá abierto y que aceptará chips de la competencia.",
+      "por_que_importa": "Si bajas o publicas modelos en Hugging Face, por ahora nada cambia. Guarda copia propia de los pesos y datos que usas en producción, por si las reglas del sitio cambian.",
+      "que_viene": "NVIDIA espera cerrar la compra en la primera mitad de 2027.",
+      "fuente": "https://www.brusselstimes.com/2459809/eu-commission-takes-control-of-nvidias-ai-deal-with-hugging-face",
+      "mas_fuentes": "https://blogs.nvidia.com/blog/2026/09/03/nvidia-to-acquire-hugging-face/  |  https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm  |  https://stockanalysis.com/news/eu-to-review-nvidia-hugging-face-deal/",
+      "nota_fuente": "El anuncio de la Comisión lo contamos por la prensa, porque su página no se dejó leer completa. El precio y las condiciones salen de NVIDIA.",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Huang dice que Vera Rubin ya está «en plena producción»",
+      "area": "Chips y centros de datos",
+      "frente": "Chips",
+      "fecha": "2026-12-21",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Jensen Huang lo escribió en un correo a los empleados que publicó CNBC. Es una afirmación más firme que las anteriores sobre su nueva generación de chips. Al día siguiente contó que hay un equipo interino listo para dirigir la empresa en una emergencia.",
+      "por_que_importa": "Si esperas cupo de Vera Rubin para 2027, es buena señal, pero es solo su palabra. Lo que cuenta es qué nubes ya lo arriendan y a qué precio.",
+      "fuente": "https://www.thestreet.com/investing/jensen-huang-ends-nvidia-holiday-email-with-3-blunt-words",
+      "mas_fuentes": "https://247wallst.com/investing/2026/12/23/sp-just-cut-nvidias-credit-rating-and-its-not-about-the-money/",
+      "nota_fuente": "Solo prensa: el correo es interno y lo publicó CNBC.",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "NVIDIA deja de enviar el H200 a China y no pedirá permiso para otro chip",
+      "area": "Chips y centros de datos",
+      "frente": "Exportación",
+      "fecha": "2026-12-09",
+      "certeza": "Confirmado",
+      "que_paso": "Lo informó en su informe trimestral: los envíos pararon en noviembre y no busca licencias para un sucesor. El H200 era el chip que Estados Unidos sí dejaba vender en China. En nueve meses anotó una pérdida de US$ 400 millones por inventario y compras comprometidas.",
+      "por_que_importa": "China queda para sus propios chips. Los modelos chinos se van a afinar cada vez más para Huawei: antes de elegir uno abierto, revisa si corre bien en tu equipo.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Tres agencias de Estados Unidos y varios estados investigan a NVIDIA",
+      "area": "Leyes y seguridad",
+      "frente": "Dirección y controles",
+      "fecha": "2026-12-09",
+      "certeza": "Confirmado",
+      "que_paso": "El informe trimestral confirma que la SEC, Justicia y Comercio investigan ventas ligadas a Megaspeed, un cliente de Singapur, el control de exportaciones y la conducta de Huang. Revela además una citación de un gran jurado en diciembre de 2025, y ocho demandas de accionistas.",
+      "por_que_importa": "Podría terminar en multas que NVIDIA llama posibles e importantes. Para quien compra chips, el efecto más probable es más papeleo: que te pidan declarar quién los usa y dónde.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+      "mas_fuentes": "https://thenextweb.com/news/nvidia-probes-sec-doj-commerce-10-q-taiwan-fines-grand-jury",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "NVIDIA es garante de US$ 118.000 millones en centros de datos ajenos",
+      "area": "Negocio",
+      "frente": "Compras e inversiones",
+      "fecha": "2026-12-09",
+      "certeza": "Confirmado",
+      "que_paso": "Casi todo, US$ 105.000 millones, respalda los arriendos de un campus de SB Energy en Ohio que usará una filial de OpenAI. El informe trimestral dice que hasta ahora no ha tenido que pagar nada por esas garantías.",
+      "por_que_importa": "NVIDIA ayuda a financiar los edificios donde se usan sus chips. Si un cliente grande falla, el golpe también le llega: pésalo antes de firmar un contrato largo de cómputo.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+      "mas_fuentes": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Huang pierde acciones por US$ 189 millones y baja su sueldo a un dólar",
+      "area": "Negocio",
+      "frente": "Dirección y controles",
+      "fecha": "2026-12-07",
+      "certeza": "Confirmado",
+      "que_paso": "NVIDIA informó a la bolsa que Huang renunció en noviembre por faltar al código de conducta y a la política de conflictos de interés. Tras volver, no recibirá bonos hasta el fin del año fiscal 2028 ni acciones en la próxima ronda. Otros cuatro ejecutivos reciben US$ 15 millones en acciones cada uno para que se queden.",
+      "por_que_importa": "Aclara por qué renunció, algo que en noviembre quedó en duda. No cambia productos ni precios, pero muestra que la dirección todavía está en ajuste.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000100/nvda-20261207.htm",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "NVIDIA reconoce fallas graves en sus controles y atrasa su informe",
+      "area": "Negocio",
+      "frente": "Dirección y controles",
+      "fecha": "2026-12-04",
+      "certeza": "Confirmado",
+      "que_paso": "Avisó que no llegaba a tiempo con el informe trimestral por la investigación de su directorio y la revisión de envíos a Taiwán. Admitió que la alta dirección no dio el ejemplo y que ya no se puede confiar en lo que había concluido sobre su control interno. Según NVIDIA, eso no cambió sus cifras ya publicadas.",
+      "por_que_importa": "Las ventas publicadas siguen en pie. Lo que quedó en duda es cómo la empresa vigila a quién le vende, y de ahí vienen las nuevas reglas de exportación.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Vera Rubin ya se arrienda en Amazon, en las instancias EC2 P7",
+      "area": "Chips y centros de datos",
+      "frente": "Chips",
+      "fecha": "2026-12-01",
+      "certeza": "Confirmado",
+      "que_paso": "Amazon abrió a todos sus clientes los servidores con la nueva generación de NVIDIA: desde 8 GPU en una máquina hasta 72 conectadas entre sí. Según las empresas, el armario de 72 tiene 2,3 veces más cómputo que el de la generación anterior, GB300.",
+      "por_que_importa": "La GPU cuesta unos US$ 25,8 por hora sin descuento, según un registro de precios. Compara el costo por token y no por hora: solo conviene si ocupas la velocidad extra.",
+      "fuente": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+      "mas_fuentes": "https://aws.amazon.com/ec2/instance-types/p7/  |  https://www.cloudzero.com/blog/ai-pricing-changes",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "NVIDIA abre modelos para robots, autos y biología",
+      "area": "Robots y autos",
+      "frente": "Modelos y programas",
+      "fecha": "2026-12-01",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "En su conferencia de Washington presentó GR00T 2 para robots (el acceso anticipado llegará «pronto»), Alpamayo 2 Edge para autos, CodonFM para biología y una prueba que mide qué tan riesgoso es un modelo. También adelantó Nemotron 4 Super, que tiene su propia ficha.",
+      "por_que_importa": "Si trabajas en robots o biología, tienes modelos chicos que puedes ajustar con tus datos sin partir de cero. Revisa la licencia de cada uno: no todos usan la misma.",
+      "fuente": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Jensen Huang vuelve a dirigir NVIDIA 12 días después de renunciar",
+      "area": "Negocio",
+      "frente": "Dirección y controles",
+      "fecha": "2026-11-23",
+      "certeza": "Confirmado",
+      "que_paso": "El directorio lo repuso por unanimidad como presidente ejecutivo, tras consultar a altos funcionarios de Estados Unidos. Había renunciado el 11 de noviembre, y Colette Kress lo reemplazó mientras tanto. Sigue abierta la investigación sobre su relación con una exejecutiva de Megaspeed, un cliente.",
+      "por_que_importa": "Es el origen de casi todo lo que le pasa hoy a NVIDIA: la nota de crédito, las investigaciones y la nueva ley de exportación. Sirve para entender esas noticias.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+      "mas_fuentes": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm  |  https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "NVIDIA duplica sus ventas: US$ 115.800 millones en tres meses",
+      "area": "Negocio",
+      "frente": "Resultados",
+      "fecha": "2026-11-17",
+      "certeza": "Confirmado",
+      "que_paso": "Vendió 103 % más que un año antes, y el 93 % vino de centros de datos. Para el trimestre que termina en enero espera US$ 130.000 millones, sin contar ventas de chips de centro de datos a China, y un margen más bajo que el actual.",
+      "por_que_importa": "La demanda de chips no afloja: no cuentes con que baje pronto el arriendo de GPU. Si vas a necesitar mucha capacidad en 2027, conviene reservarla.",
+      "que_viene": "El trimestre cierra el 31 de enero de 2027. NVIDIA todavía no fija el día en que dará los resultados.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm",
+      "mas_fuentes": "https://fourweekmba.com/nvidia-earnings-date/",
+      "empresa": "NVIDIA",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

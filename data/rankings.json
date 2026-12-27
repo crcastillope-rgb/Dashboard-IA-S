@@ -1,0 +1,103 @@
+{
+  "_nota": "Qué mide cada ranking y cómo leerlo. El orden es el de la página. «id» es el nombre que usa la columna «ranking» de data/topics/rankings.json. «escala»: puntos = se dibuja un punto con su margen; porcentaje y cantidad = barra desde cero.",
+  "rankings": [
+    {
+      "id": "Arena Texto",
+      "mide": "Qué respuesta prefieren las personas cuando comparan dos sin saber de qué modelo son.",
+      "lectura": "Mide gusto, no exactitud: una respuesta agradable puede estar equivocada. Es la tabla que Arena muestra al entrar: descuenta cuánto influyen el largo y el formato.",
+      "sitio": "Arena (antes LMArena)",
+      "url": "https://arena.ai/leaderboard/text",
+      "datos": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "escala": "puntos"
+    },
+    {
+      "id": "Arena Web",
+      "mide": "Qué página web prefieren las personas entre dos hechas con el mismo encargo.",
+      "lectura": "Premia cómo se ve y cómo funciona la página, no la calidad del código por dentro.",
+      "sitio": "Arena (antes LMArena)",
+      "url": "https://arena.ai/leaderboard/code/webdev",
+      "datos": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "escala": "puntos"
+    },
+    {
+      "id": "Arena Agentes",
+      "mide": "Qué tan bien terminan tareas de varios pasos los agentes, en sesiones de personas reales.",
+      "lectura": "Arena no explica la escala: el número sirve para ordenar, no para decir cuánto mejor es uno. Su página muestra el mismo orden con otros números; estos son los que publica para descargar, que traen el margen.",
+      "sitio": "Arena (antes LMArena)",
+      "url": "https://arena.ai/leaderboard/agent",
+      "datos": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "escala": "puntos"
+    },
+    {
+      "id": "Arena Imagen",
+      "mide": "Qué imagen prefieren las personas entre dos hechas con el mismo texto.",
+      "lectura": "Mide gusto. No revisa si la imagen respeta derechos ni si el texto dentro de ella está bien escrito.",
+      "sitio": "Arena (antes LMArena)",
+      "url": "https://arena.ai/leaderboard/text-to-image",
+      "datos": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "escala": "puntos"
+    },
+    {
+      "id": "Arena Video",
+      "mide": "Qué video prefieren las personas entre dos hechos con el mismo texto.",
+      "lectura": "Los primeros lugares tienen pocos votos todavía, así que su margen es amplio.",
+      "sitio": "Arena (antes LMArena)",
+      "url": "https://arena.ai/leaderboard/text-to-video",
+      "datos": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "escala": "puntos"
+    },
+    {
+      "id": "Epoch ECI",
+      "mide": "Capacidad general: resume más de 50 pruebas en un solo número.",
+      "lectura": "Los márgenes son anchos y casi todos los primeros se cruzan. GPT-Ada encabeza la lista, pero solo se usa por invitación.",
+      "sitio": "Epoch AI",
+      "url": "https://epoch.ai/eci",
+      "datos": "https://epoch.ai/data/eci_scores.csv",
+      "licencia": "CC BY",
+      "escala": "puntos"
+    },
+    {
+      "id": "Artificial Analysis",
+      "mide": "Un índice de pruebas que corre la propia firma, con foco en trabajo de oficina, código y ciencia.",
+      "lectura": "Mostramos solo los tres primeros: sus condiciones no permiten copiar la tabla entera. No publica margen de error en esa vista.",
+      "sitio": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "datos": "https://artificialanalysis.ai/leaderboards/models",
+      "escala": "puntos",
+      "parcial": true
+    },
+    {
+      "id": "Terminal-Bench 4.1",
+      "mide": "Cuántas tareas reales resuelve un agente trabajando en una terminal.",
+      "lectura": "El resultado es del modelo junto con su programa de agente. El primero, Copilot Fusion, no es un modelo: reparte el trabajo entre varios. La página no pone fecha a la tabla; usamos el día en que la leímos.",
+      "sitio": "Terminal-Bench",
+      "url": "https://www.tbench.ai/?version=4.1",
+      "datos": "https://www.tbench.ai/?version=4.1",
+      "escala": "porcentaje"
+    },
+    {
+      "id": "SWE-bench Pro V2",
+      "mide": "Cuántos problemas reales de programas de código abierto arregla un agente.",
+      "lectura": "Úsalo con cuidado: el primero ya resuelve 98 %, así que casi no separa a los mejores. Scale lo guarda entre sus pruebas antiguas y no incluye los modelos de noviembre y diciembre. La página no pone fecha a la tabla.",
+      "sitio": "Scale AI",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "datos": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "escala": "porcentaje"
+    },
+    {
+      "id": "OpenRouter",
+      "mide": "Uso real: cuántos tokens pasaron por cada modelo en la última semana dentro de OpenRouter.",
+      "lectura": "Mide popularidad, no calidad. Los modelos baratos y los agentes que gastan mucho suben más rápido.",
+      "sitio": "OpenRouter",
+      "url": "https://openrouter.ai/rankings",
+      "datos": "https://openrouter.ai/rankings",
+      "licencia": "CC BY 4.0",
+      "escala": "cantidad"
+    }
+  ]
+}

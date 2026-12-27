@@ -1,0 +1,357 @@
+{
+  "_nota": "Ficha de las empresas principales: origen, relación con el tema, a qué se dedica, una nota, qué significa para quien lee y sus fuentes.",
+  "fecha": "2026-12-27",
+  "fichas": {
+    "openai": {
+      "intro": "**OpenAI** es un laboratorio de IA de Estados Unidos. Partió en 2015 como organización sin fines de lucro. Desde octubre de 2025 la empresa se llama OpenAI Group PBC y la controla esa misma organización, hoy OpenAI Foundation.",
+      "relacion": [
+        "Hace ChatGPT, Codex y los modelos GPT. El 11 de diciembre de 2026 renovó el mayor, GPT-6.3 Astra, que va primero en la tabla de texto de Arena."
+      ],
+      "dedica_intro": "Vende modelos y los productos que hace con ellos:",
+      "dedica": [
+        {
+          "t": "Modelos por API",
+          "d": "La línea va de Luna, el más chico, a Astra, el mayor. En el medio están Terra y Sol."
+        },
+        {
+          "t": "ChatGPT y Codex",
+          "d": "Sus aplicaciones para conversar y para programar. Desde diciembre, ChatGPT también puede manejar el computador, con Skydive."
+        },
+        {
+          "t": "Voz e imagen",
+          "d": "GPT-Live-1.2 conversa y mira video a la vez, y GPT-Image-2.6 crea y edita imágenes."
+        },
+        {
+          "t": "Modelos con acceso limitado",
+          "d": "GPT-Ada y GPT-6.2 Cyber están en vista previa y no son para todo el público."
+        }
+      ],
+      "nota": "Al cambiar de estructura, en octubre de 2025, la fundación quedó con cerca de 26 % de la empresa y Microsoft, con cerca de 27 %.",
+      "significa": [
+        {
+          "t": "Anota qué versión usas",
+          "d": "Renueva sus modelos cada pocas semanas y apaga los viejos con fecha. GPT-4o y GPT-4.1 salen de la API el 14 de enero de 2027."
+        },
+        {
+          "t": "Puedes contratarlo en Amazon",
+          "d": "Si tu empresa ya compra en AWS, no necesitas otro contrato."
+        }
+      ],
+      "fuentes": [
+        "https://openai.com/our-structure/",
+        "https://openai.com/index/introducing-gpt-6-3-astra",
+        "https://developers.openai.com/api/docs/deprecations",
+        "https://openai.com/index/openai-aws-reinvent-2026"
+      ]
+    },
+    "anthropic": {
+      "intro": "**Anthropic** (oficialmente Anthropic PBC) es un laboratorio de IA de Estados Unidos, con sede en San Francisco. Lo fundó en enero de 2021 un grupo que venía de OpenAI. Es una corporación de beneficio público.",
+      "relacion": [
+        "Hace Claude. El 21 de diciembre de 2026 sacó Opus 5.6 y Sonnet 5.6, al mismo precio que las versiones anteriores."
+      ],
+      "dedica_intro": "Vende modelos y aplicaciones para trabajar con ellos:",
+      "dedica": [
+        {
+          "t": "Modelos por API",
+          "d": "De menor a mayor precio son Haiku, Sonnet, Opus y Fable."
+        },
+        {
+          "t": "Claude y Claude Code",
+          "d": "Su asistente y su herramienta para programar con agentes."
+        },
+        {
+          "t": "Modelos con acceso limitado",
+          "d": "Mythos 5.2 es el mismo modelo que Fable 5.2 con menos filtros de ciberseguridad y biología. Solo lo reciben organizaciones verificadas."
+        }
+      ],
+      "nota": "Se transa en el Nasdaq desde el 19 de noviembre de 2026, con el código ANT. Este dashboard se investigó con Claude, que es de Anthropic: sus noticias siguen las mismas reglas que las demás.",
+      "significa": [
+        {
+          "t": "Mismo precio no es misma cuenta",
+          "d": "Opus 5.6 y Sonnet 5.6 cuestan igual por token, pero la empresa avisa que Sonnet 5.6 sale cerca de 10 % más caro en Claude Code. Mide tu caso."
+        },
+        {
+          "t": "Un límite nuevo",
+          "d": "Opus 5.6 no ayuda a preentrenar modelos de lenguaje: esos pedidos pasan a Opus 5.5. Sonnet 5.6 no tiene ese bloqueo."
+        }
+      ],
+      "fuentes": [
+        "https://www.anthropic.com/company",
+        "https://www.anthropic.com/news/ipo-close",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://en.wikipedia.org/wiki/Anthropic"
+      ]
+    },
+    "google": {
+      "intro": "**Google** (Estados Unidos) hace su IA en Google DeepMind. Ese equipo nació en abril de 2023, al juntar DeepMind, un laboratorio de 2010 que Google compró en 2014, con su otro equipo, Google Brain.",
+      "relacion": [
+        "Hace los modelos Gemini. Entre el 10 de noviembre y el 18 de diciembre de 2026 abrió cuatro: Carbon, Hydrogen, Neon y Helium."
+      ],
+      "dedica_intro": "Hace modelos, aplicaciones y también sus propios chips:",
+      "dedica": [
+        {
+          "t": "Modelos Gemini",
+          "d": "Carbon es el más potente, Neon va al medio, y Hydrogen y Helium son los rápidos, para mucho volumen."
+        },
+        {
+          "t": "Imagen y mundos",
+          "d": "Nano Banana 3 edita imágenes por capas y Genie 4 crea mundos que se recorren."
+        },
+        {
+          "t": "Ciencia",
+          "d": "AlphaFold trabaja con proteínas, AlphaGenome con ADN y WeatherNext con el clima."
+        },
+        {
+          "t": "Chips TPU",
+          "d": "Los diseña para entrenar y usar modelos. Presentó cuatro durante 2026."
+        }
+      ],
+      "nota": "La sede de Google DeepMind está en Londres.",
+      "significa": [
+        {
+          "t": "Revisa el caché",
+          "d": "Desde el 12 de enero de 2027 cobra por guardar instrucciones en caché con Gemini 4. Se puede desactivar antes."
+        },
+        {
+          "t": "Cambia de modelo antes del alza",
+          "d": "Gemini 3.8 Flash y 3.6 Flash duplican su precio el 1 de enero. Helium y Hydrogen quedan costando lo mismo."
+        }
+      ],
+      "fuentes": [
+        "https://deepmind.google/about/",
+        "https://ai.google.dev/gemini-api/docs/pricing?authuser=9",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "https://en.wikipedia.org/wiki/Google_DeepMind"
+      ]
+    },
+    "nvidia": {
+      "intro": "**NVIDIA** es una empresa de Estados Unidos que diseña chips, equipos y programas para IA. La fundaron Jensen Huang, Chris Malachowsky y Curtis Priem el 5 de abril de 1993.",
+      "relacion": [
+        "En su último trimestre informado vendió US$ 115.800 millones, y 93 % vino de centros de datos. Tiene su propio tema en este dashboard."
+      ],
+      "dedica_intro": "Vende casi todo lo que lleva un centro de datos de IA:",
+      "dedica": [
+        {
+          "t": "Chips y armarios completos",
+          "d": "Vera Rubin es su generación nueva; la anterior es Grace Blackwell."
+        },
+        {
+          "t": "Programas",
+          "d": "CUDA, de 2006, es la base con que se programan sus chips."
+        },
+        {
+          "t": "Modelos abiertos",
+          "d": "Publica los Nemotron, para agentes, y otros para robots, autos y biología."
+        }
+      ],
+      "nota": "Quiere comprar Hugging Face, el sitio donde se comparten los modelos abiertos, por unos US$ 12.900 millones. La Comisión Europea revisará la compra.",
+      "significa": [
+        {
+          "t": "El arriendo se mueve",
+          "d": "Un registro contó 98 alzas en 12 proveedores desde fines de octubre, aunque otro índice ve la mediana sin cambios. Compara antes de firmar."
+        },
+        {
+          "t": "Si usas Hugging Face",
+          "d": "NVIDIA promete que seguirá abierto y que aceptará chips de otras marcas. Todavía falta que aprueben la compra."
+        }
+      ],
+      "fuentes": [
+        "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/",
+        "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm",
+        "https://blogs.nvidia.com/blog/2026/09/03/nvidia-to-acquire-hugging-face/",
+        "https://www.cloudzero.com/blog/ai-pricing-changes"
+      ]
+    },
+    "spacex": {
+      "intro": "**SpaceX** (Space Exploration Technologies Corp., Estados Unidos) fabrica cohetes y satélites, y desde febrero de 2026 es dueña de xAI, la empresa de IA que Elon Musk fundó en 2023. Ese equipo hoy se llama SpaceX Super Intelligence.",
+      "relacion": [
+        "Hace Grok. En el tercer trimestre de 2026, la IA ya fue más de la mitad de sus ingresos: arriendo de centros de datos, Cursor y Grok."
+      ],
+      "dedica_intro": "En IA hace esto:",
+      "dedica": [
+        {
+          "t": "Grok",
+          "d": "Su modelo y asistente. Grok 4.7, de septiembre de 2026, sigue siendo el más nuevo."
+        },
+        {
+          "t": "Centros de datos",
+          "d": "Entrena en Colossus 2, en Memphis, y arrienda cómputo a otras empresas."
+        },
+        {
+          "t": "Cursor",
+          "d": "Un editor de código con IA. Terminó de comprarlo el 14 de agosto de 2026."
+        },
+        {
+          "t": "X",
+          "d": "La red social, que xAI había comprado en marzo de 2025."
+        }
+      ],
+      "nota": "Tesla y Neuralink también están ligadas a Elon Musk, pero son empresas aparte. Todas están en el tema «Elon Musk».",
+      "significa": [
+        {
+          "t": "Un solo proveedor",
+          "d": "Si usas Cursor, Grok o chips arrendados a SpaceX, dependes de una sola empresa."
+        },
+        {
+          "t": "No planifiques con sus fechas",
+          "d": "Grok 4.8 se ha corrido más de una vez. Cuenta con lo que ya se puede usar."
+        }
+      ],
+      "fuentes": [
+        "https://spacexsi.com/news",
+        "https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/",
+        "https://en.wikipedia.org/wiki/XAI_(company)",
+        "https://dealroom.co/news/177205-spacex-connects-colossus-2-to-tva-grid-musk-claims-nearly-1gw-boost/"
+      ]
+    },
+    "meta": {
+      "intro": "**Meta** (Estados Unidos) es la dueña de Facebook, Instagram y WhatsApp. Su IA la hace Meta Superintelligence Labs, un equipo que Mark Zuckerberg anunció el 30 de junio de 2025 y que dirige Alexandr Wang.",
+      "relacion": [
+        "Hace los modelos Muse. Muse Video 2, del 16 de diciembre de 2026, va primero en la tabla de video de Arena."
+      ],
+      "dedica_intro": "Usa la IA en sus aplicaciones y también la vende:",
+      "dedica": [
+        {
+          "t": "Modelos por API",
+          "d": "Muse Wonder es el mayor y Muse Ember, el más chico y barato."
+        },
+        {
+          "t": "Video e imagen",
+          "d": "Muse Video 2 hace clips de hasta 30 segundos con sonido."
+        },
+        {
+          "t": "Modelos abiertos",
+          "d": "Muse Glimmer salió en agosto de 2026 con licencia Apache. Antes publicó la familia Llama."
+        }
+      ],
+      "nota": "Varios estados de Estados Unidos investigan a Muse, su agente, por el manejo de datos personales.",
+      "significa": [
+        {
+          "t": "Barato para mucho volumen",
+          "d": "Muse Ember 1.1 cuesta US$ 0,07 de entrada y 0,35 de salida por millón de tokens."
+        },
+        {
+          "t": "Cuidado con los datos",
+          "d": "Antes de conectar Muse a correos o cuentas, mira qué están preguntando los estados que lo investigan."
+        }
+      ],
+      "fuentes": [
+        "https://dev.meta.ai/models/muse-ember",
+        "https://research.meta.ai/blog/muse-video2-and-image2",
+        "https://thenextweb.com/news/florida-meta-muse-privacy-subpoena",
+        "https://en.wikipedia.org/wiki/Meta_Superintelligence_Labs"
+      ]
+    },
+    "microsoft": {
+      "intro": "**Microsoft** (Estados Unidos) vende IA dentro de Windows, Microsoft 365, GitHub y su nube, Azure. Su división Microsoft AI, creada en marzo de 2024, hace además modelos propios. La dirige Mustafa Suleyman; desde marzo de 2026, Copilot tiene otro jefe, Jacob Andreou.",
+      "relacion": [
+        "Es dueña de parte de OpenAI: tenía cerca de 27 % en octubre de 2025. A la vez saca modelos propios, como MAI Code 2."
+      ],
+      "dedica_intro": "En IA vende sobre todo esto:",
+      "dedica": [
+        {
+          "t": "Copilot",
+          "d": "El asistente que viene en sus productos."
+        },
+        {
+          "t": "Copilot Fusion",
+          "d": "Reparte cada tarea de código entre varios modelos. Va primero en Terminal-Bench 4.1, casi empatado con otros cinco."
+        },
+        {
+          "t": "Modelos propios",
+          "d": "MAI Code 2, para programar, y Aion 1.0 Instruct, que corre dentro de Windows."
+        },
+        {
+          "t": "Azure",
+          "d": "La nube donde se arriendan modelos y GPU."
+        }
+      ],
+      "nota": "Azure y Amazon Web Services son las primeras nubes que entran a la Ley de Mercados Digitales de Europa.",
+      "significa": [
+        {
+          "t": "Mide Copilot Fusion",
+          "d": "No eliges el modelo y pagas la tarifa de cada uno. El descuento de 30 % termina el 31 de diciembre de 2026."
+        },
+        {
+          "t": "Un modelo local en Windows",
+          "d": "Aion lee nueve veces más texto que Phi Silica, el anterior. Si habías ajustado Phi Silica con tus datos, revisa qué tienes que cambiar."
+        }
+      ],
+      "fuentes": [
+        "https://openai.com/our-structure/",
+        "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/",
+        "https://en.wikipedia.org/wiki/Microsoft_AI",
+        "https://www.tbench.ai/?version=4.1"
+      ]
+    },
+    "deepseek": {
+      "intro": "**DeepSeek** (oficialmente Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co.) es un laboratorio de IA chino, con sede en Hangzhou. Nació en julio de 2023 de High-Flyer, un fondo de inversión, y lo dirige su fundador, Liang Wenfeng.",
+      "relacion": [
+        "Publica modelos abiertos y baratos. DeepSeek-V4.1-Flash-1214 es el más usado en OpenRouter, por lejos."
+      ],
+      "dedica_intro": "Hace dos cosas:",
+      "dedica": [
+        {
+          "t": "Modelos abiertos",
+          "d": "Los pesos de DeepSeek-V4.1-Flash-1214 tienen licencia MIT: se pueden usar en productos que se venden."
+        },
+        {
+          "t": "API barata",
+          "d": "Ese modelo cuesta US$ 0,15 de entrada y 0,60 de salida por millón de tokens."
+        }
+      ],
+      "nota": "En mayo de 2026 quedó valorada en US$ 52.000 millones, según Wikipedia. En octubre, otra ronda la llevó a unos US$ 90.000 millones, según Stock Analysis.",
+      "significa": [
+        {
+          "t": "Abierto no es liviano",
+          "d": "Tiene 763 mil millones de parámetros. En un computador común no cabe: hay que arrendar GPU o usar la API."
+        }
+      ],
+      "fuentes": [
+        "https://api-docs.deepseek.com/updates",
+        "https://openrouter.ai/rankings",
+        "https://en.wikipedia.org/wiki/DeepSeek",
+        "https://stockanalysis.com/news/deepseek-weighs-250b-ipo-valuation/"
+      ]
+    },
+    "mistral": {
+      "intro": "**Mistral AI** es un laboratorio de IA francés, con sede en París. Lo fundaron en abril de 2023 tres investigadores: Arthur Mensch, Guillaume Lample y Timothée Lacroix.",
+      "relacion": [
+        "Hace modelos de pesos abiertos. El 17 de diciembre de 2026 publicó versiones preliminares de Mistral 5 Flash y Nano, preentrenados junto con NVIDIA."
+      ],
+      "dedica_intro": "Hace modelos y los adapta para empresas:",
+      "dedica": [
+        {
+          "t": "Mistral Large 4",
+          "d": "Su modelo mayor, de un billón de parámetros. Entiende imágenes."
+        },
+        {
+          "t": "Mistral 5 Flash y Nano",
+          "d": "Los chicos de la quinta generación. Nano cabe en una sola GPU."
+        },
+        {
+          "t": "Ciencia",
+          "d": "Mistral Discovery trabaja con universidades y tiene una carta de intención con el CERN."
+        }
+      ],
+      "nota": "Entre sus inversionistas están ASML, Microsoft, BNP Paribas y Andreessen Horowitz.",
+      "significa": [
+        {
+          "t": "Lee la licencia",
+          "d": "Los pesos se pueden usar en un negocio, pero si los ofreces como servicio (Large 4) o tu empresa es muy grande (Mistral 5) necesitas un acuerdo."
+        },
+        {
+          "t": "Una opción europea",
+          "d": "Sirve si tu organización pide un proveedor de la Unión Europea."
+        }
+      ],
+      "fuentes": [
+        "https://mistral.ai/news/mistral-5/",
+        "https://mistral.ai/news/mistral-large-4-oss/",
+        "https://en.wikipedia.org/wiki/Mistral_AI",
+        "https://mistral.ai/news/mistral-discovery/"
+      ]
+    }
+  }
+}

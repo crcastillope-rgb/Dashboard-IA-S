@@ -1,0 +1,1467 @@
+{
+ "_nota": "Empresas y modelos que el dashboard reconoce dentro de los textos para enlazar registros. «alias» son las formas en que aparecen escritos; se respetan las mayúsculas. «dueno» es la empresa que hizo el modelo o que compró a la otra.",
+ "entidades": [
+  {
+   "id": "openai",
+   "nombre": "OpenAI",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "OpenAI",
+    "ChatGPT",
+    "Codex"
+   ]
+  },
+  {
+   "id": "anthropic",
+   "nombre": "Anthropic",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Anthropic",
+    "Claude",
+    "Claude Code"
+   ]
+  },
+  {
+   "id": "google",
+   "nombre": "Google",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Google DeepMind",
+    "DeepMind",
+    "Google",
+    "Gemini",
+    "Vertex AI"
+   ]
+  },
+  {
+   "id": "meta",
+   "nombre": "Meta",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Meta",
+    "Muse",
+    "Muse Code"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "nombre": "Microsoft",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Microsoft",
+    "Azure",
+    "Copilot",
+    "GitHub Copilot"
+   ]
+  },
+  {
+   "id": "spacex",
+   "nombre": "SpaceX",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "SpaceX",
+    "xAI",
+    "Grok",
+    "SpaceX Super Intelligence"
+   ]
+  },
+  {
+   "id": "mistral",
+   "nombre": "Mistral",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Francia",
+   "alias": [
+    "Mistral",
+    "Mistral AI"
+   ]
+  },
+  {
+   "id": "deepseek",
+   "nombre": "DeepSeek",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "DeepSeek"
+   ]
+  },
+  {
+   "id": "alibaba",
+   "nombre": "Alibaba",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "Alibaba",
+    "Qwen"
+   ]
+  },
+  {
+   "id": "moonshot",
+   "nombre": "Moonshot AI",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "Moonshot AI",
+    "Moonshot",
+    "Kimi"
+   ]
+  },
+  {
+   "id": "minimax",
+   "nombre": "MiniMax",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "MiniMax"
+   ]
+  },
+  {
+   "id": "zai",
+   "nombre": "Z.ai",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "Z.ai"
+   ]
+  },
+  {
+   "id": "tencent",
+   "nombre": "Tencent",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "Tencent"
+   ]
+  },
+  {
+   "id": "bytedance",
+   "nombre": "ByteDance",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "ByteDance"
+   ]
+  },
+  {
+   "id": "thinking-machines",
+   "nombre": "Thinking Machines",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Thinking Machines"
+   ]
+  },
+  {
+   "id": "kling",
+   "nombre": "Kling AI",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "China",
+   "alias": [
+    "Kling AI"
+   ]
+  },
+  {
+   "id": "stability",
+   "nombre": "Stability AI",
+   "clase": "empresa",
+   "tipo": "Laboratorio de IA",
+   "pais": "Reino Unido",
+   "alias": [
+    "Stability AI"
+   ]
+  },
+  {
+   "id": "nvidia",
+   "nombre": "NVIDIA",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Estados Unidos",
+   "alias": [
+    "NVIDIA",
+    "Nvidia"
+   ]
+  },
+  {
+   "id": "amd",
+   "nombre": "AMD",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Estados Unidos",
+   "alias": [
+    "AMD"
+   ]
+  },
+  {
+   "id": "intel",
+   "nombre": "Intel",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Intel"
+   ]
+  },
+  {
+   "id": "huawei",
+   "nombre": "Huawei",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "China",
+   "alias": [
+    "Huawei",
+    "Ascend"
+   ]
+  },
+  {
+   "id": "micron",
+   "nombre": "Micron",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Micron"
+   ]
+  },
+  {
+   "id": "tsmc",
+   "nombre": "TSMC",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Taiwán",
+   "alias": [
+    "TSMC"
+   ]
+  },
+  {
+   "id": "etched",
+   "nombre": "Etched",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Etched"
+   ]
+  },
+  {
+   "id": "arm",
+   "nombre": "Arm",
+   "clase": "empresa",
+   "tipo": "Chips",
+   "pais": "Reino Unido",
+   "alias": [
+    "Arm"
+   ]
+  },
+  {
+   "id": "amazon",
+   "nombre": "Amazon",
+   "clase": "empresa",
+   "tipo": "Nube y equipos",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Amazon",
+    "Amazon Web Services",
+    "AWS",
+    "Bedrock",
+    "SageMaker"
+   ]
+  },
+  {
+   "id": "oracle",
+   "nombre": "Oracle",
+   "clase": "empresa",
+   "tipo": "Nube y equipos",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Oracle"
+   ]
+  },
+  {
+   "id": "coreweave",
+   "nombre": "CoreWeave",
+   "clase": "empresa",
+   "tipo": "Nube y equipos",
+   "pais": "Estados Unidos",
+   "alias": [
+    "CoreWeave"
+   ]
+  },
+  {
+   "id": "hpe",
+   "nombre": "HPE",
+   "clase": "empresa",
+   "tipo": "Nube y equipos",
+   "pais": "Estados Unidos",
+   "alias": [
+    "HPE"
+   ]
+  },
+  {
+   "id": "apple",
+   "nombre": "Apple",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Apple",
+    "Siri"
+   ]
+  },
+  {
+   "id": "tesla",
+   "nombre": "Tesla",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Tesla"
+   ]
+  },
+  {
+   "id": "neuralink",
+   "nombre": "Neuralink",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Neuralink"
+   ]
+  },
+  {
+   "id": "hugging-face",
+   "nombre": "Hugging Face",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Hugging Face"
+   ]
+  },
+  {
+   "id": "github",
+   "nombre": "GitHub",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "GitHub"
+   ],
+   "dueno": "microsoft"
+  },
+  {
+   "id": "cursor",
+   "nombre": "Cursor",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Cursor"
+   ],
+   "dueno": "spacex"
+  },
+  {
+   "id": "databricks",
+   "nombre": "Databricks",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Databricks"
+   ]
+  },
+  {
+   "id": "replit",
+   "nombre": "Replit",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Replit"
+   ]
+  },
+  {
+   "id": "cline",
+   "nombre": "Cline",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Cline"
+   ],
+   "dueno": "replit"
+  },
+  {
+   "id": "cognition",
+   "nombre": "Cognition",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Cognition",
+    "Devin"
+   ]
+  },
+  {
+   "id": "servicenow",
+   "nombre": "ServiceNow",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "pais": "Estados Unidos",
+   "alias": [
+    "ServiceNow"
+   ]
+  },
+  {
+   "id": "litellm",
+   "nombre": "LiteLLM",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "alias": [
+    "LiteLLM"
+   ]
+  },
+  {
+   "id": "langflow",
+   "nombre": "Langflow",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "alias": [
+    "Langflow"
+   ]
+  },
+  {
+   "id": "vite",
+   "nombre": "Vite",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "alias": [
+    "Vite"
+   ]
+  },
+  {
+   "id": "npm",
+   "nombre": "npm",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "alias": [
+    "npm"
+   ]
+  },
+  {
+   "id": "pypi",
+   "nombre": "PyPI",
+   "clase": "empresa",
+   "tipo": "Herramientas y código",
+   "alias": [
+    "PyPI"
+   ]
+  },
+  {
+   "id": "pjm",
+   "nombre": "PJM",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Estados Unidos",
+   "alias": [
+    "PJM"
+   ]
+  },
+  {
+   "id": "getty",
+   "nombre": "Getty Images",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Getty Images",
+    "Getty"
+   ]
+  },
+  {
+   "id": "laion",
+   "nombre": "LAION",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Alemania",
+   "alias": [
+    "LAION"
+   ]
+  },
+  {
+   "id": "new-york-times",
+   "nombre": "The New York Times",
+   "clase": "empresa",
+   "tipo": "Otra empresa",
+   "pais": "Estados Unidos",
+   "alias": [
+    "The New York Times"
+   ]
+  },
+  {
+   "id": "artificial-analysis",
+   "nombre": "Artificial Analysis",
+   "clase": "empresa",
+   "tipo": "Mide o informa sobre IA",
+   "alias": [
+    "Artificial Analysis"
+   ]
+  },
+  {
+   "id": "epoch",
+   "nombre": "Epoch AI",
+   "clase": "empresa",
+   "tipo": "Mide o informa sobre IA",
+   "alias": [
+    "Epoch AI",
+    "Epoch"
+   ]
+  },
+  {
+   "id": "openrouter",
+   "nombre": "OpenRouter",
+   "clase": "empresa",
+   "tipo": "Mide o informa sobre IA",
+   "alias": [
+    "OpenRouter"
+   ]
+  },
+  {
+   "id": "testingcatalog",
+   "nombre": "TestingCatalog",
+   "clase": "empresa",
+   "tipo": "Mide o informa sobre IA",
+   "alias": [
+    "TestingCatalog"
+   ]
+  },
+  {
+   "id": "comision-europea",
+   "nombre": "Comisión Europea",
+   "clase": "empresa",
+   "tipo": "Gobierno o regulador",
+   "pais": "Unión Europea",
+   "alias": [
+    "Comisión Europea",
+    "Bruselas"
+   ]
+  },
+  {
+   "id": "congreso-eeuu",
+   "nombre": "Congreso de Estados Unidos",
+   "clase": "empresa",
+   "tipo": "Gobierno o regulador",
+   "pais": "Estados Unidos",
+   "alias": [
+    "Congreso de Estados Unidos"
+   ]
+  },
+  {
+   "id": "congreso-chile",
+   "nombre": "Congreso de Chile",
+   "clase": "empresa",
+   "tipo": "Gobierno o regulador",
+   "pais": "Chile",
+   "alias": [
+    "Congreso de Chile",
+    "Senado de Chile"
+   ]
+  },
+  {
+   "id": "gpt-6-3-astra",
+   "nombre": "GPT-6.3 Astra",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-6.3 Astra",
+    "gpt-6.3-astra"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-ada",
+   "nombre": "GPT-Ada",
+   "clase": "modelo",
+   "tipo": "Ciencia",
+   "alias": [
+    "GPT-Ada"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "claude-opus-5-6",
+   "nombre": "Claude Opus 5.6",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Claude Opus 5.6",
+    "Opus 5.6",
+    "claude-opus-5-6"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "claude-sonnet-5-6",
+   "nombre": "Claude Sonnet 5.6",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Claude Sonnet 5.6",
+    "Sonnet 5.6",
+    "claude-sonnet-5-6"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "claude-fable-5-2",
+   "nombre": "Claude Fable 5.2",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Claude Fable 5.2",
+    "Fable 5.2",
+    "Claude Mythos 5.2",
+    "Mythos 5.2"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "gemini-helium",
+   "nombre": "Gemini Helium",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Gemini Helium",
+    "Helium",
+    "gemini-helium"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-4-neon",
+   "nombre": "Gemini 4 Neon",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Gemini 4 Neon",
+    "gemini-4-neon"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-4-carbon",
+   "nombre": "Gemini 4 Carbon",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Gemini 4 Carbon",
+    "gemini-4-carbon"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "nombre": "Gemini 4 Hydrogen",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Gemini 4 Hydrogen"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gpt-6-2-astra",
+   "nombre": "GPT-6.2 Astra",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-6.2 Astra"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-6-2-sol",
+   "nombre": "GPT-6.2 Sol",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "GPT-6.2 Sol",
+    "gpt-6.2-sol"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-6-1-terra",
+   "nombre": "GPT-6.1 Terra",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-6.1 Terra",
+    "gpt-6.1-terra"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "nombre": "Claude Haiku 5.5",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Claude Haiku 5.5",
+    "Haiku 5.5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "muse-wonder",
+   "nombre": "Muse Wonder",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Muse Wonder",
+    "Muse Wonder Full"
+   ],
+   "dueno": "meta"
+  },
+  {
+   "id": "muse-ember-1-1",
+   "nombre": "Muse Ember 1.1",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Muse Ember 1.1"
+   ],
+   "dueno": "meta"
+  },
+  {
+   "id": "mai-code-2",
+   "nombre": "MAI Code 2",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "MAI Code 2"
+   ],
+   "dueno": "microsoft"
+  },
+  {
+   "id": "qwen4-max",
+   "nombre": "Qwen4-Max",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Qwen4-Max"
+   ],
+   "dueno": "alibaba"
+  },
+  {
+   "id": "minimax-m4",
+   "nombre": "MiniMax M4",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "MiniMax M4"
+   ],
+   "dueno": "minimax"
+  },
+  {
+   "id": "kimi-k3-2-flash",
+   "nombre": "Kimi K3.2 Flash",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Kimi K3.2 Flash"
+   ],
+   "dueno": "moonshot"
+  },
+  {
+   "id": "glm-5-4",
+   "nombre": "GLM-5.4",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "GLM-5.4",
+    "GLM 5.4"
+   ],
+   "dueno": "zai"
+  },
+  {
+   "id": "hy4-1-flash",
+   "nombre": "Hy4.1 flash",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Hy4.1 flash"
+   ],
+   "dueno": "tencent"
+  },
+  {
+   "id": "mistral-5-flash-y-nano",
+   "nombre": "Mistral 5 Flash y Nano",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Mistral 5 Flash y Nano",
+    "Mistral 5 Flash",
+    "Mistral 5 Nano"
+   ],
+   "dueno": "mistral"
+  },
+  {
+   "id": "deepseek-v4-1-flash-1214",
+   "nombre": "DeepSeek-V4.1-Flash-1214",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "DeepSeek-V4.1-Flash-1214",
+    "DeepSeek V4.1 Flash 1214",
+    "DeepSeek-V4.1-Flash"
+   ],
+   "dueno": "deepseek"
+  },
+  {
+   "id": "qwen4-35b-a3b",
+   "nombre": "Qwen4-35B-A3B",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Qwen4-35B-A3B"
+   ],
+   "dueno": "alibaba"
+  },
+  {
+   "id": "amazon-ergo-1-0",
+   "nombre": "Amazon Ergo 1.0",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Amazon Ergo 1.0",
+    "Ergo 1.0",
+    "Ergo"
+   ],
+   "dueno": "amazon"
+  },
+  {
+   "id": "inkling-2-mini",
+   "nombre": "Inkling 2 Mini",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Inkling 2 Mini"
+   ],
+   "dueno": "thinking-machines"
+  },
+  {
+   "id": "inkling-2-small",
+   "nombre": "Inkling 2 Small",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Inkling 2 Small"
+   ],
+   "dueno": "thinking-machines"
+  },
+  {
+   "id": "mistral-large-4",
+   "nombre": "Mistral Large 4",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Mistral Large 4"
+   ],
+   "dueno": "mistral"
+  },
+  {
+   "id": "kimi-k3-1-pro",
+   "nombre": "Kimi K3.1 Pro",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Kimi K3.1 Pro"
+   ],
+   "dueno": "moonshot"
+  },
+  {
+   "id": "nemotron-4-super",
+   "nombre": "Nemotron 4 Super",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Nemotron 4 Super",
+    "Nemotron 4"
+   ],
+   "dueno": "nvidia"
+  },
+  {
+   "id": "gpt-live-1-2",
+   "nombre": "GPT-Live-1.2",
+   "clase": "modelo",
+   "tipo": "Voz y música",
+   "alias": [
+    "GPT-Live-1.2"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gemini-live-duplex-1",
+   "nombre": "Gemini Live Duplex 1",
+   "clase": "modelo",
+   "tipo": "Voz y música",
+   "alias": [
+    "Gemini Live Duplex 1"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "muse-video-2-y-muse-image-2",
+   "nombre": "Muse Video 2 y Muse Image 2",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Muse Video 2 y Muse Image 2",
+    "Muse Video 2",
+    "Muse Image 2"
+   ],
+   "dueno": "meta"
+  },
+  {
+   "id": "nano-banana-3",
+   "nombre": "Nano Banana 3",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Nano Banana 3",
+    "Gemini Nano Banana 3"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gpt-image-2-6",
+   "nombre": "GPT-Image-2.6",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "GPT-Image-2.6",
+    "GPT-Image-2.6 Sunburst",
+    "GPT-Image-2.6 Flare",
+    "gpt-image-2.6-sunburst",
+    "gpt-image-2.6-flare"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "genie-4",
+   "nombre": "Genie 4",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Genie 4"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gpt-6-2-cyber",
+   "nombre": "GPT-6.2 Cyber",
+   "clase": "modelo",
+   "tipo": "Leyes y seguridad",
+   "alias": [
+    "GPT-6.2 Cyber"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gemini-titanium",
+   "nombre": "Gemini Titanium",
+   "clase": "modelo",
+   "tipo": "Leyes y seguridad",
+   "alias": [
+    "Gemini Titanium"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "nemotron-3-5-decision-8b",
+   "nombre": "Nemotron 3.5 Decision 8B",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Nemotron 3.5 Decision 8B"
+   ],
+   "dueno": "nvidia"
+  },
+  {
+   "id": "aion-1-0-instruct",
+   "nombre": "Aion 1.0 Instruct",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Aion 1.0 Instruct",
+    "Aion"
+   ],
+   "dueno": "microsoft"
+  },
+  {
+   "id": "gemini-4-argon",
+   "nombre": "Gemini 4 Argon",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Gemini 4 Argon"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "claude-fable-5-1",
+   "nombre": "Claude Fable 5.1",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Claude Fable 5.1",
+    "Fable 5.1"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "claude-opus-5-5",
+   "nombre": "Claude Opus 5.5",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Claude Opus 5.5",
+    "Opus 5.5",
+    "claude-opus-5-5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "claude-opus-5",
+   "nombre": "Claude Opus 5",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Claude Opus 5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "nombre": "Claude Sonnet 5.5",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Claude Sonnet 5.5",
+    "Sonnet 5.5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "gpt-6-astra",
+   "nombre": "GPT-6 Astra",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "GPT-6 Astra"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-image-2-5-sunburst",
+   "nombre": "GPT-Image-2.5 Sunburst",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "GPT-Image-2.5 Sunburst",
+    "2.5 Sunburst"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-image-2-5-flare",
+   "nombre": "GPT-Image-2.5 Flare",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "GPT-Image-2.5 Flare"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-image-2",
+   "nombre": "GPT-Image-2",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "GPT-Image-2",
+    "gpt-image-2"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "mai-image-2-7",
+   "nombre": "MAI-Image-2.7",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "MAI-Image-2.7"
+   ],
+   "dueno": "microsoft"
+  },
+  {
+   "id": "mai-image-2-6",
+   "nombre": "MAI-Image-2.6",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "MAI-Image-2.6"
+   ],
+   "dueno": "microsoft"
+  },
+  {
+   "id": "grok-imagine-image-2-0",
+   "nombre": "Grok Imagine Image 2.0",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Grok Imagine Image 2.0"
+   ],
+   "dueno": "spacex"
+  },
+  {
+   "id": "dreamina-seedance-2-6",
+   "nombre": "Dreamina Seedance 2.6",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Dreamina Seedance 2.6"
+   ],
+   "dueno": "bytedance"
+  },
+  {
+   "id": "gemini-omni-1-2-flash",
+   "nombre": "Gemini Omni 1.2 Flash",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Gemini Omni 1.2 Flash"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-omni-1-1-flash",
+   "nombre": "Gemini Omni 1.1 Flash",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Gemini Omni 1.1 Flash"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-omni-flash",
+   "nombre": "Gemini Omni Flash",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Gemini Omni Flash"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "kling-4-0",
+   "nombre": "Kling 4.0",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Kling 4.0"
+   ],
+   "dueno": "kling"
+  },
+  {
+   "id": "grok-imagine-video-1-5",
+   "nombre": "Grok Imagine Video 1.5",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Grok Imagine Video 1.5"
+   ],
+   "dueno": "spacex"
+  },
+  {
+   "id": "dreamina-seedance-2-5",
+   "nombre": "Dreamina Seedance 2.5",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Dreamina Seedance 2.5"
+   ],
+   "dueno": "bytedance"
+  },
+  {
+   "id": "dreamina-seedance-2-0",
+   "nombre": "Dreamina Seedance 2.0",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Dreamina Seedance 2.0"
+   ],
+   "dueno": "bytedance"
+  },
+  {
+   "id": "wan-3-0",
+   "nombre": "Wan 3.0",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Wan 3.0"
+   ],
+   "dueno": "alibaba"
+  },
+  {
+   "id": "copilot-fusion",
+   "nombre": "Copilot Fusion",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Copilot Fusion",
+    "GitHub Copilot Fusion"
+   ],
+   "dueno": "microsoft"
+  },
+  {
+   "id": "claude-sonnet-5",
+   "nombre": "Claude Sonnet 5",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Claude Sonnet 5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "kimi-k3",
+   "nombre": "Kimi K3",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "Kimi K3"
+   ],
+   "dueno": "moonshot"
+  },
+  {
+   "id": "gpt-5-6-terra",
+   "nombre": "GPT-5.6 Terra",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "GPT-5.6 Terra"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "minimax-m3-1-flash",
+   "nombre": "MiniMax M3.1 Flash",
+   "clase": "modelo",
+   "tipo": "Código y agentes",
+   "alias": [
+    "MiniMax M3.1 Flash"
+   ],
+   "dueno": "minimax"
+  },
+  {
+   "id": "deepseek-v4-1-flash-1017",
+   "nombre": "DeepSeek V4.1 Flash 1017",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "DeepSeek V4.1 Flash 1017"
+   ],
+   "dueno": "deepseek"
+  },
+  {
+   "id": "deepseek-v4-1-flash",
+   "nombre": "DeepSeek V4.1 Flash",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "DeepSeek V4.1 Flash"
+   ],
+   "dueno": "deepseek"
+  },
+  {
+   "id": "gpt-6-luna",
+   "nombre": "GPT-6 Luna",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-6 Luna",
+    "gpt-6-luna"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "glm-5-3-flash",
+   "nombre": "GLM 5.3 Flash",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GLM 5.3 Flash"
+   ],
+   "dueno": "zai"
+  },
+  {
+   "id": "hy4-flash",
+   "nombre": "Hy4 flash",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Hy4 flash"
+   ],
+   "dueno": "tencent"
+  },
+  {
+   "id": "gpt-4o",
+   "nombre": "GPT-4o",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-4o",
+    "GPT-4o mini",
+    "gpt-4o"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-4-1",
+   "nombre": "GPT-4.1",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-4.1",
+    "GPT-4.1 mini"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "gpt-5-1",
+   "nombre": "GPT-5.1",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "GPT-5.1"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "whisper",
+   "nombre": "Whisper",
+   "clase": "modelo",
+   "tipo": "Voz y música",
+   "alias": [
+    "Whisper",
+    "whisper-1"
+   ],
+   "dueno": "openai"
+  },
+  {
+   "id": "claude-opus-4-5",
+   "nombre": "Claude Opus 4.5",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Claude Opus 4.5",
+    "Opus 4.5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "claude-sonnet-4-5",
+   "nombre": "Claude Sonnet 4.5",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Claude Sonnet 4.5"
+   ],
+   "dueno": "anthropic"
+  },
+  {
+   "id": "kimi-k2",
+   "nombre": "Kimi K2",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Kimi K2"
+   ],
+   "dueno": "moonshot"
+  },
+  {
+   "id": "gemini-2-5-pro",
+   "nombre": "Gemini 2.5 Pro",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Gemini 2.5 Pro",
+    "gemini-2.5-pro"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-2-5-flash",
+   "nombre": "Gemini 2.5 Flash",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "re:Gemini 2\\.5 Flash(?![- ]?(?:Lite|Image))"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-2-5-flash-image",
+   "nombre": "Gemini 2.5 Flash Image",
+   "clase": "modelo",
+   "tipo": "Imagen y video",
+   "alias": [
+    "Gemini 2.5 Flash Image"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "gemini-3-8-flash",
+   "nombre": "Gemini 3.8 Flash",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Gemini 3.8 Flash"
+   ],
+   "dueno": "google"
+  },
+  {
+   "id": "grok-4-7",
+   "nombre": "Grok 4.7",
+   "clase": "modelo",
+   "tipo": "Texto y razonamiento",
+   "alias": [
+    "Grok 4.7"
+   ],
+   "dueno": "spacex"
+  }
+ ]
+}

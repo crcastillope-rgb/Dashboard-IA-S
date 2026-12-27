@@ -1,0 +1,282 @@
+{
+  "id": "calendario",
+  "titulo": "Lo que viene",
+  "categoria": "Riesgos y fechas",
+  "icono": "calendario",
+  "orden": 63,
+  "sugerido": true,
+  "descripcion": "Eventos y plazos con fecha fija, más las próximas fechas que mencionan los demás temas. Al tocar una fecha de otro tema se abre su registro.",
+  "actualizado": "2026-12-27",
+  "recoge": {
+    "campo": "fecha_futura",
+    "tipo": {
+      "modelos": "Modelo",
+      "apagados": "Apagado o precio",
+      "leyes": "Ley o juicio",
+      "seguridad": "Seguridad",
+      "*": "Empresa"
+    }
+  },
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué viene en una línea",
+      "tipo": "texto"
+    },
+    "fecha_futura": {
+      "etiqueta": "Cuándo",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "tipo": {
+      "etiqueta": "Tipo",
+      "tipo": "categoria"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "estado",
+      "tonos": {
+        "Confirmado": "ok",
+        "Lo dice la empresa": "neutral",
+        "Lo dicen sus autores": "neutral",
+        "Sin confirmar": "warn"
+      }
+    },
+    "que_paso": {
+      "etiqueta": "De qué se trata",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "tipo"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "fechas",
+      "regla": "count"
+    },
+    {
+      "titulo": "apagados o precios",
+      "regla": "count",
+      "donde": {
+        "tipo": "Apagado o precio"
+      }
+    },
+    {
+      "titulo": "leyes o juicios",
+      "regla": "count",
+      "donde": {
+        "tipo": "Ley o juicio"
+      }
+    },
+    {
+      "titulo": "la más cercana",
+      "regla": "min",
+      "campo": "fecha_futura",
+      "formato": "fecha",
+      "donde": {
+        "fecha_futura": {
+          "desde": "hoy"
+        }
+      }
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "timeline",
+      "titulo": "Las próximas fechas",
+      "fecha": "fecha_futura",
+      "color": "tipo",
+      "span": 8
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué son",
+      "campo": "tipo",
+      "span": 4
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las fechas",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "fecha_futura",
+        "tipo",
+        "empresa",
+        "area"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "CES 2027: la feria de tecnología de Las Vegas",
+      "tipo": "Evento",
+      "empresa": "CES",
+      "area": "Chips y centros de datos",
+      "fecha_futura": "2027-01-06",
+      "certeza": "Confirmado",
+      "que_paso": "Va del 6 al 9 de enero. Entre quienes dan las charlas principales están los jefes de Qualcomm, Lenovo y Waymo. La inteligencia artificial es uno de los temas destacados del programa.",
+      "por_que_importa": "Si vas a comprar computadores en enero, espera a ver qué anuncian Qualcomm y Lenovo.",
+      "fuente": "https://www.ces.tech/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Congreso Futuro 2027: gratis en Santiago y en todas las regiones",
+      "tipo": "Evento",
+      "empresa": "Congreso de Chile",
+      "area": "Ciencia",
+      "fecha_futura": "2027-01-11",
+      "certeza": "Confirmado",
+      "que_paso": "Es del 11 al 16 de enero en la Estación Mapocho, en Santiago. En regiones dura uno o dos días: Valparaíso y Biobío el 12, Coquimbo y Ñuble el 12 y 13, Antofagasta y Los Lagos el 14. El viernes 15 hay una cumbre sobre IA y trabajo.",
+      "por_que_importa": "La cumbre del 15 de enero trata de cómo la IA cambia el empleo: sirve si tienes que explicar el tema en tu organización. La entrada es gratis, pero hay que inscribirse.",
+      "fuente": "https://g5noticias.cl/2026/12/09/congreso-futuro-2027-abre-sus-inscripciones-gratuitas-e-invita-a-la-ciudadania-a-crear-su-propia-programacion/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "TSMC publica sus resultados y su pronóstico para comienzos de 2027",
+      "tipo": "Resultados",
+      "empresa": "TSMC",
+      "area": "Chips y centros de datos",
+      "fecha_futura": "2027-01-14",
+      "certeza": "Confirmado",
+      "que_paso": "El fabricante de chips presenta su cuarto trimestre a las 14:00 de Taiwán, 3:00 de la madrugada en Chile. Espera ventas de entre US$ 52.300 y 54.300 millones.",
+      "por_que_importa": "Lo que diga de sus ventas y su inversión da una pista de cuántos chips avanzados habrá este año, y de si el arriendo de GPU va a bajar o seguir subiendo.",
+      "fuente": "https://investor.tsmc.com/english/quarterly-results/2026/q4",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "ICML 2027 cierra la entrega de trabajos",
+      "tipo": "Plazo",
+      "empresa": "ICML",
+      "area": "Ciencia",
+      "fecha_futura": "2027-01-22",
+      "certeza": "Confirmado",
+      "que_paso": "El resumen se entrega hasta el 14 de enero y el trabajo completo, hasta el 22. La conferencia de aprendizaje automático es del 2 al 4 de agosto, con tutoriales antes y talleres después.",
+      "por_que_importa": "Si piensas enviar un trabajo, tu primera fecha es el 14 de enero, no el 22.",
+      "fuente": "https://icml.cc/Conferences/2027/Dates",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "MWC Barcelona 2027: la feria de telefonía móvil",
+      "tipo": "Evento",
+      "empresa": "MWC",
+      "area": "Negocio",
+      "fecha_futura": "2027-03-01",
+      "certeza": "Confirmado",
+      "que_paso": "Es del 1 al 4 de marzo en Fira Gran Via. Algunos pases tienen descuento si se compran antes del 31 de diciembre.",
+      "por_que_importa": "Si trabajas con IA en teléfonos o redes y piensas ir, compra el pase antes de que termine el año.",
+      "fuente": "https://www.mwcbarcelona.com/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "GTC 2027: la conferencia de NVIDIA, en San José",
+      "tipo": "Evento",
+      "empresa": "NVIDIA",
+      "area": "Chips y centros de datos",
+      "fecha_futura": "2027-03-15",
+      "certeza": "Confirmado",
+      "que_paso": "Va del 15 al 18 de marzo, con talleres el 14. La presentación principal es el primer día.",
+      "por_que_importa": "Si vas a firmar un arriendo largo de GPU, espera esa presentación o pide que el contrato te deje cambiar de chip.",
+      "fuente": "https://www.nvidia.com/gtc/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "ICLR 2027: conferencia de aprendizaje automático",
+      "tipo": "Evento",
+      "empresa": "ICLR",
+      "area": "Ciencia",
+      "fecha_futura": "2027-04-26",
+      "certeza": "Confirmado",
+      "que_paso": "La parte principal es del 26 al 28 de abril, y los talleres, el 29 y 30. La ciudad todavía no se anuncia.",
+      "por_que_importa": "Las decisiones salieron el 16 de diciembre, así que la lista de trabajos aceptados es una buena lectura para adelantarse.",
+      "fuente": "https://iclr.cc/Conferences/2027/Dates",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Microsoft Build 2027, en San Francisco",
+      "tipo": "Evento",
+      "empresa": "Microsoft",
+      "area": "Código y agentes",
+      "fecha_futura": "2027-06-09",
+      "certeza": "Confirmado",
+      "que_paso": "La conferencia para desarrolladores es el 9 y 10 de junio. Microsoft todavía no dice el lugar exacto.",
+      "por_que_importa": "Si tu trabajo depende de Azure, Copilot o GitHub, deja libres esos días o a alguien que siga los anuncios.",
+      "fuente": "https://www.thurrott.com/microsoft/344469/microsoft-build-is-going-back-to-san-francisco-on-june-9-10-2027",
+      "nota_fuente": "Microsoft lo anunció en X, que no se puede leer sin cuenta. Por eso la fuente es la nota de Thurrott.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "CVPR 2027: conferencia de visión por computador, en Seattle",
+      "tipo": "Evento",
+      "empresa": "CVPR",
+      "area": "Imagen y video",
+      "fecha_futura": "2027-06-20",
+      "certeza": "Confirmado",
+      "que_paso": "Es del 20 al 24 de junio en Seattle, Estados Unidos.",
+      "por_que_importa": "Si trabajas con imágenes, video o robots, es la reunión más directa para tu tema.",
+      "fuente": "https://cvpr.thecvf.com/Conferences/2027",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Cumbre de IA de Ginebra: gobiernos y empresas hablan de reglas",
+      "tipo": "Evento",
+      "empresa": "Gobierno de Suiza",
+      "area": "Leyes y seguridad",
+      "fecha_futura": "2027-06-21",
+      "certeza": "Confirmado",
+      "que_paso": "Es el 21 y 22 de junio en Palexpo. Es la quinta cumbre internacional sobre cómo gobernar la IA. En las mismas fechas, del 21 al 24, va AI for Good, de la agencia de telecomunicaciones de la ONU.",
+      "por_que_importa": "Uno de sus dos temas es el uso confiable y seguro de la IA. Si trabajas en cumplimiento, sigue qué se firma ahí.",
+      "fuente": "https://www.bakom.admin.ch/en/geneva-ai-summit-2027-international-summit-on-artificial-intelligence-in-geneva",
+      "mas_fuentes": "https://www.itu.int/hub/2026/11/the-next-chapter-for-ai-in-geneva/",
+      "revisado": "2026-12-27"
+    }
+  ],
+  "ordenado": "Lo más próximo primero"
+}

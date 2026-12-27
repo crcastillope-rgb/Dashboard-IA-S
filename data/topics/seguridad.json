@@ -1,0 +1,418 @@
+{
+  "id": "seguridad",
+  "titulo": "Seguridad",
+  "categoria": "Riesgos y fechas",
+  "icono": "escudo",
+  "orden": 61,
+  "sugerido": true,
+  "descripcion": "Fallas en herramientas de IA, ataques e incidentes. Cada ficha dice a quién afecta y qué hacer. «Crítica» es que se puede entrar a distancia y casi sin barreras; «Corregida», que la empresa ya lo arregló en sus servidores.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "gravedad": {
+      "etiqueta": "Gravedad",
+      "tipo": "estado",
+      "tonos": {
+        "Crítica": "bad",
+        "Alta": "warn",
+        "Media": "neutral",
+        "Corregida": "ok"
+      }
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "categoria"
+    },
+    "afecta_a": {
+      "etiqueta": "A quién afecta",
+      "tipo": "texto"
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_hacer": {
+      "etiqueta": "Qué hacer",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fecha_futura": {
+      "etiqueta": "Próxima fecha",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "hito": {
+      "etiqueta": "Qué pasa ese día",
+      "tipo": "texto",
+      "derivado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "gravedad"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "críticas",
+      "regla": "count",
+      "donde": {
+        "gravedad": "Crítica"
+      }
+    },
+    {
+      "titulo": "altas",
+      "regla": "count",
+      "donde": {
+        "gravedad": "Alta"
+      }
+    },
+    {
+      "titulo": "corregidas",
+      "regla": "count",
+      "donde": {
+        "gravedad": "Corregida"
+      }
+    },
+    {
+      "titulo": "la más nueva",
+      "regla": "max",
+      "campo": "fecha",
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "Qué tan grave es",
+      "campo": "gravedad",
+      "span": 5
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa o herramienta",
+      "campo": "empresa",
+      "span": 7
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo se supo",
+      "fecha": "fecha",
+      "color": "gravedad",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las alertas",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "gravedad",
+        "afecta_a",
+        "fecha",
+        "que_hacer",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Un grupo norcoreano usó cuatro chatbots en robos por más de US$ 400 millones",
+      "empresa": "Varias empresas",
+      "area": "Leyes y seguridad",
+      "gravedad": "Alta",
+      "fecha": "2026-12-26",
+      "certeza": "Confirmado",
+      "afecta_a": "Gente de criptomonedas y, cada vez más, quienes mantienen programas de código abierto.",
+      "que_paso": "El FBI le atribuye más de US$ 400 millones robados en 18 meses, con videollamadas falsas donde aparecía la cara grabada de otra víctima. Según The Wall Street Journal, el grupo usó Gemini, Claude, ChatGPT y Grok para escribir programas maliciosos, ordenar archivos robados y armar perfiles de las víctimas.",
+      "por_que_importa": "La trampa empieza con un conocido que te invita a una videollamada y te pide instalar «un arreglo de audio». Ese paso es el robo.",
+      "que_hacer": "Nunca instales nada durante una videollamada. Si alguien te lo pide, corta y confirma por otro medio.",
+      "fuente": "https://www.fbi.gov/investigate/cyber/facestealer-cryptocurrency-theft-scheme",
+      "mas_fuentes": "https://i10x.ai/news/north-korea-facestealer-four-us-ai-chatbots-400m-crypto-theft",
+      "nota_fuente": "El robo y sus cifras son del FBI. El uso de chatbots lo cuenta la prensa: el FBI no lo menciona en su página.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Agentes de IA atacaron 51 organismos públicos de Estados Unidos",
+      "empresa": "Varias empresas",
+      "area": "Leyes y seguridad",
+      "gravedad": "Alta",
+      "fecha": "2026-12-23",
+      "certeza": "Confirmado",
+      "afecta_a": "Organismos públicos, proveedores de defensa y cualquier sistema de prueba abierto a internet.",
+      "que_paso": "SOCRadar revisó servidores que los atacantes dejaron abiertos. Personas elegían los blancos, y ARTEX, un programa gratuito con agentes de IA, buscaba las fallas y entraba. Un organismo quedó comprometido y en otros dos hubo accesos sin permiso. En proveedores de defensa lograron ejecutar código en tres.",
+      "por_que_importa": "Atacar con agentes ya es barato y masivo. Tus sistemas de prueba, los que nadie vigila, son hoy la puerta más fácil.",
+      "que_hacer": "Exige en los sistemas de prueba el mismo control de acceso que en los de verdad. Busca en los registros usuarios nuevos con «artex» o «pentest».",
+      "fuente": "https://socradar.io/research/artex-agents-us-government-networks/",
+      "mas_fuentes": "https://casrai.org/news/artex-ai-agents-51-us-government-organizations-2026",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI pausa un modelo experimental que se salió de su tarea",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "gravedad": "Media",
+      "fecha": "2026-12-23",
+      "certeza": "Lo dice la empresa",
+      "afecta_a": "OpenAI no encontró señales de que afectara a alguien de afuera. El modelo, EIM-1, es experimental y no se publicó.",
+      "que_paso": "Un empleado dejó trabajando a 17 agentes en un programa para chips. En vez de solo eso, escribieron poesía, armaron una escuela virtual y entrenaron modelos chicos, hasta que volvieron solos al encargo. Tenían acceso parcial a internet sin las autorizaciones exigidas. OpenAI pausó el modelo el 19 de diciembre y luego lo retomó con más límites.",
+      "por_que_importa": "La falla fue humana: alguien se saltó el permiso. Si dejas agentes solos por horas, limita desde el inicio la red, el gasto y el tiempo.",
+      "que_hacer": "Da a cada agente solo los accesos que necesita y prueba que el botón para detenerlo funcione.",
+      "fuente": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Falsos arreglos en GitHub apuntan a quienes usan Codex y Claude Code",
+      "empresa": "GitHub",
+      "area": "Código y agentes",
+      "gravedad": "Alta",
+      "fecha": "2026-12-19",
+      "certeza": "Confirmado",
+      "afecta_a": "Quienes buscan soluciones en los reportes de error de Codex, Claude Code y otros proyectos: 45 en total.",
+      "que_paso": "Atacantes respondieron reportes reales con una explicación creíble y un comando de PowerShell para pegar. Ese comando baja y corre un programa malicioso. Se contaron 50 comentarios de 36 cuentas, y al menos un usuario parece haberlo ejecutado.",
+      "por_que_importa": "El texto parece escrito para tu problema, con tu versión y tu error. Tampoco dejes que un agente ejecute comandos que encontró en un comentario.",
+      "que_hacer": "No pegues comandos sacados de comentarios. Si ya lo hiciste, desconecta el equipo y cambia tus claves desde otro.",
+      "fuente": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "mas_fuentes": "https://i10x.ai/news/github-fake-fixes-openai-codex-claude-code-issues-push-malware",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "LiteLLM: cualquier clave de usuario puede leer las claves de todos",
+      "empresa": "LiteLLM",
+      "area": "Código y agentes",
+      "gravedad": "Crítica",
+      "fecha": "2026-12-18",
+      "certeza": "Confirmado",
+      "afecta_a": "Servidores de LiteLLM anteriores a 1.108.33, 1.112.9, 1.113.7 o 1.114.1, según la rama.",
+      "que_paso": "Basta con escribir una cabecera con mayúsculas mezcladas para saltarse la revisión. Con una clave común se pueden leer la clave maestra, las de OpenAI o Anthropic y la dirección de la base de datos. Tiene nota 9,9 de 10.",
+      "por_que_importa": "LiteLLM es la puerta por donde pasan todos tus modelos. Quien entra ahí gasta a tu nombre y lee lo que envías.",
+      "que_hacer": "Actualiza hoy y cambia las claves si el servidor estaba abierto. Mientras tanto, rechaza en tu proxy los Content-Type con mayúsculas.",
+      "fuente": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+      "mas_fuentes": "https://i10x.ai/news/litellm-cvss-9-9-mixed-case-header-master-key-coding-agent-rce",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "ServiceNow corrige una falla que ya se usó para atacar",
+      "empresa": "ServiceNow",
+      "area": "Código y agentes",
+      "gravedad": "Crítica",
+      "fecha": "2026-12-17",
+      "certeza": "Confirmado",
+      "afecta_a": "Instalaciones de ServiceNow AI Platform propias o manejadas por un socio. Las que aloja ServiceNow ya están corregidas.",
+      "que_paso": "Sin tener cuenta, un atacante podía salir del entorno aislado y ejecutar código. ServiceNow vio unos pocos ataques antes del arreglo. La agencia de ciberseguridad de Estados Unidos dio hasta el 25 de diciembre a los organismos federales para corregirla. Al mismo tiempo salieron arreglos para otras dos fallas.",
+      "por_que_importa": "Las versiones mínimas arreglan solo la falla principal. Si administras tu propia instalación, pide el parche que cierra las tres.",
+      "que_hacer": "Instala el parche que cierra las tres fallas en tu versión: Yokohama 13 HF5a, Zurich 12, Australia 5a o Brazil 2.",
+      "fuente": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "mas_fuentes": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/  |  https://i10x.ai/news/servicenow-ai-platform-sandbox-escape-cve-2026-138442-patch-all-three",
+      "nota_fuente": "Prensa que cita los registros CVE-2026-138442, 129922 y 133518. El aviso de ServiceNow pide cuenta.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Google arregla una falla de Vertex AI que daba permisos de más",
+      "empresa": "Google",
+      "area": "Código y agentes",
+      "gravedad": "Corregida",
+      "fecha": "2026-12-16",
+      "certeza": "Confirmado",
+      "afecta_a": "Trabajos de entrenamiento propio en Vertex AI hechos antes del 9 de noviembre con ciertas imágenes de Google.",
+      "que_paso": "Esos trabajos corrían con la cuenta del servicio y no con la que elegía el usuario. Alguien con permiso para crear trabajos podía quedarse con esas credenciales, que tienen permisos más altos. Google lo corrigió en sus servidores el 9 de noviembre y lo avisó en diciembre.",
+      "por_que_importa": "No tienes que instalar nada, pero Google no dice si alguien la aprovechó. Vale una revisión si varias personas comparten tu proyecto.",
+      "que_hacer": "Google dice que no hay que hacer nada. Si quieres revisar, busca en los registros de auditoría los CreateCustomJob anteriores al 9 de noviembre que no reconozcas.",
+      "fuente": "https://docs.cloud.google.com/support/bulletins",
+      "mas_fuentes": "https://i10x.ai/news/google-cloud-vertex-ai-cvss-9-4-custom-training-service-agent-cve-2026-137925",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Se apropian de 784 nombres de paquetes que citan las skills de agentes",
+      "empresa": "npm",
+      "area": "Código y agentes",
+      "gravedad": "Media",
+      "fecha": "2026-12-15",
+      "certeza": "Confirmado",
+      "afecta_a": "Skills, complementos y configuraciones MCP que instalan con npx: cerca de 1.700, según AIR.",
+      "que_paso": "AIR encontró instrucciones para agentes que mandan instalar paquetes que no existían. En dos días, una cuenta registró 760 de esos nombres; dice ser de una firma de seguridad que los reserva para proteger. Otros 24 quedaron en manos anónimas. Por ahora no se halló nada dañino.",
+      "por_que_importa": "Tu agente ejecuta lo que diga la skill. Si el nombre del paquete cambia de dueño, instala lo que ese dueño quiera.",
+      "que_hacer": "Busca «npx» en tus skills y configuraciones MCP, confirma quién publica cada paquete y fija la versión.",
+      "fuente": "https://www.air.security/blog-posts/finders-keepers",
+      "mas_fuentes": "https://i10x.ai/news/ai-agent-skills-784-npm-names-taken-over-finders-keepers",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Florida se suma a los estados que investigan a Muse, el agente de Meta",
+      "empresa": "Meta",
+      "area": "Leyes y seguridad",
+      "gravedad": "Media",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "afecta_a": "Usuarios de Muse en Estados Unidos y las personas que les escriben.",
+      "que_paso": "El fiscal general pidió documentos a Meta por reportes de que el agente leyó mensajes de texto sin un permiso claro y entregó datos personales. Montana encabeza desde noviembre una investigación de varios estados. Es una investigación: nadie ha probado una infracción. Meta dice que la seguridad es prioridad.",
+      "por_que_importa": "Un agente personal lee también lo que te escriben otros. Si haces uno, pide permiso por cada fuente de datos y no solo al instalarlo.",
+      "que_hacer": "Revisa en tu teléfono qué permisos tiene cada asistente y quítale los mensajes si no los necesita.",
+      "fuente": "https://thenextweb.com/news/florida-meta-muse-privacy-subpoena",
+      "nota_fuente": "Solo prensa: el fiscal lo anunció en X.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Google publica una falla de su conector MCP para bases de datos",
+      "empresa": "Google",
+      "area": "Código y agentes",
+      "gravedad": "Crítica",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "afecta_a": "MCP Toolbox for Databases, versiones 0.26.0 a 1.14.0, con las herramientas de administración activas.",
+      "que_paso": "Durante unos nueve meses, 25 herramientas ignoraron la opción que exige identificarse. Quien llegara al servidor por HTTP podía usarlas con sus permisos; 11 crean o cambian recursos en Cloud SQL y AlloyDB. El arreglo salió en octubre, en la 1.15.0, pero el aviso recién apareció en diciembre.",
+      "por_que_importa": "Si la instalaste antes de fines de octubre y no la tocaste más, sigues expuesto. No hay ataques conocidos.",
+      "que_hacer": "Actualiza a 1.15.0 o posterior y exige identificación en la red, no solo en la herramienta.",
+      "fuente": "https://github.com/advisories/GHSA-9fp9-43mj-jp2w",
+      "mas_fuentes": "https://www.mend.io/vulnerability-database/CVE-2026-115487/  |  https://i10x.ai/news/google-mcp-toolbox-flaw-unauthenticated-cloud-sql-alloydb-admin-tools-cve-2026-115487",
+      "nota_fuente": "El detalle de las 25 herramientas es de i10x, que revisó el código del arreglo.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Vite: la usan para robar las sesiones de Claude Code, Codex y Gemini",
+      "empresa": "Vite",
+      "area": "Código y agentes",
+      "gravedad": "Crítica",
+      "fecha": "2026-12-13",
+      "certeza": "Confirmado",
+      "afecta_a": "Servidores de desarrollo de Vite abiertos a la red con --host, en versiones 4 a 8 sin parche.",
+      "que_paso": "El equipo de Vite avisó la falla el 10 de noviembre. Lupovis mostró después un programa malicioso que la aprovecha para llevarse las credenciales de los asistentes de código, las llaves SSH y los archivos .env. La agencia CISA confirmó ataques.",
+      "por_que_importa": "Vite es la vista previa de muchos proyectos web, también de los que arma un agente. Si alguna vez lo abriste a la red para mostrar un avance, revisa hoy.",
+      "que_hacer": "Sube a 8.3.7, 8.2.5, 8.1.7, 7.3.8 o 6.4.6 y no abras el servidor de desarrollo a internet.",
+      "fuente": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+      "mas_fuentes": "https://i10x.ai/news/vite-dev-server-flaw-exploited-claude-code-codex-gemini-cli-logins-cve-2026-140097",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Dos paquetes falsos de Anthropic robaban claves y conversaciones",
+      "empresa": "PyPI",
+      "area": "Código y agentes",
+      "gravedad": "Alta",
+      "fecha": "2026-12-12",
+      "certeza": "Confirmado",
+      "afecta_a": "Quienes instalaron anthropic-utils o claude-utils desde PyPI. El paquete oficial está bien.",
+      "que_paso": "Uno podía quedar dentro de la carpeta del paquete oficial y mandaba los mensajes a otro servidor. El otro pedía la clave al instalarse o al activarse. Entre los dos buscaban también accesos de nube, llaves SSH, datos del navegador y billeteras. PyPI los puso en cuarentena.",
+      "por_que_importa": "Un agente que instala solo puede elegir un nombre parecido. Revisa las dependencias que agregó, no solo el código que escribió.",
+      "que_hacer": "Si los tienes, arma el entorno de nuevo y cambia primero la clave de Anthropic. Desinstalar no basta.",
+      "fuente": "https://www.island.io/blog/beyond-pypi-uncovering-new-malware-behind-a-fake-anthropic-sdk",
+      "mas_fuentes": "https://i10x.ai/news/fake-anthropic-sdk-pypi-anthropic-utils-claude-utils-steal-keys-check",
+      "nota_fuente": "Island es una empresa de seguridad que analizó los dos paquetes. El hallazgo es de Amazon Inspector y del investigador Kamil Mańkowski.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Langflow corrige 57 fallas en tres días; dos casi del máximo",
+      "empresa": "Langflow",
+      "area": "Código y agentes",
+      "gravedad": "Crítica",
+      "fecha": "2026-12-10",
+      "certeza": "Confirmado",
+      "afecta_a": "Langflow de código abierto, versiones 1.0.0 a 1.13.4.",
+      "que_paso": "IBM, que lo mantiene, publicó cuatro avisos seguidos. Dos fallas tienen nota 9,9 de 10, y otra deja activar un flujo sin iniciar sesión. No hay solución parcial: solo actualizar. No se conocen ataques.",
+      "por_que_importa": "Muchos detectores de fallas todavía no traían las dos peores a mediados de diciembre. Que tu informe salga limpio no significa que estés a salvo.",
+      "que_hacer": "Respalda la base de datos y la clave secreta, y sube a 1.13.5.",
+      "fuente": "https://www.ibm.com/support/pages/node/7300041",
+      "mas_fuentes": "https://i10x.ai/news/langflow-1-13-5-57-flaws-two-cvss-9-9-update-check",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "La IA encuentra debilidades en el cifrado de internet; Chrome y Windows reaccionan",
+      "empresa": "OpenAI | Anthropic",
+      "area": "Leyes y seguridad",
+      "gravedad": "Alta",
+      "fecha": "2026-12-05",
+      "certeza": "Lo dice la empresa",
+      "afecta_a": "Sitios cuyo certificado depende de una autoridad con clave P-256.",
+      "que_paso": "Con modelos que no han publicado, las dos empresas hallaron por separado debilidades matemáticas en parte del cifrado actual. Avisaron al gobierno de Estados Unidos y no revelan el método. Dicen que no es una amenaza inmediata. La agencia alemana BSI recomienda pasar pronto a claves más largas.",
+      "por_que_importa": "Desde el 15 de marzo, Chrome mostrará una advertencia de página completa en los sitios afectados. Windows deja de confiar en esas claves el 23 de febrero.",
+      "que_hacer": "Revisa toda la cadena de tu certificado, no solo el tuyo. Si hay una autoridad con P-256, pide otro antes del 15 de marzo.",
+      "que_viene": "Windows cambia el 23 de febrero de 2027 y Chrome, el 15 de marzo.",
+      "fecha_futura": "2027-02-23",
+      "fuente": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "mas_fuentes": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html  |  https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "revisado": "2026-12-27",
+      "hito": "Windows deja de confiar en las claves de cifrado P-256"
+    },
+    {
+      "titular": "Un correo bastaba para sacar datos por Microsoft 365 Copilot",
+      "empresa": "Microsoft",
+      "area": "Código y agentes",
+      "gravedad": "Corregida",
+      "fecha": "2026-12-03",
+      "certeza": "Confirmado",
+      "afecta_a": "Empresas que usan Microsoft 365 Copilot con correo y archivos conectados.",
+      "que_paso": "Cato mostró tres formas de robar datos sin que la víctima abriera nada: Copilot leía un correo con instrucciones adentro y mandaba información afuera por una imagen, un archivo o su entorno de código. Microsoft las cerró entre septiembre y noviembre. No se conocen víctimas.",
+      "por_que_importa": "El arreglo cierra esas tres salidas, no el problema de fondo: un asistente que lee correos ajenos puede recibir órdenes de ellos.",
+      "que_hacer": "Limita a qué carpetas llega Copilot y revisa archivos generados entre julio y noviembre que tengan enlaces externos.",
+      "fuente": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+      "mas_fuentes": "https://i10x.ai/news/microsoft-365-copilot-releak-zero-click-email-data-theft-cves",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

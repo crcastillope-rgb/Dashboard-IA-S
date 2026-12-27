@@ -1,0 +1,596 @@
+{
+  "id": "repositorios",
+  "titulo": "Repositorios de GitHub",
+  "categoria": "Código e investigación",
+  "icono": "rama",
+  "orden": 20,
+  "descripcion": "Proyectos de IA nuevos o que crecieron mucho desde agosto. Las estrellas son del 27 de diciembre de 2026 y no prueban que algo sea bueno: mira la alerta antes de instalar.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "repo": {
+      "etiqueta": "Repositorio",
+      "tipo": "texto"
+    },
+    "alerta": {
+      "etiqueta": "Alerta",
+      "tipo": "estado",
+      "tonos": {
+        "Sin alertas a la vista": "neutral",
+        "Revisar": "warn",
+        "Riesgo": "bad"
+      }
+    },
+    "estrellas": {
+      "etiqueta": "Estrellas",
+      "tipo": "numero",
+      "unidad": "estrellas"
+    },
+    "licencia": {
+      "etiqueta": "Licencia",
+      "tipo": "categoria"
+    },
+    "lenguaje": {
+      "etiqueta": "Lenguaje",
+      "tipo": "categoria"
+    },
+    "empresa": {
+      "etiqueta": "Quién lo hace",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "creado": {
+      "etiqueta": "Creado",
+      "tipo": "fecha"
+    },
+    "estrellas_fecha": {
+      "etiqueta": "Estrellas leídas el",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "categoria"
+    },
+    "que_hace": {
+      "etiqueta": "Qué hace",
+      "tipo": "texto"
+    },
+    "por_que_alerta": {
+      "etiqueta": "Por qué esa alerta",
+      "tipo": "texto"
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "alerta"
+    },
+    {
+      "campo": "lenguaje"
+    },
+    {
+      "campo": "licencia"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "proyectos",
+      "regla": "count"
+    },
+    {
+      "titulo": "sin alertas a la vista",
+      "regla": "count",
+      "donde": {
+        "alerta": "Sin alertas a la vista"
+      }
+    },
+    {
+      "titulo": "con riesgo",
+      "regla": "count",
+      "donde": {
+        "alerta": "Riesgo"
+      }
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "donut",
+      "titulo": "Qué tan tranquilo es usarlos",
+      "campo": "alerta",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué tratan",
+      "campo": "area",
+      "span": 8
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todos los proyectos",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "repo",
+        "alerta",
+        "estrellas",
+        "licencia",
+        "lenguaje",
+        "creado"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Miles de proyectos usan una licencia nacida para excluir a Anthropic",
+      "repo": "the-shop/mitnc",
+      "que_hace": "Es un texto de licencia: da permisos como los de la MIT, salvo a los laboratorios de IA que limiten la investigación del público o reserven modelos para unos pocos.",
+      "lenguaje": "Sin código",
+      "licencia": "MITNC-1.1 (propia)",
+      "creado": "2026-12-19",
+      "estrellas": 25243,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "No es código abierto según la definición oficial, porque discrimina a un grupo. Tampoco se puede mezclar con código GPL. Sus autores aclaran que no es asesoría legal.",
+      "empresa": "The Shop",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-19",
+      "certeza": "Confirmado",
+      "que_paso": "The Shop la publicó un día después de que Anthropic anunciara que Claude bloqueará al público el trabajo de preentrenar modelos de lenguaje. La 1.0 excluía a Anthropic por su nombre; la 1.1, a todo laboratorio con esas conductas. Un rastreador contó 8.413 repositorios con ella; según comentarios, muchos son cambios masivos de pocas cuentas.",
+      "por_que_importa": "Antes de copiar código, mira su archivo LICENSE: algunos proyectos pasaron de MIT a esta licencia en diciembre. Si tu equipo programa con Claude, pregunta a tu área legal antes de usarlo.",
+      "fuente": "https://github.com/the-shop/mitnc",
+      "mas_fuentes": "https://daily.dev/posts/mit-no-claude-a-license-that-bars-anthropic-and-the-repos-adopting-it-pnpzgczcm",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Rattle: un lenguaje de Anthropic que comprueba el programa hasta el último byte",
+      "repo": "anthropics/rattle",
+      "que_hace": "Lenguaje parecido a Rust, con un compilador y un asistente de demostraciones.",
+      "lenguaje": "Rust",
+      "licencia": "Apache 2.0",
+      "creado": "2026-12-17",
+      "estrellas": 33592,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Es una muestra de investigación sin mantención. Sus propios autores avisan que tiene fallas conocidas y piden no usarlo en producción.",
+      "empresa": "Anthropic",
+      "area": "Código y agentes",
+      "fecha": "2026-12-17",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Anthropic lo publicó con el código abierto. La idea es demostrar que un programa hace lo que dice, incluso si lo escribió un modelo. Pasó de 1.395 estrellas el 18 de diciembre a 33.592 el 27.",
+      "por_que_importa": "Muestra hacia dónde va el código hecho por IA: menos revisar a mano y más exigir una demostración. Úsalo para aprender, no para un producto.",
+      "fuente": "https://github.com/anthropics/rattle",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Freefall maneja tu computador con la voz y el modelo que elijas",
+      "repo": "walidboulanouar/freefall",
+      "que_hace": "Agente de voz y pantalla para Mac, con versiones de prueba para Windows y Linux.",
+      "lenguaje": "Python",
+      "licencia": "MIT",
+      "creado": "2026-12-15",
+      "estrellas": 44685,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Ve tu pantalla y mueve tu mouse. En Mac no viene firmado y el sistema lo bloquea la primera vez. Su autor avisa de sitios y repositorios que lo imitan. Creció a 44.685 estrellas en 12 días.",
+      "empresa": "Autor independiente",
+      "area": "Voz y música",
+      "fecha": "2026-12-15",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Apareció un día después de Skydive, la función de ChatGPT que maneja el computador. Sirve con modelos de OpenAI, Anthropic o Google, o con uno que corra en tu equipo.",
+      "por_que_importa": "Te deja probar un agente de escritorio sin atarte a un solo proveedor. Con un modelo de la nube, lo que se ve en tu pantalla sale de tu computador: úsalo en una cuenta sin datos sensibles.",
+      "fuente": "https://github.com/walidboulanouar/freefall",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Opensky: otra alternativa libre a Skydive, con programas firmados",
+      "repo": "saadkamal/opensky",
+      "que_hace": "Agente de escritorio por voz o texto para macOS, Windows y Linux.",
+      "lenguaje": "JavaScript",
+      "licencia": "MIT",
+      "creado": "2026-12-14",
+      "estrellas": 8923,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Sin alertas a la vista",
+      "por_que_alerta": "Los instaladores de Mac y Windows vienen firmados y pide permiso antes de enviar, comprar o borrar, aunque ese aviso se puede apagar. Igual ve tu pantalla: revisa a qué empresa se la mandas.",
+      "empresa": "Autor independiente",
+      "area": "Voz y música",
+      "fecha": "2026-12-14",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Salió el mismo día que Skydive. En Mac y Windows pasa la voz a texto en tu propio equipo, salvo en las conversaciones en vivo. También puede funcionar sin internet, con un modelo local de 1,9 GB.",
+      "por_que_importa": "Si quieres ofrecer control por voz en Linux o sin nube, es un punto de partida con licencia MIT que puedes modificar.",
+      "fuente": "https://github.com/saadkamal/opensky",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "ACE Music V1 Flash hace canciones completas en un notebook",
+      "repo": "ACE-Music/ACE-Music-V1-Flash",
+      "que_hace": "Crea canciones de hasta 10 minutos, con voz en 30 idiomas o instrumentales, en tu equipo.",
+      "lenguaje": "Python",
+      "licencia": "Apache 2.0 (código)",
+      "creado": "2026-12-11",
+      "estrellas": 8236,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "El código es Apache 2.0, pero los pesos del modelo tienen otra licencia, propia de la empresa. Léela antes de vender lo que hagas.",
+      "empresa": "ACE Music",
+      "area": "Voz y música",
+      "fecha": "2026-12-11",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Es la versión de ACE Music pensada para correr en casa. Necesita unos 13 GB de disco y desde 8 GB de memoria de video. Según sus autores, hace una canción de 3 minutos 40 en 55 segundos en una RTX 5090.",
+      "por_que_importa": "Puedes hacer música de fondo sin pagar por canción ni subir tus letras a la nube. Revisa la licencia de los pesos si es para un cliente.",
+      "fuente": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Qwen-SVG dibuja, anima y hasta suena, todo escrito en código",
+      "repo": "QwenLM/Qwen-SVG",
+      "que_hace": "Muestra imágenes, videos y audio escritos como código SVG; hasta pueden ir juntos en un solo archivo.",
+      "lenguaje": "Sin dato",
+      "licencia": "Sin licencia",
+      "creado": "2026-12-08",
+      "estrellas": 3942,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "No tiene licencia, así que legalmente no puedes copiarlo ni reutilizarlo. Trae ejemplos y explicación, pero no encontramos el modelo ni el código para generarlos.",
+      "empresa": "Alibaba",
+      "area": "Imagen y video",
+      "fecha": "2026-12-08",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "El equipo de Qwen publicó una demostración: en vez de píxeles, el modelo escribe código que el navegador dibuja y hace sonar. Así cada parte se puede editar después.",
+      "por_que_importa": "Si haces piezas gráficas o animaciones, un resultado en código se puede corregir a mano y pesa poco. Todavía es para mirar, no para usar en un proyecto.",
+      "fuente": "https://github.com/QwenLM/Qwen-SVG",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Game-Anything convierte un tema de estudio en un juego",
+      "repo": "HKUDS/Game-Anything",
+      "que_hace": "Arma juegos para el navegador que enseñan un contenido, con un agente de código.",
+      "lenguaje": "JavaScript",
+      "licencia": "MIT",
+      "creado": "2026-12-06",
+      "estrellas": 9567,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Sin alertas a la vista",
+      "por_que_alerta": "Tiene actividad diaria y pocos reclamos abiertos. Las partes de otros autores traen su propia licencia: revísalas si vas a vender el juego.",
+      "empresa": "Universidad de Hong Kong",
+      "area": "Código y agentes",
+      "fecha": "2026-12-06",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Lo mantiene un laboratorio de la Universidad de Hong Kong. Trae 22 juegos ya hechos, de algoritmos, música o economía, y herramientas para Godot, Unity y Unreal.",
+      "por_que_importa": "Sirve para armar capacitaciones: en vez de otra presentación, un juego corto donde la persona toma decisiones. Puedes partir de uno de los ejemplos.",
+      "fuente": "https://github.com/HKUDS/Game-Anything",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "MFlashKV deja que la GPU lea el disco sin pasar por el procesador",
+      "repo": "MiniMax-AI/MFlashKV",
+      "que_hace": "Biblioteca para guardar y leer la memoria de un modelo directo en un SSD.",
+      "lenguaje": "C++",
+      "licencia": "MIT",
+      "creado": "2026-12-05",
+      "estrellas": 3502,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Usa un módulo del kernel y escribe directo en el disco: un error puede borrar archivos o particiones. El propio proyecto pide usar solo discos que puedas perder.",
+      "empresa": "MiniMax",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-12-05",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "MiniMax publicó la pieza que usa para sacar de la GPU la memoria de las conversaciones largas. Funciona con chips de NVIDIA, AMD, Moore Threads y Huawei.",
+      "por_que_importa": "Si sirves modelos propios con contextos largos, la memoria de video es el límite. Esto permite usar discos en su lugar, pero solo en servidores de prueba.",
+      "fuente": "https://github.com/MiniMax-AI/MFlashKV",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "nanolize achica repositorios y arma videos escribiendo código",
+      "repo": "NVlabs/nanolize",
+      "que_hace": "Herramientas para que un agente reescriba un proyecto con menos código, o haga un video en 3D.",
+      "lenguaje": "Python",
+      "licencia": "Apache 2.0",
+      "creado": "2026-12-04",
+      "estrellas": 3781,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Sin alertas a la vista",
+      "por_que_alerta": "Viene de un laboratorio de NVIDIA y acepta aportes. Las cifras de ahorro son de sus propias pruebas. Ojo: su comando para detener también puede cortar otros trabajos tuyos.",
+      "empresa": "NVIDIA",
+      "area": "Código y agentes",
+      "fecha": "2026-12-04",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "NVIDIA mostró que un agente puede rehacer 23 proyectos usando cerca de la mitad de los tokens sin cambiar lo que hacen. También publicó películas cortas hechas solo con código, con su costo y sus horas de GPU.",
+      "por_que_importa": "Un proyecto más chico cabe mejor en el contexto y sale más barato en cada consulta. Pruébalo en una copia y corre tus pruebas antes de aceptar el cambio.",
+      "fuente": "https://github.com/NVlabs/nanolize",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Sculta: modelado 3D para agentes, sin instalar Blender",
+      "repo": "wrong-nebula/sculta",
+      "que_hace": "Motor que arma piezas en 3D con instrucciones cortas y las exporta a GLB, STEP o 3MF.",
+      "lenguaje": "Rust",
+      "licencia": "GPL 3.0",
+      "creado": "2026-12-02",
+      "estrellas": 39669,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Hay sitios falsos que lo imitan: baja solo desde GitHub o npm. Las comparaciones con Blender son del propio proyecto. Con licencia GPL, si repartes algo hecho con su código, tienes que abrirlo.",
+      "empresa": "Wrong Nebula",
+      "area": "Código y agentes",
+      "fecha": "2026-12-02",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Un solo programa de pocos megabytes reemplaza a Blender cuando quien modela es un agente. Según sus autores, arma y exporta una pieza unas 80 veces más rápido, y el modelo escribe menos de un tercio de los tokens.",
+      "por_que_importa": "Si necesitas piezas para imprimir o prototipos, tu agente de código puede hacerlas y mostrarte una vista previa por MCP.",
+      "fuente": "https://github.com/wrong-nebula/sculta",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "mcpfs muestra un servidor MCP como si fuera una carpeta",
+      "repo": "openai/mcpfs",
+      "que_hace": "Monta uno o más servidores MCP como archivos de solo lectura en Linux.",
+      "lenguaje": "Rust",
+      "licencia": "Apache 2.0",
+      "creado": "2026-12-01",
+      "estrellas": 4273,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "OpenAI avisa que es una demostración, no algo listo para producción, y que solo lo uses con servidores MCP en los que confías: procesa lo que ofrece cada uno apenas lo montas.",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "fecha": "2026-12-01",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Los recursos se abren con las herramientas de siempre de Linux y cada herramienta del servidor se usa como un comando más de la terminal, con su propia ayuda.",
+      "por_que_importa": "Muchas herramientas MCP llenan el contexto y encarecen cada consulta. Esta es una forma de probar otra manera de conectarlas, en una máquina aparte.",
+      "fuente": "https://github.com/openai/mcpfs",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "llm.asm corre un modelo de 35.000 millones de parámetros sin sistema operativo",
+      "repo": "alesha-pro/llm.asm",
+      "que_hace": "Arranca directo en una RTX 3090 y hace funcionar Qwen4-35B sin Linux ni CUDA.",
+      "lenguaje": "Ensamblador",
+      "licencia": "MITNC-1.0",
+      "creado": "2026-11-25",
+      "estrellas": 9656,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Arranca en lugar del sistema operativo y sus cifras se midieron en una sola tarjeta. Pide unos 31 GB de RAM libres. El 19 de diciembre cambió su licencia de MIT a MITNC-1.0.",
+      "empresa": "Autor independiente",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-11-25",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Está escrito en ensamblador, sin librerías: arranca el computador, maneja la tarjeta y responde. Según su autor, llega a unos 145 a 150 tokens por segundo.",
+      "por_que_importa": "No es para trabajar: es una muestra de cuánto se puede exprimir una tarjeta de 24 GB. Sus cifras sirven como referencia de lo que tu programa actual deja en la mesa.",
+      "fuente": "https://github.com/alesha-pro/llm.asm",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Popost rehace videos virales de otras personas",
+      "repo": "PopostAI/popost",
+      "que_hace": "Toma el enlace de una publicación y arma una versión propia con el mismo ritmo y estructura.",
+      "lenguaje": "TypeScript",
+      "licencia": "Popost (Apache 2.0 con condiciones)",
+      "creado": "2026-11-19",
+      "estrellas": 11813,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Riesgo",
+      "por_que_alerta": "Pasó de 493 a 11.813 estrellas en 12 días, con solo tres reclamos abiertos. La licencia exige permiso para venderlo u ofrecerlo como servicio. Y rehacer el video de otro puede infringir sus derechos.",
+      "empresa": "Clipcat AI",
+      "area": "Imagen y video",
+      "fecha": "2026-11-19",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Funciona como una habilidad para agentes de código y con publicaciones de Instagram, TikTok, YouTube y otras redes. La propia licencia deja en ti la responsabilidad por los derechos del material que uses.",
+      "por_que_importa": "Si trabajas en redes, úsalo solo con videos tuyos o con permiso. Copiar el formato es común; copiar guion, imágenes y voz te puede costar un reclamo.",
+      "fuente": "https://github.com/PopostAI/popost",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Freehand le da al modelo una sola herramienta y le funciona mejor",
+      "repo": "microsoft/FreeHand",
+      "que_hace": "Programa para que un modelo use el computador con un solo comando y pocas instrucciones.",
+      "lenguaje": "Python",
+      "licencia": "MIT",
+      "creado": "2026-11-17",
+      "estrellas": 14818,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Está en fase alfa y no tiene barreras: los comandos del modelo corren con tus permisos y nadie pregunta antes. Úsalo dentro de un contenedor.",
+      "empresa": "Microsoft",
+      "area": "Código y agentes",
+      "fecha": "2026-11-17",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Microsoft lo comparó con Codex, Claude Code y Gemini CLI en cinco tipos de tarea. Con modelos de punta sacó mejor nota en las 11 combinaciones, 5,1 puntos más en promedio, y costó 45 % menos. Con modelos más débiles, los demás siguen siendo mejores.",
+      "por_que_importa": "Si tu agente arrastra muchas reglas y herramientas, prueba con menos: puede salir más barato y rendir más. No sirve para modelos chicos.",
+      "fuente": "https://github.com/microsoft/FreeHand",
+      "mas_fuentes": "https://arxiv.org/abs/2612.02442",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "DSH Go lleva los agentes de código al teléfono",
+      "repo": "ccch1mneyyy/dsh-Go",
+      "que_hace": "Aplicación no oficial para usar DeepSeek Harness, Claude Code y otros agentes desde el celular.",
+      "lenguaje": "Dart",
+      "licencia": "AGPL 3.0",
+      "creado": "2026-10-25",
+      "estrellas": 80273,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "No es de DeepSeek. Guarda tus claves de API y ejecuta agentes en tu teléfono y en tus equipos. Las versiones de iPhone y HarmonyOS vienen sin firmar.",
+      "empresa": "Comunidad",
+      "area": "Código y agentes",
+      "fecha": "2026-10-25",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Corre en Android, iPhone, HarmonyOS, Windows, Mac y Linux, y se conecta también a computadores por SSH. Pasó de 2.372 estrellas el 30 de octubre a 80.273 el 27 de diciembre.",
+      "por_que_importa": "Puedes revisar o aprobar el trabajo de un agente sin estar frente al computador. Dale una clave con límite de gasto, no la principal.",
+      "fuente": "https://github.com/ccch1mneyyy/dsh-Go",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "DeepSeek publica el motor con que hace funcionar sus modelos",
+      "repo": "deepseek-ai/DeepInfer",
+      "que_hace": "Programa para servir DeepSeek V4.1 Flash con muchas GPU a la vez.",
+      "lenguaje": "Python",
+      "licencia": "Apache 2.0",
+      "creado": "2026-10-16",
+      "estrellas": 28250,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Sin alertas a la vista",
+      "por_que_alerta": "Viene de la propia DeepSeek y tiene actividad. No es un servicio completo: faltan la caché y el reparto de carga, que tienes que poner tú.",
+      "empresa": "DeepSeek",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-10-16",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Funciona con chips SM100 de NVIDIA y con los Ascend 950 de Huawei. En noviembre le sumaron mejoras de velocidad para los dos.",
+      "por_que_importa": "Si arriendas GPU para correr DeepSeek, puedes partir de lo mismo que usa la empresa. También sirve para comparar cuánto rinde un chip que no es de NVIDIA.",
+      "fuente": "https://github.com/deepseek-ai/DeepInfer",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "TokenEconomizer baja la cuenta de Claude Code, Codex y Copilot",
+      "repo": "microsoft/TokenEconomizer",
+      "que_hace": "Complemento que aprende de tus sesiones anteriores para no repetir gastos.",
+      "lenguaje": "Python",
+      "licencia": "MIT",
+      "creado": "2026-10-13",
+      "estrellas": 9728,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Sin alertas a la vista",
+      "por_que_alerta": "Tiene un estudio publicado y buena actividad. Según sus autores, el agente acierta casi lo mismo que sin él: compruébalo con tu propio código.",
+      "empresa": "Microsoft",
+      "area": "Código y agentes",
+      "fecha": "2026-10-13",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Recuerda datos del proyecto, quita las herramientas que no usas y le sugiere otro camino al agente cuando se queda pegado. Según sus autores, baja el costo entre 18,4 y 30,9 % en tareas de programación.",
+      "por_que_importa": "Se instala sobre el agente que ya tienes. Mide una semana con y sin él antes de dejarlo: el ahorro depende de cuánto se repite tu trabajo.",
+      "fuente": "https://github.com/microsoft/TokenEconomizer",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Google muestra un agente que mejora sus propias instrucciones",
+      "repo": "google-research/harness2",
+      "que_hace": "Prueba cambios en las instrucciones, las herramientas y la memoria de un agente, y se queda con los que sirven.",
+      "lenguaje": "Python",
+      "licencia": "Apache 2.0",
+      "creado": "2026-10-06",
+      "estrellas": 33602,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Sin alertas a la vista",
+      "por_que_alerta": "Es código de investigación con su estudio al lado. Google aclara que no es un producto con soporte.",
+      "empresa": "Google",
+      "area": "Código y agentes",
+      "fecha": "2026-10-06",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Sin tocar el modelo, una sola vuelta de mejora les subió la nota a GLM-5 y Gemini 3.5 Flash: hasta 11,5 puntos en una prueba de oficina y 11,8 en una de trabajo legal.",
+      "por_que_importa": "Antes de pagar un modelo más caro, ajusta lo que lo rodea. Este código muestra cómo probar esos cambios de forma ordenada, sin respuestas correctas a mano.",
+      "fuente": "https://github.com/google-research/harness2",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI abre las demostraciones que escribió su modelo",
+      "repo": "openai/math",
+      "que_hace": "Colección de 764 trabajos de matemáticas hechos por un modelo sin publicar.",
+      "lenguaje": "Lean",
+      "licencia": "Apache 2.0",
+      "creado": "2026-10-06",
+      "estrellas": 22078,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "OpenAI pide leerlos como datos de investigación, no como artículos terminados. Cerca de 42 % de los resultados principales tiene una versión que se comprueba por computador. En octubre retiró tres trabajos por un error.",
+      "empresa": "OpenAI",
+      "area": "Ciencia",
+      "fecha": "2026-10-06",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Trae los textos, las pruebas en Lean y resúmenes de cómo razonó el modelo. En diciembre sumó trabajos que dicen probar la conjetura de Birch y Swinnerton-Dyer, entre otras.",
+      "por_que_importa": "Los resúmenes de razonamiento y las pruebas comprobables son material raro y útil si entrenas o evalúas modelos que tienen que justificar cada paso.",
+      "fuente": "https://github.com/openai/math",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "vAPI le da a tu agente una billetera con plata real",
+      "repo": "vAPI-Network/vapi-network",
+      "que_hace": "Billetera en USDC para que un agente pague por usar API, modelos y encargos.",
+      "lenguaje": "TypeScript",
+      "licencia": "Apache 2.0",
+      "creado": "2026-10-02",
+      "estrellas": 6834,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Riesgo",
+      "por_que_alerta": "Mueve dinero de verdad y guarda la billetera en tu equipo. Dice que Solidproof auditó su depósito en garantía en noviembre, pero no encontramos el informe. Los servicios a los que se conecta no son abiertos.",
+      "empresa": "vAPI Network",
+      "area": "Negocio",
+      "fecha": "2026-10-02",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Se conecta a Claude Code, Cursor o Codex por MCP. El agente busca un servicio y le paga por cada uso, con topes de gasto que tú fijas. No tiene relación con Vapi.ai, la empresa de voz.",
+      "por_que_importa": "Es una idea que vas a ver más: agentes que compran solos. Si la pruebas, ponle unos pocos dólares y un tope bajo; un agente engañado puede gastarlos.",
+      "fuente": "https://github.com/vAPI-Network/vapi-network",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "DeepSeek Harness pasa las 300.000 estrellas en cuatro meses",
+      "repo": "deepseek-ai/deepseek-harness",
+      "que_hace": "El agente de código de DeepSeek, hecho por completo con complementos.",
+      "lenguaje": "TypeScript",
+      "licencia": "MIT",
+      "creado": "2026-08-13",
+      "estrellas": 300807,
+      "estrellas_fecha": "2026-12-27",
+      "alerta": "Revisar",
+      "por_que_alerta": "Es una versión para desarrolladores: avisa que habrá cambios que rompen lo anterior y que no ha pasado por una revisión de seguridad. Ejecuta código y puede tocar tus archivos.",
+      "empresa": "DeepSeek",
+      "area": "Código y agentes",
+      "fecha": "2026-08-13",
+      "certeza": "Confirmado",
+      "que_paso": "Partió en agosto. El 11 de noviembre tenía 278.961 estrellas y el 27 de diciembre, 300.807. A su alrededor crecieron clientes, complementos y habilidades de otras personas.",
+      "por_que_importa": "Es la alternativa libre más grande a Claude Code y Codex. Córrelo en un contenedor, sin tus claves principales, mientras no salga una versión estable.",
+      "fuente": "https://github.com/deepseek-ai/deepseek-harness",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

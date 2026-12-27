@@ -1,0 +1,681 @@
+{
+  "_nota": "Clasificación de los sitios que se usan como fuente. Si aparece uno que no está aquí, el dashboard lo muestra como «Sin clasificar».",
+  "tipos": {
+    "oficial": {
+      "nombre": "Oficial",
+      "ayuda": "La propia empresa, sus repositorios, un gobierno, un tribunal o un informe a la bolsa.",
+      "peso": 5
+    },
+    "tecnica": {
+      "nombre": "Técnica",
+      "ayuda": "Papers, pruebas independientes, empresas de seguridad y estudios de abogados.",
+      "peso": 5
+    },
+    "especializada": {
+      "nombre": "Prensa especializada",
+      "ayuda": "Medios que cubren tecnología, chips o ciencia.",
+      "peso": 4
+    },
+    "prensa": {
+      "nombre": "Prensa general",
+      "ayuda": "Diarios, televisión y medios de negocios.",
+      "peso": 3
+    },
+    "directorio": {
+      "nombre": "Agregador, blog o wiki",
+      "ayuda": "Sitios que resumen lo que publicaron otros, blogs y enciclopedias. Conviene confirmar.",
+      "peso": 1
+    },
+    "otra": {
+      "nombre": "Sin clasificar",
+      "ayuda": "Sitio que todavía no está clasificado en data/fuentes.json.",
+      "peso": 2
+    }
+  },
+  "dominios": {
+    "247wallst.com": {
+      "nombre": "24/7 Wall St.",
+      "tipo": "directorio"
+    },
+    "aboutamazon.com": {
+      "nombre": "Amazon",
+      "tipo": "oficial"
+    },
+    "ai-tldr.dev": {
+      "nombre": "AI TLDR",
+      "tipo": "directorio"
+    },
+    "ai.google.dev": {
+      "nombre": "Google, documentación de Gemini",
+      "tipo": "oficial"
+    },
+    "air.security": {
+      "nombre": "Air Security",
+      "tipo": "tecnica"
+    },
+    "aistudio.google.com": {
+      "nombre": "Google AI Studio",
+      "tipo": "oficial"
+    },
+    "aitoolsreview.co.uk": {
+      "nombre": "AIToolsReview",
+      "tipo": "directorio"
+    },
+    "aiweekly.co": {
+      "nombre": "AI Weekly",
+      "tipo": "directorio"
+    },
+    "alibabacloud.com": {
+      "nombre": "Alibaba Cloud",
+      "tipo": "oficial"
+    },
+    "anthropic.com": {
+      "nombre": "Anthropic",
+      "tipo": "oficial"
+    },
+    "api-docs.deepseek.com": {
+      "nombre": "DeepSeek, documentación",
+      "tipo": "oficial"
+    },
+    "apple.com": {
+      "nombre": "Apple",
+      "tipo": "oficial"
+    },
+    "archyde.com": {
+      "nombre": "Archyde",
+      "tipo": "directorio"
+    },
+    "arena.ai": {
+      "nombre": "Arena",
+      "tipo": "tecnica"
+    },
+    "artificialanalysis.ai": {
+      "nombre": "Artificial Analysis",
+      "tipo": "tecnica"
+    },
+    "arxiv.org": {
+      "nombre": "arXiv",
+      "tipo": "tecnica"
+    },
+    "aws.amazon.com": {
+      "nombre": "Amazon Web Services",
+      "tipo": "oficial"
+    },
+    "bakom.admin.ch": {
+      "nombre": "Gobierno de Suiza",
+      "tipo": "oficial"
+    },
+    "beck-aktuell.de": {
+      "nombre": "Beck aktuell",
+      "tipo": "especializada"
+    },
+    "bleepingcomputer.com": {
+      "nombre": "BleepingComputer",
+      "tipo": "especializada"
+    },
+    "blog.github.com": {
+      "nombre": "GitHub, blog",
+      "tipo": "oficial"
+    },
+    "blog.google": {
+      "nombre": "Google, blog",
+      "tipo": "oficial"
+    },
+    "blog.neurips.cc": {
+      "nombre": "NeurIPS, blog",
+      "tipo": "oficial"
+    },
+    "blogs.microsoft.com": {
+      "nombre": "Microsoft, blog",
+      "tipo": "oficial"
+    },
+    "blogs.nvidia.com": {
+      "nombre": "NVIDIA, blog",
+      "tipo": "oficial"
+    },
+    "brusselstimes.com": {
+      "nombre": "The Brussels Times",
+      "tipo": "prensa"
+    },
+    "bsi.bund.de": {
+      "nombre": "BSI, Alemania",
+      "tipo": "oficial"
+    },
+    "bundesgerichtshof.de": {
+      "nombre": "Tribunal Supremo de Alemania",
+      "tipo": "oficial"
+    },
+    "caselaw.nationalarchives.gov.uk": {
+      "nombre": "Archivo Nacional británico, fallos",
+      "tipo": "oficial"
+    },
+    "casrai.org": {
+      "nombre": "CASRAI",
+      "tipo": "directorio"
+    },
+    "catonetworks.com": {
+      "nombre": "Cato Networks",
+      "tipo": "tecnica"
+    },
+    "cellcog.ai": {
+      "nombre": "CellCog",
+      "tipo": "directorio"
+    },
+    "ces.tech": {
+      "nombre": "CES",
+      "tipo": "oficial"
+    },
+    "chocale.cl": {
+      "nombre": "Chócale",
+      "tipo": "prensa"
+    },
+    "cloudzero.com": {
+      "nombre": "CloudZero, registro de precios",
+      "tipo": "especializada"
+    },
+    "coindesk.com": {
+      "nombre": "CoinDesk",
+      "tipo": "especializada"
+    },
+    "cvpr.thecvf.com": {
+      "nombre": "CVPR",
+      "tipo": "oficial"
+    },
+    "daily.dev": {
+      "nombre": "daily.dev",
+      "tipo": "directorio"
+    },
+    "databricks.com": {
+      "nombre": "Databricks",
+      "tipo": "oficial"
+    },
+    "datacenterdynamics.com": {
+      "nombre": "Data Center Dynamics",
+      "tipo": "especializada"
+    },
+    "davispolk.com": {
+      "nombre": "Davis Polk, abogados",
+      "tipo": "tecnica"
+    },
+    "dealroom.co": {
+      "nombre": "Dealroom",
+      "tipo": "directorio"
+    },
+    "deeplearning.ai": {
+      "nombre": "DeepLearning.AI, The Batch",
+      "tipo": "especializada"
+    },
+    "deepmind.google": {
+      "nombre": "Google DeepMind",
+      "tipo": "oficial"
+    },
+    "dev.meta.ai": {
+      "nombre": "Meta, desarrolladores",
+      "tipo": "oficial"
+    },
+    "devblogs.microsoft.com": {
+      "nombre": "Microsoft, desarrolladores",
+      "tipo": "oficial"
+    },
+    "developers.openai.com": {
+      "nombre": "OpenAI, documentación",
+      "tipo": "oficial"
+    },
+    "df.cl": {
+      "nombre": "Diario Financiero",
+      "tipo": "prensa"
+    },
+    "digital-strategy.ec.europa.eu": {
+      "nombre": "Comisión Europea, estrategia digital",
+      "tipo": "oficial"
+    },
+    "dockduty.com": {
+      "nombre": "DockDuty",
+      "tipo": "directorio"
+    },
+    "docs.cloud.google.com": {
+      "nombre": "Google Cloud",
+      "tipo": "oficial"
+    },
+    "docs.grok.com": {
+      "nombre": "Grok, documentación",
+      "tipo": "oficial"
+    },
+    "docs.z.ai": {
+      "nombre": "Z.ai, documentación",
+      "tipo": "oficial"
+    },
+    "driveteslacanada.ca": {
+      "nombre": "Drive Tesla",
+      "tipo": "especializada"
+    },
+    "ec.europa.eu": {
+      "nombre": "Comisión Europea",
+      "tipo": "oficial"
+    },
+    "eeas.europa.eu": {
+      "nombre": "Unión Europea, delegación en Chile",
+      "tipo": "oficial"
+    },
+    "electrek.co": {
+      "nombre": "Electrek",
+      "tipo": "especializada"
+    },
+    "en.wikipedia.org": {
+      "nombre": "Wikipedia",
+      "tipo": "directorio"
+    },
+    "epoch.ai": {
+      "nombre": "Epoch AI",
+      "tipo": "tecnica"
+    },
+    "eurekalert.org": {
+      "nombre": "EurekAlert, comunicados científicos",
+      "tipo": "tecnica"
+    },
+    "euronews.com": {
+      "nombre": "Euronews",
+      "tipo": "prensa"
+    },
+    "fbi.gov": {
+      "nombre": "FBI",
+      "tipo": "oficial"
+    },
+    "fortune.com": {
+      "nombre": "Fortune",
+      "tipo": "prensa"
+    },
+    "fourweekmba.com": {
+      "nombre": "FourWeekMBA",
+      "tipo": "directorio"
+    },
+    "ftc.gov": {
+      "nombre": "FTC, Estados Unidos",
+      "tipo": "oficial"
+    },
+    "futurumgroup.com": {
+      "nombre": "Futurum",
+      "tipo": "especializada"
+    },
+    "g5noticias.cl": {
+      "nombre": "G5 Noticias",
+      "tipo": "prensa"
+    },
+    "github.com": {
+      "nombre": "GitHub",
+      "tipo": "oficial"
+    },
+    "globalpolicywatch.com": {
+      "nombre": "Covington, abogados",
+      "tipo": "tecnica"
+    },
+    "globaltimes.cn": {
+      "nombre": "Global Times",
+      "tipo": "prensa"
+    },
+    "gov.uk": {
+      "nombre": "Gobierno del Reino Unido",
+      "tipo": "oficial"
+    },
+    "govinfo.gov": {
+      "nombre": "Govinfo, documentos oficiales de EE. UU.",
+      "tipo": "oficial"
+    },
+    "grokmag.com": {
+      "nombre": "GrokMag",
+      "tipo": "directorio"
+    },
+    "gsmglobalnews.com": {
+      "nombre": "GSM Global News",
+      "tipo": "directorio"
+    },
+    "hpe.com": {
+      "nombre": "HPE",
+      "tipo": "oficial"
+    },
+    "huggingface.co": {
+      "nombre": "Hugging Face",
+      "tipo": "oficial"
+    },
+    "hunton.com": {
+      "nombre": "Hunton, abogados",
+      "tipo": "tecnica"
+    },
+    "hurriyetdailynews.com": {
+      "nombre": "Hürriyet Daily News",
+      "tipo": "prensa"
+    },
+    "i10x.ai": {
+      "nombre": "i10x",
+      "tipo": "directorio"
+    },
+    "ibm.com": {
+      "nombre": "IBM, avisos de seguridad",
+      "tipo": "oficial"
+    },
+    "ibtimes.co.uk": {
+      "nombre": "International Business Times",
+      "tipo": "prensa"
+    },
+    "iclr.cc": {
+      "nombre": "ICLR",
+      "tipo": "oficial"
+    },
+    "icml.cc": {
+      "nombre": "ICML",
+      "tipo": "oficial"
+    },
+    "iflscience.com": {
+      "nombre": "IFLScience",
+      "tipo": "prensa"
+    },
+    "implicator.ai": {
+      "nombre": "Implicator",
+      "tipo": "directorio"
+    },
+    "infobae.com": {
+      "nombre": "Infobae",
+      "tipo": "prensa"
+    },
+    "insertfuture.com": {
+      "nombre": "InsertFuture",
+      "tipo": "directorio"
+    },
+    "investor.nvidia.com": {
+      "nombre": "NVIDIA, inversionistas",
+      "tipo": "oficial"
+    },
+    "investor.tsmc.com": {
+      "nombre": "TSMC, inversionistas",
+      "tipo": "oficial"
+    },
+    "ir.amd.com": {
+      "nombre": "AMD, inversionistas",
+      "tipo": "oficial"
+    },
+    "island.io": {
+      "nombre": "Island, seguridad",
+      "tipo": "tecnica"
+    },
+    "itu.int": {
+      "nombre": "UIT, Naciones Unidas",
+      "tipo": "oficial"
+    },
+    "kimi.ai": {
+      "nombre": "Moonshot AI (Kimi)",
+      "tipo": "oficial"
+    },
+    "labs.scale.com": {
+      "nombre": "Scale AI Labs",
+      "tipo": "tecnica"
+    },
+    "latintimes.com": {
+      "nombre": "Latin Times",
+      "tipo": "prensa"
+    },
+    "lawfold.com": {
+      "nombre": "Lawfold",
+      "tipo": "directorio"
+    },
+    "leanprover-community.github.io": {
+      "nombre": "Comunidad Lean",
+      "tipo": "tecnica"
+    },
+    "letsdatascience.com": {
+      "nombre": "Let's Data Science",
+      "tipo": "directorio"
+    },
+    "llmreference.com": {
+      "nombre": "LLM Reference",
+      "tipo": "directorio"
+    },
+    "media.x.ai": {
+      "nombre": "SpaceX (xAI), documentos",
+      "tipo": "oficial"
+    },
+    "mend.io": {
+      "nombre": "Mend",
+      "tipo": "tecnica"
+    },
+    "microsoft.ai": {
+      "nombre": "Microsoft AI",
+      "tipo": "oficial"
+    },
+    "mistral.ai": {
+      "nombre": "Mistral",
+      "tipo": "oficial"
+    },
+    "mobileworldlive.com": {
+      "nombre": "Mobile World Live",
+      "tipo": "especializada"
+    },
+    "mwcbarcelona.com": {
+      "nombre": "MWC Barcelona",
+      "tipo": "oficial"
+    },
+    "neuralink.com": {
+      "nombre": "Neuralink",
+      "tipo": "oficial"
+    },
+    "neurapod.com": {
+      "nombre": "Neura Pod",
+      "tipo": "directorio"
+    },
+    "neurips.cc": {
+      "nombre": "NeurIPS",
+      "tipo": "oficial"
+    },
+    "news.bgov.com": {
+      "nombre": "Bloomberg Government",
+      "tipo": "especializada"
+    },
+    "notateslaapp.com": {
+      "nombre": "Not a Tesla App",
+      "tipo": "directorio"
+    },
+    "notebookcheck.net": {
+      "nombre": "Notebookcheck",
+      "tipo": "especializada"
+    },
+    "nvidia.com": {
+      "nombre": "NVIDIA",
+      "tipo": "oficial"
+    },
+    "nvidianews.nvidia.com": {
+      "nombre": "NVIDIA, noticias",
+      "tipo": "oficial"
+    },
+    "openai.com": {
+      "nombre": "OpenAI",
+      "tipo": "oficial"
+    },
+    "openrouter.ai": {
+      "nombre": "OpenRouter",
+      "tipo": "oficial"
+    },
+    "orrick.com": {
+      "nombre": "Orrick, abogados",
+      "tipo": "tecnica"
+    },
+    "penchan.co": {
+      "nombre": "Penchan",
+      "tipo": "directorio"
+    },
+    "platform.claude.com": {
+      "nombre": "Anthropic, documentación",
+      "tipo": "oficial"
+    },
+    "platform.kimi.ai": {
+      "nombre": "Moonshot AI, documentación",
+      "tipo": "oficial"
+    },
+    "platform.minimax.io": {
+      "nombre": "MiniMax, documentación",
+      "tipo": "oficial"
+    },
+    "prnewswire.com": {
+      "nombre": "PR Newswire, comunicados",
+      "tipo": "oficial"
+    },
+    "pymnts.com": {
+      "nombre": "PYMNTS",
+      "tipo": "prensa"
+    },
+    "qcode.cc": {
+      "nombre": "QCode",
+      "tipo": "directorio"
+    },
+    "quantamagazine.org": {
+      "nombre": "Quanta Magazine",
+      "tipo": "especializada"
+    },
+    "research.meta.ai": {
+      "nombre": "Meta, investigación",
+      "tipo": "oficial"
+    },
+    "riag.ri.gov": {
+      "nombre": "Fiscalía de Rhode Island",
+      "tipo": "oficial"
+    },
+    "s25.q4cdn.com": {
+      "nombre": "Micron, inversionistas",
+      "tipo": "oficial"
+    },
+    "safeaicheck.substack.com": {
+      "nombre": "SafeAICheck",
+      "tipo": "directorio"
+    },
+    "sanctionsnews.bakermckenzie.com": {
+      "nombre": "Baker McKenzie, abogados",
+      "tipo": "tecnica"
+    },
+    "scmp.com": {
+      "nombre": "South China Morning Post",
+      "tipo": "prensa"
+    },
+    "sec.gov": {
+      "nombre": "SEC, informes a la bolsa",
+      "tipo": "oficial"
+    },
+    "securityweek.com": {
+      "nombre": "SecurityWeek",
+      "tipo": "especializada"
+    },
+    "socradar.io": {
+      "nombre": "SOCRadar",
+      "tipo": "tecnica"
+    },
+    "spacexsi.com": {
+      "nombre": "SpaceX Super Intelligence",
+      "tipo": "oficial"
+    },
+    "stockanalysis.com": {
+      "nombre": "Stock Analysis",
+      "tipo": "directorio"
+    },
+    "storage.courtlistener.com": {
+      "nombre": "CourtListener, expedientes",
+      "tipo": "oficial"
+    },
+    "tbench.ai": {
+      "nombre": "Terminal-Bench",
+      "tipo": "tecnica"
+    },
+    "tech-insider.org": {
+      "nombre": "Tech Insider",
+      "tipo": "directorio"
+    },
+    "techcrunch.com": {
+      "nombre": "TechCrunch",
+      "tipo": "especializada"
+    },
+    "technode.com": {
+      "nombre": "TechNode",
+      "tipo": "especializada"
+    },
+    "techtimes.com": {
+      "nombre": "Tech Times",
+      "tipo": "prensa"
+    },
+    "teslanorth.com": {
+      "nombre": "Tesla North",
+      "tipo": "especializada"
+    },
+    "teslant.com": {
+      "nombre": "TeslaNT",
+      "tipo": "directorio"
+    },
+    "testingcatalog.com": {
+      "nombre": "TestingCatalog",
+      "tipo": "especializada"
+    },
+    "the-decoder.com": {
+      "nombre": "The Decoder",
+      "tipo": "especializada"
+    },
+    "thenextweb.com": {
+      "nombre": "The Next Web",
+      "tipo": "especializada"
+    },
+    "thestreet.com": {
+      "nombre": "TheStreet",
+      "tipo": "prensa"
+    },
+    "thinkingmachines.ai": {
+      "nombre": "Thinking Machines",
+      "tipo": "oficial"
+    },
+    "thurrott.com": {
+      "nombre": "Thurrott",
+      "tipo": "especializada"
+    },
+    "tikr.com": {
+      "nombre": "TIKR",
+      "tipo": "directorio"
+    },
+    "tomshardware.com": {
+      "nombre": "Tom's Hardware",
+      "tipo": "especializada"
+    },
+    "usagepricing.com": {
+      "nombre": "UsagePricing, registro de precios",
+      "tipo": "directorio"
+    },
+    "ventureatlas.org": {
+      "nombre": "Venture Atlas",
+      "tipo": "directorio"
+    },
+    "venturebeat.com": {
+      "nombre": "VentureBeat",
+      "tipo": "especializada"
+    },
+    "vidau.ai": {
+      "nombre": "VidAU",
+      "tipo": "directorio"
+    },
+    "virginiabusiness.com": {
+      "nombre": "Virginia Business, nota de Reuters",
+      "tipo": "prensa"
+    },
+    "wccftech.com": {
+      "nombre": "Wccftech",
+      "tipo": "especializada"
+    },
+    "whitecase.com": {
+      "nombre": "White & Case, abogados",
+      "tipo": "tecnica"
+    },
+    "winbuzzer.com": {
+      "nombre": "WinBuzzer",
+      "tipo": "especializada"
+    },
+    "wsmv.com": {
+      "nombre": "WSMV",
+      "tipo": "prensa"
+    },
+    "ww3.ca2.uscourts.gov": {
+      "nombre": "Tribunal de Apelaciones de Nueva York",
+      "tipo": "oficial"
+    }
+  }
+}

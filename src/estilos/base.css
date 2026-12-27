@@ -1,0 +1,209 @@
+/* Base: letra, colores, tamaños y reglas generales. Las decisiones de diseño están explicadas en DESIGN.md.
+   Idea visual: la línea bajo la cabecera es la superficie; el menú y la portada son la sala de máquinas, oscura.
+   Sobre fondo claro, el amarillo se usa para una sola cosa: «por qué te importa». La línea discontinua, para otra: «sin confirmar». */
+
+@font-face {
+  font-family: Archivo;
+  src: url('../recursos/Archivo-dashboard.woff2') format('woff2');
+  font-weight: 400 720;
+  font-stretch: 82% 122%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#eff2f0, #07191d);
+  --papel: light-dark(#ffffff, #0e262c);
+  --papel-2: light-dark(#f4f7f5, #143038);
+  --tinta: light-dark(#0b2a30, #e8f0ef);
+  --tinta-2: light-dark(#3a555b, #b4c7c9);
+  --tinta-3: light-dark(#557076, #93abaf);
+  --linea: light-dark(#d5dedb, #21424a);
+  --borde: light-dark(#82969a, #58777d);
+
+  --marca: light-dark(#0a6c6c, #4fc0bc);
+  --marca-2: light-dark(#075656, #7ad6d2);
+  --marca-suave: light-dark(#dcedeb, #143f44);
+  --sobre-marca: light-dark(#ffffff, #04191c);
+  --foco: light-dark(#0a6c6c, #ffc83d);
+
+  /* Sala de máquinas (menú y portada): igual en claro y oscuro */
+  --roca: light-dark(#0a2a30, #051216);
+  --roca-2: light-dark(#143d45, #10292f);
+  --roca-3: light-dark(#2a5660, #234851);
+  --roca-hueco: light-dark(#061c21, #020a0c);
+  --roca-texto: #e9f1f0;
+  --roca-texto-2: #a9c0c2;
+  --lampara: #ffc83d;
+  --lampara-tinta: #241a00;
+
+  --importa-fondo: light-dark(#fff3cf, #2d2710);
+  --importa-borde: light-dark(#b27f00, #ffc83d);
+  --importa-tinta: light-dark(#4a3600, #ffe6a3);
+
+  --ok: light-dark(#17734a, #5cc794);
+  --warn: light-dark(#a34a08, #f0a04b);
+  --bad: light-dark(#b1222b, #ff8d8b);
+  --neutral: light-dark(#557076, #93abaf);
+
+  /* Series de gráficos: revisadas para daltonismo y contraste */
+  --s1: light-dark(#008a7c, #1fa89b);
+  --s2: light-dark(#c75a1b, #de7a38);
+  --s3: light-dark(#5b5fcf, #8086f0);
+  --s4: light-dark(#b08600, #b8911a);
+  --s5: light-dark(#b83280, #db5ba5);
+  --s6: light-dark(#3f8f2e, #7aa02a);
+  --s7: light-dark(#2f86c9, #4e9bd8);
+  --s0: light-dark(#a9b7ba, #4a666c);
+
+  /* Letra: una familia, tamaños fijos por oficio, tres pesos y tres anchos */
+  --letra: Archivo, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --t-marca: 0.75rem;
+  --t-nota: 0.8125rem;
+  --t-mando: 0.875rem;
+  --t-texto: 1rem;
+  --t-h3: 1.125rem;
+  --t-h2: 1.375rem;
+  --t-h1: 1.875rem;
+  --t-cifra: 3rem;
+  --w-medio: 580;
+  --w-fuerte: 680;
+  --a-ancha: 113%;
+  --a-angosta: 86%;
+  --medida: 62ch;
+
+  --suelo: 3.75rem;
+  --lateral: 17.25rem;
+  --margen: clamp(1rem, 2.4vw, 2.25rem);
+  --r1: 3px;
+  --r: 7px;
+  --r2: 11px;
+  --sombra: 0 2px 4px rgb(5 25 30 / 8%), 0 14px 36px rgb(5 25 30 / 18%);
+
+  /* Movimiento: corto, con frenada, y solo para mostrar qué cambió */
+  --tinte: 140ms ease;
+  --toque: 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  --entra: 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  --mueve: 240ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; min-inline-size: 0; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; scrollbar-color: var(--borde) transparent; scroll-padding-block-start: calc(var(--suelo) + 4.5rem); accent-color: var(--marca); caret-color: var(--marca); }
+html[data-presentar] { font-size: 122%; }
+body { min-block-size: 100dvh; background: var(--fondo); color: var(--tinta); font: 400 var(--t-texto)/1.5 var(--letra); font-variant-numeric: tabular-nums lining-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-weight: var(--w-fuerte); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: var(--t-h1); font-stretch: var(--a-ancha); letter-spacing: -0.012em; line-height: 1.1; }
+h2 { font-size: var(--t-h2); font-stretch: var(--a-ancha); letter-spacing: -0.006em; }
+h3 { font-size: var(--t-h3); }
+h4 { font-size: var(--t-texto); }
+p, li, dd, td { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--marca); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+@media (hover: hover) { a:hover { color: var(--marca-2); text-decoration-thickness: 2px; } }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: start; }
+svg { display: block; flex: none; }
+table { border-collapse: collapse; }
+mark { background: light-dark(#ffe08a, #6b5410); color: inherit; border-radius: 2px; }
+dialog { color: inherit; border: 0; padding: 0; }
+[hidden] { display: none !important; }
+/* Publicada dentro de otro sitio (html con data-alojado), la página no puede imprimir ni descargar: esos botones se esconden. */
+html[data-alojado] .solo-archivo { display: none; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: var(--r1); }
+.bajo-tierra :focus-visible, .lateral :focus-visible { outline-color: var(--lampara); }
+::selection { background: light-dark(#b9e0dc, #1f5a5c); }
+
+/* Con «reducir movimiento» nada se desplaza ni cambia de tamaño; los cambios de color siguen siendo suaves. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --toque: 0.01ms; --mueve: 0.01ms; --entra: 0.01ms; }
+}
+
+.solo-lector { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tenue { color: var(--tinta-3); }
+.chica { font-size: var(--t-nota); line-height: 1.42; }
+.fuerte { font-weight: var(--w-medio); }
+
+/* ------------------------------------------------------------ botones */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-block-size: 2.5rem; padding: 0.375rem 0.875rem; border: 1px solid var(--borde); border-radius: var(--r); background: var(--papel); font-weight: var(--w-medio); line-height: 1.2; text-decoration: none; color: var(--tinta); transition: background-color var(--tinte), border-color var(--tinte), scale var(--toque); }
+.boton:active:not(:disabled) { scale: 0.97; }
+@media (hover: hover) { .boton:not(:disabled):hover { border-color: var(--marca); background: var(--papel-2); color: var(--tinta); } }
+.boton.principal { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+@media (hover: hover) { .boton.principal:not(:disabled):hover { background: var(--marca-2); border-color: var(--marca-2); color: var(--sobre-marca); } }
+.boton.chico { min-block-size: 2rem; padding: 0.25rem 0.625rem; font-size: var(--t-mando); gap: 0.375rem; }
+.boton[aria-pressed='true'] { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+.boton:disabled { opacity: 0.45; cursor: default; }
+.boton-icono { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex: none; border-radius: var(--r); color: var(--tinta-2); transition: background-color var(--tinte), scale var(--toque); }
+.boton-icono:active:not(:disabled) { scale: 0.94; }
+.boton-icono:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) { .boton-icono:not(:disabled):hover { background: light-dark(rgb(10 42 48 / 8%), rgb(255 255 255 / 9%)); color: var(--tinta); } }
+.boton-texto { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: var(--w-medio); color: var(--marca); min-block-size: 2rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) { .boton-texto:hover { color: var(--marca-2); text-decoration-thickness: 2px; } }
+
+/* Selector de pocas opciones (Lista / Tabla) */
+.opciones { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--borde); border-radius: var(--r); background: var(--papel); }
+.opciones button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-block-size: 1.875rem; padding: 0.25rem 0.75rem; border-radius: calc(var(--r) - 3px); font-weight: var(--w-medio); font-size: var(--t-mando); line-height: 1.2; color: var(--tinta-2); transition: background-color var(--tinte), scale var(--toque); }
+.opciones button:active { scale: 0.97; }
+@media (hover: hover) { .opciones button:hover { background: var(--papel-2); color: var(--tinta); } }
+.opciones button[aria-pressed='true'] { background: var(--marca-suave); color: var(--tinta); }
+
+.campo-texto { display: flex; align-items: center; gap: 0.5rem; min-block-size: 2.25rem; padding-inline: 0.75rem; border: 1px solid var(--borde); border-radius: var(--r); background: var(--papel); }
+.campo-texto:focus-within { outline: 2px solid var(--foco); outline-offset: -1px; }
+.campo-texto input { flex: 1; border: 0; outline: 0; background: none; min-block-size: 2.125rem; font-size: var(--t-mando); }
+.campo-texto input::placeholder { color: var(--tinta-3); opacity: 1; }
+.campo-texto .ico { color: var(--tinta-3); }
+.campo-texto button { display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; margin-inline-end: -0.375rem; }
+input[type='search']::-webkit-search-cancel-button { display: none; }
+select.elegir { max-inline-size: 15rem; text-overflow: ellipsis; min-block-size: 2.25rem; padding: 0 2rem 0 0.75rem; border: 1px solid var(--borde); border-radius: var(--r); font-size: var(--t-mando); font-weight: var(--w-medio); appearance: none; background: var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23708a90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat calc(100% - 0.5rem) 50%; transition: border-color var(--tinte); }
+@media (hover: hover) { select.elegir:hover { border-color: var(--marca); } }
+/* En el celular, un campo con letra de menos de 16 px hace que Safari acerque la página al tocarlo. */
+@media (pointer: coarse) { .campo-texto input, select.elegir { font-size: var(--t-texto); } .campo-texto, select.elegir { min-block-size: 2.625rem; } }
+
+/* ------------------------------------------------------------ marcas y etiquetas */
+.estado { display: inline-flex; align-items: baseline; gap: 0.375rem; font-weight: var(--w-medio); font-size: var(--t-mando); line-height: 1.3; color: var(--tono, var(--neutral)); }
+.estado::before { content: ''; flex: none; inline-size: 0.625rem; block-size: 0.625rem; background: currentColor; border-radius: 50%; translate: 0 0.02rem; }
+.tono-ok { --tono: var(--ok); }
+.tono-warn { --tono: var(--warn); }
+.tono-bad { --tono: var(--bad); }
+.tono-neutral { --tono: var(--neutral); }
+.estado.tono-warn::before { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.estado.tono-bad::before { border-radius: 1px; }
+.estado.tono-neutral::before { background: none; border: 2px solid currentColor; }
+
+/* Lo que no está confirmado: línea discontinua, también en blanco y negro. Nunca lleva fondo amarillo. */
+.sin-confirmar, .panel.sin-confirmar, .pagina.dudosa .panel, .boton.sin-confirmar:not([aria-pressed='true']) { border-style: dashed; border-color: var(--borde); }
+.etiqueta { display: inline-block; padding: 0 0.375rem; border: 1px solid var(--borde); border-radius: var(--r1); font-size: var(--t-marca); font-weight: var(--w-medio); line-height: 1.4; white-space: nowrap; color: var(--tinta-2); }
+.etiqueta.sin-confirmar { border-style: dashed; }
+/* Cuánto creerle a una filtración: tres barras y su texto. */
+.fiabilidad { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-mando); font-weight: var(--w-medio); color: var(--tinta-2); }
+.fiabilidad span { display: inline-flex; gap: 2px; }
+.fiabilidad i { inline-size: 0.25rem; block-size: 0.75rem; border-radius: 1px; background: var(--s0); }
+.fiabilidad i.llena { background: var(--warn); }
+
+/* Lo nuevo se nota; lo actualizado solo se dice. */
+.novedad { display: inline-block; font-size: var(--t-marca); font-weight: var(--w-medio); line-height: 1.4; color: var(--marca); white-space: nowrap; }
+.novedad.nuevo { padding: 0 0.375rem; border-radius: var(--r1); background: var(--marca); color: var(--sobre-marca); font-weight: var(--w-fuerte); }
+
+/* «Por qué te importa»: lo alumbra la lámpara. Dentro de un panel es una franja de borde a borde. */
+.importa { --sangra: 0px; margin-inline: calc(var(--sangra) * -1); padding: 0.875rem max(1.125rem, var(--sangra)) 1rem; background: var(--importa-fondo); border-radius: var(--r2); }
+.importa > h2, .importa > h3 { display: flex; align-items: center; gap: 0.5rem; margin-block-end: 0.25rem; font-size: var(--t-mando); font-stretch: 100%; letter-spacing: 0; color: var(--importa-tinta); }
+.importa > h2 .ico, .importa > h3 .ico { color: var(--importa-borde); }
+.panel .importa { border-radius: 0; }
+.importa-linea { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; }
+.importa-linea > .ico { margin-block-start: 0.2em; color: var(--importa-borde); }
+
+/* ------------------------------------------------------------ bloques */
+.seccion { padding-block: 2.25rem 0; }
+.seccion-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.375rem 1.5rem; margin-block-end: 0.75rem; }
+.seccion-cab p { color: var(--tinta-2); max-inline-size: var(--medida); }
+.panel { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r2); }
+.panel-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.875rem 1.125rem 0; }
+.panel-cuerpo { padding: 0.75rem 1.125rem 1.125rem; }
+.vacio { display: grid; justify-items: start; gap: 0.75rem; padding: 1.75rem 1.125rem; color: var(--tinta-2); }
+.vacio strong { color: var(--tinta); font-size: var(--t-h3); font-weight: var(--w-fuerte); }
+.lineas-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.lineas-3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.lineas-4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }

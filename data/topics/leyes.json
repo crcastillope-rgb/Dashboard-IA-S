@@ -1,0 +1,431 @@
+{
+  "id": "leyes",
+  "titulo": "Leyes y juicios",
+  "categoria": "Riesgos y fechas",
+  "icono": "balanza",
+  "orden": 62,
+  "sugerido": true,
+  "descripcion": "Reglas y fallos que obligan a cambiar algo: qué puedes entrenar, vender o publicar, y desde cuándo. Es un resumen para estar al día, no una asesoría legal.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Quién decide o a quién toca",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "lugar": {
+      "etiqueta": "Lugar",
+      "tipo": "categoria"
+    },
+    "etapa": {
+      "etiqueta": "Etapa",
+      "tipo": "estado",
+      "tonos": {
+        "Vigente": "ok",
+        "Aprobada pero aún no rige": "warn",
+        "En discusión": "neutral",
+        "En juicio": "bad"
+      }
+    },
+    "rige_desde": {
+      "etiqueta": "Rige desde",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "categoria"
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fecha_futura": {
+      "etiqueta": "Próxima fecha",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "hito": {
+      "etiqueta": "Qué pasa ese día",
+      "tipo": "texto",
+      "derivado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "lugar"
+    },
+    {
+      "campo": "etapa"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "ya rigen",
+      "regla": "count",
+      "donde": {
+        "etapa": "Vigente"
+      }
+    },
+    {
+      "titulo": "aprobadas, por regir",
+      "regla": "count",
+      "donde": {
+        "etapa": "Aprobada pero aún no rige"
+      }
+    },
+    {
+      "titulo": "en juicio",
+      "regla": "count",
+      "donde": {
+        "etapa": "En juicio"
+      }
+    },
+    {
+      "titulo": "en discusión",
+      "regla": "count",
+      "donde": {
+        "etapa": "En discusión"
+      }
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "En qué etapa están",
+      "campo": "etapa",
+      "span": 6
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "Dónde",
+      "campo": "lugar",
+      "span": 6
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo pasó",
+      "fecha": "fecha",
+      "color": "etapa",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las reglas y juicios",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "lugar",
+        "etapa",
+        "fecha",
+        "rige_desde",
+        "que_paso",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "El Senado de Chile aprueba en general la ley de IA, ya sin niveles de riesgo",
+      "empresa": "Congreso de Chile",
+      "lugar": "Chile",
+      "area": "Leyes y seguridad",
+      "etapa": "En discusión",
+      "fecha": "2026-12-22",
+      "certeza": "Confirmado",
+      "que_paso": "Votaron 34 a favor y 4 se abstuvieron. El texto del gobierno borra los cuatro niveles de riesgo, la lista de usos prohibidos y las multas propias: cada regulador fiscalizaría a su sector. Exige permiso expreso para entrenar con datos de clientes y dice que quien decide con ayuda de IA responde por la decisión.",
+      "por_que_importa": "Si trabajas en Chile, es la regla que viene. Guarda desde ahora el permiso de tus clientes para usar sus datos y deja constancia de quién revisa cada decisión.",
+      "que_viene": "El plazo para proponer cambios vence el 8 de enero de 2027. Después se vota artículo por artículo.",
+      "fecha_futura": "2027-01-08",
+      "fuente": "https://www.df.cl/df-lab/tech-empresas/senado-aprueba-idea-de-legislar-el-proyecto-de-ley-que-regula-los-sistemas",
+      "mas_fuentes": "https://www.infobae.com/tecno/2026/12/23/chile-aprobo-en-el-senado-su-ley-de-ia-pero-sin-niveles-de-riesgo-usos-prohibidos-ni-multas-propias/",
+      "nota_fuente": "Solo prensa. El proyecto se sigue en el Congreso con los boletines 15.869-19 y 16.821-19.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27",
+      "hito": "Vence el plazo para proponer cambios a la ley chilena de IA"
+    },
+    {
+      "titular": "Estados Unidos aprueba endurecer la venta de chips de IA a China",
+      "empresa": "Congreso de Estados Unidos",
+      "lugar": "Estados Unidos",
+      "area": "Chips y centros de datos",
+      "etapa": "Aprobada pero aún no rige",
+      "fecha": "2026-12-21",
+      "certeza": "Confirmado",
+      "que_paso": "La Cámara la votó 331 a 0, un día después del Senado. Deja en ley que los chips más potentes no se pueden vender a China, pide al gobierno proponer cómo comprobar que los demás no se desvíen y sube las multas. Trump dijo el 24 de diciembre que la va a firmar; al 26 no lo había hecho.",
+      "por_que_importa": "Si arriendas o vendes cómputo a clientes de otros países, tendrás que saber quién lo usa. Prepara ese registro: las reglas para la nube deben salir 60 días después de la firma.",
+      "que_viene": "Falta la firma de Trump. China prometió responder.",
+      "fuente": "https://sanctionsnews.bakermckenzie.com/the-export-controls-modernization-act-passes-congress-tighter-ai-chip-controls-chip-security-requirements-and-more",
+      "mas_fuentes": "https://casrai.org/news/trump-will-sign-export-controls-modernization-act-2026  |  https://www.hurriyetdailynews.com/amp/us-congress-approves-tighter-curbs-on-ai-chip-exports-230864",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Alemania pregunta a la justicia europea si se pueden bajar fotos para entrenar IA",
+      "empresa": "LAION",
+      "lugar": "Unión Europea",
+      "area": "Leyes y seguridad",
+      "etapa": "En juicio",
+      "fecha": "2026-12-17",
+      "certeza": "Confirmado",
+      "que_paso": "Un fotógrafo demandó a LAION, que armó un conjunto de 5.850 millones de imágenes con texto. El tribunal supremo alemán no resolvió: envió varias preguntas al Tribunal de Justicia de la Unión Europea, entre ellas si un «no me copien» escrito en la página vale aunque una máquina no lo entienda.",
+      "por_que_importa": "La respuesta decidirá qué datos de internet sirven para entrenar en Europa. Si armas conjuntos de datos, guarda desde hoy las condiciones de cada sitio y la fecha en que lo leíste.",
+      "fuente": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html",
+      "revisado": "2026-12-27",
+      "mas_fuentes": "https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/bgh-izr28125-vorlagefrage-eugh-data-mining-ki-training-2026-12-17"
+    },
+    {
+      "titular": "Google pagará US$ 1.000 millones por activar Gemini a niños sin permiso",
+      "empresa": "Google",
+      "lugar": "Estados Unidos",
+      "area": "Leyes y seguridad",
+      "etapa": "En juicio",
+      "fecha": "2026-12-16",
+      "certeza": "Confirmado",
+      "que_paso": "La FTC lo acusa de encender Gemini por defecto en cuentas de menores de 13 años sin avisar bien a los padres. Google aceptó pagar, borrar lo que Gemini reunió de esos niños y ofrecerles un buscador sin chatbot. Es la multa más alta por esa ley. Falta que un juez apruebe el acuerdo.",
+      "por_que_importa": "«Activado por defecto» ya no es una opción si tu producto llega a menores. Pide permiso antes de encender funciones de IA y ofrece cómo apagarlas.",
+      "fuente": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+      "mas_fuentes": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-announces-record-childrens-privacy-settlement-over-googles-gemini-ai-chatbot",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Cuatro estados piden a un juez frenar los modelos de alto riesgo",
+      "empresa": "Varias empresas",
+      "lugar": "Estados Unidos",
+      "area": "Leyes y seguridad",
+      "etapa": "En juicio",
+      "fecha": "2026-12-16",
+      "certeza": "Confirmado",
+      "que_paso": "Rhode Island, Kentucky, Nuevo México y Nuevo Hampshire demandaron a nueve grupos, entre ellos OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba y DeepSeek. No piden plata: quieren que no entrenen ni publiquen IA de alto riesgo hasta que alguien independiente compruebe que es segura. El juez todavía no decide.",
+      "por_que_importa": "Si el juez acepta la medida urgente, podrían atrasarse modelos en 2027. Ten un plan que funcione con los que ya existen.",
+      "fuente": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent",
+      "mas_fuentes": "https://i10x.ai/news/states-sue-ai-companies-openai-anthropic-google-meta-spacex-high-risk-ai-injunction",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Un tribunal inglés resuelve que bajar un modelo no es copiar las fotos",
+      "empresa": "Stability AI",
+      "lugar": "Reino Unido",
+      "area": "Imagen y video",
+      "etapa": "Vigente",
+      "fecha": "2026-12-10",
+      "certeza": "Confirmado",
+      "que_paso": "Getty perdió la apelación contra Stability AI. El tribunal dijo que la ley habla de objetos físicos que contienen una copia, y los pesos de Stable Diffusion no guardan las fotos: la propia Getty lo aceptó. No resolvió si entrenar con ellas es legal, porque no se probó que ocurriera en el Reino Unido.",
+      "por_que_importa": "En el Reino Unido puedes descargar y usar modelos de imagen con menos riesgo legal. No vale para un modelo que repite obras de memoria: eso quedó abierto.",
+      "fuente": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "mas_fuentes": "https://i10x.ai/news/getty-images-appeal-stability-ai-uk-court-model-weights-not-infringing-copy",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Europa pone a las nubes de Amazon y Microsoft bajo su ley de competencia digital",
+      "empresa": "Amazon | Microsoft",
+      "lugar": "Unión Europea",
+      "area": "Negocio",
+      "etapa": "Aprobada pero aún no rige",
+      "fecha": "2026-12-08",
+      "rige_desde": "2027-06-08",
+      "certeza": "Confirmado",
+      "que_paso": "AWS y Azure son las primeras nubes que entran a la Ley de Mercados Digitales. Tienen seis meses para cumplir: no podrán usar los datos de sus clientes para competir con ellos y deberán facilitar que se cambien a otra nube. Las multas llegan a 10 % de las ventas mundiales. Amazon no está de acuerdo.",
+      "por_que_importa": "Si compras modelos por Bedrock o Azure, en 2027 debería ser más fácil llevarte los datos. Antes de firmar por varios años, pide por escrito cómo saldrías.",
+      "que_viene": "Plazo para cumplir: cerca del 8 de junio de 2027.",
+      "fecha_futura": "2027-06-08",
+      "fuente": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704",
+      "mas_fuentes": "https://i10x.ai/news/aws-azure-dma-gatekeeper-cloud-ai-2027-deadline",
+      "nota_fuente": "El comunicado confirma la designación. El plazo y las multas salen de la nota que lo explica.",
+      "revisado": "2026-12-27",
+      "hito": "Las nubes de Amazon y Microsoft deben cumplir la ley europea de competencia digital"
+    },
+    {
+      "titular": "El Reino Unido consulta si los chatbots deben cumplir su ley de seguridad en línea",
+      "empresa": "Gobierno del Reino Unido",
+      "lugar": "Reino Unido",
+      "area": "Leyes y seguridad",
+      "etapa": "En discusión",
+      "fecha": "2026-12-08",
+      "certeza": "Confirmado",
+      "que_paso": "La propuesta alcanza a asistentes generales, chatbots de compañía, generadores de imagen, video y voz, y asistentes de código. Deja fuera los de uso interno, los de atención al cliente y los modelos que se descargan. Las multas podrían llegar a 10 % de las ventas mundiales.",
+      "por_que_importa": "Si tienes un chatbot con usuarios británicos, revisa si caes en las excepciones. Todavía puedes responder la consulta.",
+      "que_viene": "La consulta cierra el 26 de enero de 2027.",
+      "fecha_futura": "2027-01-26",
+      "fuente": "https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties",
+      "mas_fuentes": "https://i10x.ai/news/uk-online-safety-act-ai-chatbots-consultation-scope-exemptions",
+      "revisado": "2026-12-27",
+      "hito": "Cierra la consulta británica sobre chatbots y seguridad en línea"
+    },
+    {
+      "titular": "OpenAI tendrá que volver a defenderse por borrar la firma de artículos",
+      "empresa": "OpenAI",
+      "lugar": "Estados Unidos",
+      "area": "Leyes y seguridad",
+      "etapa": "En juicio",
+      "fecha": "2026-12-04",
+      "certeza": "Confirmado",
+      "que_paso": "Un tribunal de apelaciones revivió la demanda de Raw Story, por dos votos contra uno. Dice que quitar autor y aviso de derechos al extraer el texto puede ser, por sí solo, una copia no autorizada. No declara culpable a OpenAI: el caso vuelve al primer juez.",
+      "por_que_importa": "Si tu sistema limpia páginas para entrenar o buscar, guarda el autor, la fecha y la licencia junto al texto. Botarlos puede costarte una demanda.",
+      "fuente": "https://ww3.ca2.uscourts.gov/decisions/OPN/25-1756_complete_opn.pdf",
+      "mas_fuentes": "https://i10x.ai/news/raw-story-openai-second-circuit-dmca-text-extraction-copies",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Proponen en Estados Unidos revisar los modelos de punta antes de publicarlos",
+      "empresa": "Congreso de Estados Unidos",
+      "lugar": "Estados Unidos",
+      "area": "Leyes y seguridad",
+      "etapa": "En discusión",
+      "fecha": "2026-12-02",
+      "certeza": "Confirmado",
+      "que_paso": "Es un borrador de dos demócratas y una republicana, llamado SAFE AI Act. Obligaría a avisar 30 días antes, a informar incidentes en 72 horas y a responder por ciertos daños. Alcanza a quien gastó al menos US$ 100 millones en entrenar durante un año. Las multas llegarían a US$ 10 millones por día.",
+      "por_que_importa": "No te toca si solo usas modelos. Pero si ajustas uno grande, mira el umbral para derivados: US$ 10 millones.",
+      "que_viene": "Se presentaría en el Congreso que empieza en enero de 2027.",
+      "fuente": "https://globalpolicywatch.com/2026/12/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Europa prohíbe las apps que desnudan a personas con IA",
+      "empresa": "Comisión Europea",
+      "lugar": "Unión Europea",
+      "area": "Imagen y video",
+      "etapa": "Vigente",
+      "fecha": "2026-12-02",
+      "rige_desde": "2026-12-02",
+      "certeza": "Confirmado",
+      "que_paso": "Desde ese día no se pueden vender ni usar sistemas que creen imágenes íntimas sin permiso o material de abuso infantil. La multa llega a 35 millones de euros o 7 % de las ventas mundiales. También terminó el plazo extra que tenían los sistemas anteriores a agosto para poner marcas invisibles en lo que generan.",
+      "por_que_importa": "Si ofreces un generador de imágenes en Europa, prueba tú mismo si alguien puede obligarlo a hacer esto. No basta con prohibirlo en las condiciones de uso.",
+      "que_viene": "La guía para aplicarla está en consulta hasta el 8 de enero de 2027.",
+      "fecha_futura": "2027-01-08",
+      "fuente": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+      "mas_fuentes": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+      "revisado": "2026-12-27",
+      "hito": "Cierra la consulta de la guía europea contra las apps que desnudan"
+    },
+    {
+      "titular": "China pedirá licencia para exportar robots con patas",
+      "empresa": "Gobierno de China",
+      "lugar": "China",
+      "area": "Robots y autos",
+      "etapa": "Aprobada pero aún no rige",
+      "fecha": "2026-11-30",
+      "rige_desde": "2026-12-29",
+      "certeza": "Confirmado",
+      "que_paso": "Desde el 29 de diciembre habrá que pedir permiso para exportar robots con patas que cumplan uno de siete criterios, como alcanzar 20 km/h o comunicarse por radio o satélite. Los de una o dos piernas quedan fuera, salvo que sirvan para armar uno controlado. También entran sus motores más fuertes y parte del software y la tecnología.",
+      "por_que_importa": "Si pensabas comprar un robot chino para investigar, pregunta antes de pagar si necesita permiso y cuánto demora: la aduana puede retener el envío.",
+      "que_viene": "Rige desde el 29 de diciembre de 2026.",
+      "fecha_futura": "2026-12-29",
+      "fuente": "https://www.globaltimes.cn/page/202611/1375352.shtml",
+      "mas_fuentes": "https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/  |  https://i10x.ai/news/china-legged-robot-export-controls-quadruped-license-december-29",
+      "nota_fuente": "Global Times es un diario estatal chino: detalla el anuncio del Ministerio de Comercio y de Aduanas. TechNode lo confirma.",
+      "revisado": "2026-12-27",
+      "hito": "China empieza a pedir licencia para exportar robots con patas"
+    },
+    {
+      "titular": "Arrendar chips de IA a empresas chinas desde otro país ya exige licencia",
+      "empresa": "Gobierno de Estados Unidos",
+      "lugar": "Estados Unidos",
+      "area": "Chips y centros de datos",
+      "etapa": "Vigente",
+      "fecha": "2026-11-16",
+      "rige_desde": "2026-11-19",
+      "certeza": "Confirmado",
+      "que_paso": "La regla cubre los centros de datos que dan mucho cómputo a empresas con sede en China, estén donde estén. También pide licencia para enviar chips avanzados a Indonesia, Malasia, Singapur, Tailandia y Brasil. Elimina la regla del gobierno de Biden que repartía cupos por país.",
+      "por_que_importa": "Si arriendas GPU en esos países, tu proveedor te puede pedir más datos. Las empresas con sede en Estados Unidos quedan fuera si se informa cada mes; en América Latina, el país que entra es Brasil.",
+      "fuente": "https://www.orrick.com/en/Insights/2026/11/US-Government-Establishes-Export-Controls-to-Address-China-AI-Remote-Access-Concerns",
+      "nota_fuente": "Análisis de un estudio de abogados que enlaza la regla. El texto oficial no se dejó leer automáticamente.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Europa atrasa a diciembre de 2027 las reglas para la IA de alto riesgo",
+      "empresa": "Unión Europea",
+      "lugar": "Unión Europea",
+      "area": "Leyes y seguridad",
+      "etapa": "Aprobada pero aún no rige",
+      "fecha": "2026-07-27",
+      "rige_desde": "2027-12-02",
+      "certeza": "Confirmado",
+      "que_paso": "La reforma de la ley europea entró en vigor en julio. Los sistemas de alto riesgo, como los que filtran postulantes o deciden el acceso a servicios esenciales, tienen hasta el 2 de diciembre de 2027; los que van dentro de productos, hasta agosto de 2028. Casi todas las reglas de transparencia siguen sin atraso.",
+      "por_que_importa": "Ganaste tiempo para lo difícil, no para lo básico: si tu chatbot atiende a europeos, ya debes decir que es una máquina.",
+      "que_viene": "2 de diciembre de 2027: alto riesgo. 2 de agosto de 2028: IA dentro de productos.",
+      "fecha_futura": "2027-12-02",
+      "fuente": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+      "mas_fuentes": "https://www.eeas.europa.eu/delegations/chile/artificial-intelligence-council-gives-final-green-light-simplify-and-streamline-rules_en",
+      "revisado": "2026-12-27",
+      "hito": "Rigen en Europa las reglas para la IA de alto riesgo"
+    },
+    {
+      "titular": "Nueva York exigirá planes de seguridad a quienes hacen modelos de punta",
+      "empresa": "Estado de Nueva York",
+      "lugar": "Estados Unidos",
+      "area": "Leyes y seguridad",
+      "etapa": "Aprobada pero aún no rige",
+      "fecha": "2026-03-27",
+      "rige_desde": "2027-01-01",
+      "certeza": "Confirmado",
+      "que_paso": "La ley RAISE rige desde el 1 de enero. Las empresas grandes, con más de US$ 500 millones de ingresos, deben publicar cómo manejan los riesgos graves y avisar los incidentes en 72 horas, o en 24 si hay vidas en peligro. Las multas llegan a US$ 1 millón la primera vez y a 3 si se repite.",
+      "por_que_importa": "No te obliga si solo usas modelos, pero te sirve: habrá más informes públicos sobre fallas graves de OpenAI, Google, Anthropic y Meta.",
+      "que_viene": "Rige desde el 1 de enero de 2027.",
+      "fecha_futura": "2027-01-01",
+      "fuente": "https://www.davispolk.com/insights/client-update/governor-hochul-signs-final-version-responsible-ai-safety-and-education",
+      "nota_fuente": "Análisis de un estudio de abogados.",
+      "revisado": "2026-12-27",
+      "hito": "Rige en Nueva York la ley de planes de seguridad para modelos de punta"
+    }
+  ]
+}

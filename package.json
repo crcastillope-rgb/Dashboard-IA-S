@@ -1,0 +1,34 @@
+{
+  "name": "ia-al-dia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Noticias de inteligencia artificial con su fecha, su fuente y por qué importan. Se arma sola desde data/ y se exporta a un archivo HTML que funciona sin internet.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/check-topics.js && vite build && node scripts/post-build.js",
+    "check": "node scripts/check-topics.js",
+    "actualizar": "node scripts/actualizar.js",
+    "enlaces": "node scripts/enlaces.js",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "excel": "node scripts/excel.js",
+    "csv": "node scripts/csv.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "exceljs": "^4.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0"
+  }
+}

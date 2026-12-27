@@ -1,0 +1,30 @@
+/* Impresión y PDF: siempre en claro, sin menús, y con los registros completos. */
+@media print {
+  @page { margin: 14mm 13mm; }
+  :root, :root[data-theme] { color-scheme: light; font-size: 82%; --fondo: #fff; }
+  html { scrollbar-gutter: auto; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .app { display: block; }
+  .cabecera, .franja-globales, .lateral, .barra-filtros, .barra-presentar, .cajon, .buscador, .aviso, .globo, .no-imprimir, .saltar, .velo, .explorador-mandos, .mas, .boton-texto, .campo-texto { display: none !important; }
+  .pagina { max-inline-size: none; padding: 0; }
+  .portada { background: #fff; color: #000; }
+  .portada-caja { padding: 0 0 1rem; grid-template-columns: 1fr; }
+  .portada h1, .portada-frase, .portada-fechas a, .portada-fechas b { color: #0b2a30; }
+  .mina { display: none; }
+  .panel, .grafico, .obras tr, .hito, .ent-grupo, .dolores li, .novedades li, .rk-lista li { break-inside: avoid; }
+  .panel { border-color: #b9c4c2; }
+  .panel.obras-caja, .panel.novedades, .panel.dolores, .panel.perfil, .panel.agenda, .panel.biblioteca, .panel.directorio, .panel.lista { break-inside: auto; }
+  .seccion-cab, h2, h3, h4 { break-after: avoid; }
+  .rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .rejilla .grafico { grid-column: 1 / -1 !important; }
+  .rejilla:not(.abierta) .grafico:nth-child(n + 2) { display: flex; }
+  .lineas-2, .lineas-3, .lineas-4, .maestro-linea { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+  .impreso { margin-block-start: 1.5rem; }
+  .impreso > h2 { margin-block-end: 0.8rem; }
+  .ficha { container-type: normal; gap: 0.6rem; padding-block: 1rem; border-block-start: 2px solid #0b2a30; font-size: 0.95rem; }
+  .ficha-cab, .datos, .importa, .fuentes li { break-inside: avoid; }
+  .ficha-cab, .ficha h2, .ficha h3 { break-after: avoid; }
+  .fuentes a { grid-template-columns: auto auto 1fr; padding-block: 0.1rem; }
+  .fuentes .ico { display: none; }
+  .lista-nota-impresa { padding: 0.6rem 0.8rem; border: 1px solid #b9c4c2; border-radius: 4px; }
+}

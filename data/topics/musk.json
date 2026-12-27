@@ -1,0 +1,410 @@
+{
+  "id": "musk",
+  "titulo": "Elon Musk",
+  "categoria": "Empresas",
+  "icono": "cohete",
+  "orden": 31,
+  "descripcion": "Lo que hacen en IA sus empresas: SpaceX (dueña de Grok, de X y de lo que antes era xAI), Tesla y Neuralink. Lo que ya pasó va separado de lo que él promete: cada promesa dice para cuándo era y si se cumplió.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "compania": {
+      "etiqueta": "Compañía",
+      "tipo": "categoria"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "estado",
+      "tonos": {
+        "Confirmado": "ok",
+        "Lo dice la empresa": "neutral",
+        "Sin confirmar": "warn"
+      }
+    },
+    "prometido_para": {
+      "etiqueta": "Prometido para",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "cumplio": {
+      "etiqueta": "¿Se cumplió?",
+      "tipo": "categoria",
+      "opcional": true
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fecha_futura": {
+      "etiqueta": "Próxima fecha",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "hito": {
+      "etiqueta": "Qué pasa ese día",
+      "tipo": "texto",
+      "derivado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "compania"
+    },
+    {
+      "campo": "cumplio"
+    }
+  ],
+  "panel": {
+    "hoy": "SpaceX absorbió xAI y hoy la IA es más de la mitad de sus ingresos, sobre todo por arrendar centros de datos. Grok 4.7, de septiembre, sigue siendo su modelo más nuevo. Tesla entregó su primer Cybercab y Neuralink empezó el estudio que se exige antes de vender.",
+    "disputa": "Los plazos y los tribunales. Grok 4.8 se atrasó otra vez, y el manejo sin supervisión para clientes pasó a 2027. Hay 20 demandas por imágenes hechas con Grok (12 ya están ante un mismo juez), una de The New York Times y un juicio contra OpenAI en marzo.",
+    "importa": "No planifiques con sus fechas: planifica con lo que ya se puede usar. Si trabajas con Cursor, Grok o chips arrendados a SpaceX, son hoy una sola empresa, con una deuda grande y varios juicios abiertos."
+  },
+  "kpis": [
+    {
+      "titulo": "noticias",
+      "regla": "count"
+    },
+    {
+      "titulo": "promesas no cumplidas",
+      "regla": "count",
+      "donde": {
+        "cumplio": "No"
+      }
+    },
+    {
+      "titulo": "promesas que no vencen",
+      "regla": "count",
+      "donde": {
+        "cumplio": "Todavía no vence"
+      }
+    },
+    {
+      "titulo": "la más nueva",
+      "regla": "max",
+      "campo": "fecha",
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa",
+      "campo": "compania",
+      "span": 5
+    },
+    {
+      "tipo": "donut",
+      "titulo": "Sus promesas",
+      "campo": "cumplio",
+      "span": 3
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué tratan",
+      "campo": "area",
+      "span": 4
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo pasó",
+      "fecha": "fecha",
+      "color": "certeza",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las noticias",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "compania",
+        "fecha",
+        "certeza",
+        "prometido_para",
+        "cumplio",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Musk corre otra vez Grok 4.8: ahora promete una beta «poco después de Navidad»",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-24",
+      "certeza": "Lo dice la empresa",
+      "prometido_para": "2026-12-27",
+      "cumplio": "No",
+      "que_paso": "El 17 de noviembre dijo que faltaban «una o dos semanas». El 17 de diciembre, que saldría la semana del 21. El 24 avisó que cambió de modelo, que sigue entrenándolo y que habrá al menos una beta pronto. La documentación todavía muestra Grok 4.7 como el más nuevo.",
+      "por_que_importa": "No planifiques nada con Grok 4.8: no tiene nombre en la API, precio ni pruebas independientes. El que existe hoy es Grok 4.7, de septiembre.",
+      "que_viene": "Según Musk, después vendría Grok 4.9. Un modelo todavía mayor recién empieza a entrenarse.",
+      "fuente": "https://teslanorth.com/2026/12/25/musk-grok-4-8-1-8t-looped-beta-after-christmas",
+      "mas_fuentes": "https://grokmag.com/news/grok-4-8-next-week/  |  https://penchan.co/en/ai/grok/grok-4-8/  |  https://docs.grok.com/developers/models",
+      "nota_fuente": "Musk lo escribió en X, que pide cuenta para leerlo. Lo contamos por tres sitios que citan sus mensajes con fecha.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Neuralink opera al primer paciente de su estudio decisivo",
+      "empresa": "Neuralink",
+      "compania": "Neuralink",
+      "area": "Ciencia",
+      "fecha": "2026-12-23",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Cirujanos de la Universidad de Miami implantaron el chip en el primer participante del estudio LINK, para personas con ELA. La FDA, la agencia de salud de Estados Unidos, lo autorizó en noviembre. Según el registro público de ensayos, participarán 20 personas.",
+      "por_que_importa": "Es la etapa que se exige antes de pedir permiso para vender un implante. Si trabajas en interfaces o accesibilidad, los primeros resultados se miden a los 90 días de cada operación.",
+      "fuente": "https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/",
+      "mas_fuentes": "https://neuralink.com/updates/  |  https://www.neurapod.com/neuralink-news",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Tesla entrega el primer Cybercab a un cliente, a días de vencer el plazo",
+      "empresa": "Tesla",
+      "compania": "Tesla",
+      "area": "Robots y autos",
+      "fecha": "2026-12-23",
+      "certeza": "Confirmado",
+      "prometido_para": "2026-12-31",
+      "cumplio": "Sí",
+      "que_paso": "Lo recibió un corredor de propiedades de Austin. Es un auto sin volante con precio de lista de US$ 29.990, pero exige pagar US$ 299 al mes: sin esa suscripción no anda. Solo funciona en las zonas donde Tesla lo autoriza.",
+      "por_que_importa": "Musk había prometido venderlo por menos de US$ 30.000 antes de 2027, y cumplió. Pero el costo real incluye la mensualidad, y el auto no sirve donde Tesla no opera.",
+      "fuente": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/",
+      "mas_fuentes": "https://dockduty.com/blog/what-is-unsupervised-fsd.html",
+      "nota_fuente": "Solo prensa: Electrek cuenta la entrega y el contrato.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "X hará a cada usuario responsable de lo que publique con IA",
+      "empresa": "SpaceX",
+      "compania": "X",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-22",
+      "certeza": "Confirmado",
+      "que_paso": "Las nuevas condiciones de X dicen que cada persona responde por lo que publica, también si lo hizo con herramientas automáticas o de IA. Quien quiera demandar desde Europa tendrá que hacerlo en Irlanda. Rigen por partes: el 1 y el 17 de enero de 2027.",
+      "por_que_importa": "Si tu marca publica en X con agentes o con Grok, la culpa por un error es tuya y no de la plataforma. Revisa antes de publicar y guarda registro de lo que generaste.",
+      "que_viene": "Entran en vigor el 1 y el 17 de enero de 2027.",
+      "fecha_futura": "2027-01-01",
+      "fuente": "https://euronews.com/2026/12/22/x-tightens-terms-of-use-from-january-2027-boosting-user-liability-and-reshaping-legal-reco",
+      "nota_fuente": "Solo prensa: no abrimos el texto de las condiciones.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27",
+      "hito": "Rigen las nuevas condiciones de X sobre lo publicado con IA"
+    },
+    {
+      "titular": "La Unión Europea acepta la conducción asistida de Tesla en sus 27 países",
+      "empresa": "Tesla",
+      "compania": "Tesla",
+      "area": "Robots y autos",
+      "fecha": "2026-12-15",
+      "certeza": "Confirmado",
+      "que_paso": "Los países aprobaron autorizarla en toda la Unión, sin votos en contra. El auto dobla, acelera y frena solo, pero el conductor responde por lo que pase y debe estar listo para tomar el control. Sobre 130 km/h tiene que llevar las manos en el volante.",
+      "por_que_importa": "Abre toda Europa a un sistema guiado por IA, con más límites que en Estados Unidos. No es manejo autónomo: legalmente sigue manejando la persona.",
+      "que_viene": "Tesla lo activará cuando la Comisión publique la decisión, prevista para enero de 2027.",
+      "fuente": "https://news.bgov.com/artificial-intelligence/tesla-secures-approval-to-launch-assisted-driving-across-the-eu",
+      "mas_fuentes": "https://www.notateslaapp.com/news/5204/tesla-fsd-approved-across-the-eu-rollout-starts-in-january  |  https://www.latintimes.com/eu-committee-tesla-assisted-driving-approval-602840  |  https://stockanalysis.com/news/tesla-assisted-driving-eu-approval-vote/",
+      "nota_fuente": "Solo prensa: Bloomberg y otros tres medios que citan a la Comisión Europea y a Tesla.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Juntan ante un solo juez 12 demandas por imágenes sexuales hechas con Grok",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "que_paso": "Un panel federal de Estados Unidos reunió 12 demandas ante el juez Timothy Brooks, en Arkansas; otras 8 relacionadas pueden sumarse. Acusan a Grok de crear imágenes sexuales de personas reales: de adultos sin su permiso y también de menores. Todavía nadie decide si la empresa es responsable.",
+      "por_que_importa": "Lo que se decida servirá de ejemplo para todo generador de imágenes. Si ofreces uno, revisa hoy qué filtros tienes y qué registro guardas de los abusos.",
+      "fuente": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_26-cv-08567/pdf/USCOURTS-cand-5_26-cv-08567-0.pdf",
+      "mas_fuentes": "https://fourweekmba.com/ai-20-grok-sexual-image-lawsuits-go-to-one-judge-in-arkansas/",
+      "nota_fuente": "La fuente principal es la orden del panel, número MDL 3205. FourWeekMBA habla de 20 demandas porque suma las 8 relacionadas.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "The New York Times demanda a la empresa de Grok por usar sus artículos",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-07",
+      "certeza": "Confirmado",
+      "que_paso": "La demanda, en un tribunal federal de California, dice que Grok se entrenó con millones de artículos sin permiso y que a veces los repite palabra por palabra. Pide indemnización. Es una acusación: la empresa todavía no pierde ni gana nada.",
+      "por_que_importa": "Si tu producto muestra respuestas de Grok con noticias, el riesgo de copiar textos protegidos también te toca. Pide siempre la fuente y no publiques párrafos completos.",
+      "fuente": "https://news.bgov.com/artificial-intelligence/new-york-times-sues-spacexs-ai-unit-for-copyright-infringement",
+      "mas_fuentes": "https://ibtimes.co.uk/new-york-times-sues-musks-spacexsi-billions-claiming-grok-recites-times-content-verbatim-1837365  |  https://i10x.ai/news/new-york-times-sues-spacexsi-grok-copyright-lawsuit",
+      "nota_fuente": "Prensa: Bloomberg y otros dos medios. El texto de la demanda (5:26-cv-15533) es de pago y no lo abrimos.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "SpaceX busca arrendar chips ajenos para hacer funcionar Grok",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-12-05",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Musk pidió por X que lo contacte quien tenga capacidad disponible ahora. Quiere usar esos chips para atender a los usuarios de Grok y dejar su propio centro, Colossus 2, para entrenar. No anunció ningún acuerdo ni proveedor.",
+      "por_que_importa": "Hasta quien arrienda sus chips a otros dice que le faltan. Es otra señal de que las GPU seguirán caras: no cuentes con encontrarlas a último minuto.",
+      "fuente": "https://teslanorth.com/2026/12/05/spacex-rent-gpu-compute-grok-colossus-2/",
+      "nota_fuente": "Solo prensa: cita un mensaje de Musk en X.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "SpaceX firma un arriendo de chips por hasta US$ 51.300 millones",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-12-01",
+      "certeza": "Confirmado",
+      "que_paso": "Una entidad administrada por una filial de Apollo comprará los equipos y SpaceX los arrendará por unos cinco años, con un interés cercano a 8,28 %. Es un tope: SpaceX paga 15 % antes de comprar cada partida y el resto en cuotas trimestrales, más el interés. Lo informó a la bolsa el 4 de diciembre.",
+      "por_que_importa": "Muestra cómo se paga hoy la IA: con deuda a cinco años sobre equipos que envejecen rápido. Si dependes de Grok o Cursor, ese es su mayor riesgo.",
+      "que_viene": "Los arriendos partirían en la primera mitad de 2027, cuando se entreguen los equipos.",
+      "fuente": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
+      "mas_fuentes": "https://teslanorth.com/2026/12/04/spacex-apollo-51-billion-ai-hardware-lease/  |  https://fourweekmba.com/ai-spacex-finalizes-up-to-51-3b-gpu-lease-with-apollo-at-8-28/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Colossus 2 se conecta a la red eléctrica: «casi un gigavatio» más",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Chips y centros de datos",
+      "fecha": "2026-11-29",
+      "certeza": "Confirmado",
+      "prometido_para": "2026-12-31",
+      "cumplio": "Todavía no vence",
+      "que_paso": "La compañía eléctrica TVA confirmó la conexión. La cifra del gigavatio es de Musk. SpaceX tenía 1,7 gigavatios de cómputo instalado a fines de septiembre y espera llegar a entre 2,5 y 3 antes de que termine el año.",
+      "por_que_importa": "SpaceX arrienda parte de esa capacidad a otros laboratorios. Que llegue o no a la meta ayuda a saber si en 2027 habrá más GPU para arrendar.",
+      "fuente": "https://driveteslacanada.ca/news/spacex-colossus-2-tva-grid-memphis/",
+      "mas_fuentes": "https://www.wsmv.com/2026/11/30/elon-musks-mega-data-center-west-tennessee-connects-tva-power-grid/  |  https://www.tikr.com/blog/musk-adds-almost-a-gigawatt-to-colossus-2-spacex-needs-10-more-gigawatts-to-hit-its-2027-target-per-nomura",
+      "nota_fuente": "Solo prensa, que cita los mensajes de TVA y de Musk en X.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "El juicio de X contra OpenAI se corre a marzo de 2027",
+      "empresa": "SpaceX",
+      "compania": "X",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-11-17",
+      "certeza": "Confirmado",
+      "que_paso": "X y la empresa de Grok acusan a OpenAI de cerrarle el paso a la competencia con su acuerdo para poner ChatGPT en los iPhone. Apple también estaba demandada, pero llegó a un acuerdo en septiembre. Es un caso distinto del que Musk perdió contra OpenAI en mayo.",
+      "por_que_importa": "Se juega si un asistente puede ser el único que viene de fábrica en un teléfono. Si haces apps con IA para iPhone, el fallo puede abrir o cerrar ese espacio.",
+      "que_viene": "Juicio en Fort Worth, Texas, el 15 de marzo de 2027.",
+      "fecha_futura": "2027-03-15",
+      "fuente": "https://www.pymnts.com/cpi-posts/openai-names-cravath-partner-to-lead-defense-in-musk-antitrust-trial/",
+      "mas_fuentes": "https://lawfold.com/exclusive-technology-lawsuit-2026/",
+      "nota_fuente": "Solo prensa. Una fuente dice «marzo de 2027» y la otra da el día 15.",
+      "revisado": "2026-12-27",
+      "hito": "Empieza en Texas el juicio de X contra OpenAI"
+    },
+    {
+      "titular": "Tesla corre a 2027 el manejo sin supervisión en autos de clientes",
+      "empresa": "Tesla",
+      "compania": "Tesla",
+      "area": "Robots y autos",
+      "fecha": "2026-10-21",
+      "certeza": "Lo dice la empresa",
+      "prometido_para": "2027-06-30",
+      "cumplio": "Todavía no vence",
+      "que_paso": "Tesla dijo a sus inversionistas que en el segundo trimestre de 2027 los dueños podrían sumar su auto a la flota de taxis sin conductor, que maneja la propia Tesla y solo en sus zonas. No habló de uso personal. Musk lo había prometido para fines de 2025 y después para fines de 2026.",
+      "por_que_importa": "Es al menos la tercera fecha para la misma promesa. Si evalúas autos autónomos para tu empresa, trabaja con lo que ya opera hoy y no con el calendario de Musk.",
+      "fuente": "https://electrek.co/2026/10/21/tesla-unsupervised-fsd-q2-2027-robotaxi-fleet/",
+      "mas_fuentes": "https://electrek.co/2026/04/22/tesla-elon-musk-unsupervised-fsd-consumer-cars-q4-delay-aga  |  https://teslant.com/en/news/tesla-unsupervised-fsd-owner-cars-q2-2027-robotaxi-fleet-cybercab-customers-2026-10",
+      "nota_fuente": "Solo prensa. «Prometido para» usa el último día del trimestre que dio Tesla.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Optimus, el robot de Tesla, no llegará a otras empresas antes de fines de 2027",
+      "empresa": "Tesla",
+      "compania": "Tesla",
+      "area": "Robots y autos",
+      "fecha": "2026-10-21",
+      "certeza": "Lo dice la empresa",
+      "prometido_para": "2027-12-31",
+      "cumplio": "Todavía no vence",
+      "que_paso": "Musk dijo que antes hay que resolver las manos, la duración y la IA del robot. Tesla empezó la producción inicial en Fremont y piensa fabricar entre 10.000 y 20.000 para que practiquen tareas. En 2024 había hablado de venderlo a otras empresas en 2026.",
+      "por_que_importa": "Un robot humanoide de Tesla no es opción para 2027. Si necesitas automatizar una tarea, compara robots que ya se entregan.",
+      "fuente": "https://electrek.co/2026/10/22/tesla-optimus-delivery-late-2027-hands-ai-problems/",
+      "nota_fuente": "Solo prensa: resume lo dicho en la conferencia de resultados.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "La IA ya es más de la mitad de los ingresos de SpaceX",
+      "empresa": "SpaceX",
+      "compania": "SpaceX Super Intelligence (antes xAI)",
+      "area": "Negocio",
+      "fecha": "2026-10-20",
+      "certeza": "Confirmado",
+      "que_paso": "En el tercer trimestre vendió US$ 14.600 millones, y US$ 7.560 millones vinieron de IA: arriendo de centros de datos, la herramienta de código Cursor y Grok. Gastó US$ 19.600 millones en inversiones y anunció entre 35.000 y 40.000 millones para el cuarto.",
+      "por_que_importa": "SpaceX gana más arrendando chips que vendiendo Grok. Si usas Cursor, ahora pertenece a un proveedor de modelos: revisa qué datos compartes.",
+      "fuente": "https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/",
+      "mas_fuentes": "https://www.tikr.com/blog/musk-says-grok-1-8t-finishes-training-this-week-and-is-legit-grok-4-9s-january-date-looks-safer",
+      "nota_fuente": "Prensa que cita el informe a la bolsa del 20 de octubre.",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

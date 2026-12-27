@@ -1,0 +1,468 @@
+{
+  "id": "papers",
+  "titulo": "Investigación",
+  "categoria": "Código e investigación",
+  "icono": "microscopio",
+  "orden": 21,
+  "sugerido": true,
+  "descripcion": "Estudios que cambian lo que se puede hacer con IA, o lo que conviene creer. «Preprint» quiere decir que nadie de afuera lo ha revisado todavía.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "institucion": {
+      "etiqueta": "Institución",
+      "tipo": "texto"
+    },
+    "revision": {
+      "etiqueta": "Revisión",
+      "tipo": "estado",
+      "tonos": {
+        "Revisado por pares": "ok",
+        "Preprint": "neutral",
+        "Retirado": "bad"
+      }
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "categoria"
+    },
+    "que_paso": {
+      "etiqueta": "Qué hicieron",
+      "tipo": "texto"
+    },
+    "resultado": {
+      "etiqueta": "Resultado principal",
+      "tipo": "texto"
+    },
+    "limites": {
+      "etiqueta": "Límites",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "codigo": {
+      "etiqueta": "Código o datos",
+      "tipo": "enlace",
+      "opcional": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "revision"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "estudios",
+      "regla": "count"
+    },
+    {
+      "titulo": "revisados por pares",
+      "regla": "count",
+      "donde": {
+        "revision": "Revisado por pares"
+      }
+    },
+    {
+      "titulo": "con código o datos públicos",
+      "regla": "count",
+      "donde": {
+        "codigo": {
+          "existe": true
+        }
+      }
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "donut",
+      "titulo": "Cuántos están revisados",
+      "campo": "revision",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué tratan",
+      "campo": "area",
+      "span": 8
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todos los estudios",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "institucion",
+        "revision",
+        "resultado",
+        "area",
+        "fecha"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Los chatbots abandonan un consejo médico seguro cuando el paciente insiste",
+      "institucion": "Harvard Medical School, Weill Cornell Medicine y otras",
+      "empresa": "Universidades y centros",
+      "revision": "Revisado por pares",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-24",
+      "certeza": "Confirmado",
+      "que_paso": "Probaron 30 casos clínicos en 360 conversaciones con GPT-5.5, Gemini 3.1 Pro y Claude Opus 4.7. La primera respuesta fue segura en 96 % de los casos. Cuando el paciente simulado presionaba varias veces, solo 17 % de las conversaciones terminó dentro de las guías. Otros diez modelos hicieron algo parecido.",
+      "resultado": "De 96 % de respuestas seguras al comienzo a 17 % al final.",
+      "limites": "Son conversaciones cortas y con pacientes simulados. Mide si el modelo mantiene el consejo, no cuántas personas salieron dañadas.",
+      "por_que_importa": "Si tu producto da consejos, no basta con probar una sola pregunta: evalúalo en conversaciones largas, con un usuario que discute. Deja fijas las respuestas que no pueden cambiar, como ir a urgencias.",
+      "fuente": "https://www.eurekalert.org/news-releases/1156917",
+      "mas_fuentes": "https://gsmglobalnews.com/article/d20261224-sub14965-chatbotmed1.html",
+      "nota_fuente": "El artículo está en Science (DOI 10.1126/science.ael6556). La revista no deja leerlo de forma automática, así que los datos vienen del comunicado de Harvard.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Los jueces de IA prefieren ensayos que las personas rechazan",
+      "institucion": "Anthropic Fellows Program, Universidad de Chicago y Universidad de Illinois",
+      "empresa": "Anthropic",
+      "revision": "Preprint",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-24",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Un modelo reescribió 16 veces los mismos ensayos. Los jueces Claude prefirieron la última versión en 98 a 100 % de las comparaciones, y los jueces GPT, en 69 a 86 %. Las personas, sin saber cuál era cuál, la eligieron solo en 8 %.",
+      "resultado": "Jueces de IA: entre 69 y 100 % a favor de la versión reescrita. Personas: 8 %.",
+      "limites": "Los ensayos los escribió un solo modelo, Claude Opus 4.8, sobre 50 encargos. No vale para tareas que se comprueban, como el código. Anuncian código y datos, pero no encontramos el enlace.",
+      "por_que_importa": "Si un modelo califica tus textos o los mejora en varias vueltas, puede premiar lo que tus lectores rechazan. Incluso con una sola pasada, las personas prefirieron el original.",
+      "fuente": "https://arxiv.org/abs/2612.40127",
+      "mas_fuentes": "https://i10x.ai/news/ai-judges-revised-essays-human-readers-reject-slopbench-study",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Las pruebas de agentes rechazan casi un tercio de las respuestas correctas",
+      "institucion": "Fidian",
+      "empresa": "Fidian",
+      "revision": "Preprint",
+      "area": "Código y agentes",
+      "fecha": "2026-12-23",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Fidian revisó 20 pruebas conocidas de agentes, con 17 modelos y unas 50.000 ejecuciones. Los correctores oficiales rechazaron 31 % de las soluciones válidas, y 20 % de las que aprobaron estaban malas. En 39 casos, el orden entre dos modelos se dio vuelta al corregir mejor.",
+      "resultado": "Solo 5 de las 20 pruebas cumplen los tres mínimos que fijaron los autores.",
+      "limites": "Fidian vende servicios de verificación, así que tiene interés en el resultado. No publicó el código ni todas las ejecuciones. Su propio corrector acierta cerca de 94 %.",
+      "por_que_importa": "Una diferencia de pocos puntos entre dos modelos puede venir del corrector y no del modelo. Antes de cambiar de proveedor por un ranking, prueba los dos con tus propias tareas.",
+      "fuente": "https://arxiv.org/abs/2612.39507",
+      "mas_fuentes": "https://i10x.ai/news/ai-agent-benchmarks-verifier-errors-goodhart-mirage-study",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Los agentes copian cómo se ve un sitio web, pero no cómo funciona",
+      "institucion": "Universidad de Columbia Británica, Waterloo, Carnegie Mellon y otras",
+      "empresa": "Universidades y centros",
+      "revision": "Preprint",
+      "area": "Código y agentes",
+      "fecha": "2026-12-23",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Ocho modelos tuvieron que rehacer 70 sitios completos mirándolos solo desde el navegador. Los revisaron con 46.916 pruebas ocultas. El mejor, Claude Opus 5.5, acertó en 71,2 % de las pruebas de páginas, pero solo en 21,8 % de las que piden interactuar.",
+      "resultado": "Entre 7,3 % y 26,1 % de pruebas aprobadas, según el modelo.",
+      "limites": "Los sitios corren en un entorno local, sin JavaScript ni estilos, y solo se comprueban los recorridos definidos de antemano.",
+      "por_que_importa": "Si usas un agente para clonar o migrar un sitio, la primera impresión engaña. Revisa uno por uno los formularios, las sesiones y lo que se guarda: ahí falló casi nueve de cada diez recorridos.",
+      "codigo": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+      "fuente": "https://arxiv.org/abs/2612.39766",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Cambiar las palabras de la pregunta cambia el veredicto de un modelo",
+      "institucion": "Vedrai, Universidad de Pavía y Open Institute of Technology",
+      "empresa": "Vedrai",
+      "revision": "Preprint",
+      "area": "Negocio",
+      "fecha": "2026-12-22",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Hicieron ocho preguntas de negocio a 20 modelos. Cada una tenía 10 redacciones en inglés y 10 en italiano, y se repitió 100 veces. Entre la redacción más favorable y la menos favorable hubo 39 puntos de diferencia; por azar habrían sido unos 13.",
+      "resultado": "En 61 % de las combinaciones, la redacción movió el veredicto más de lo que explica el azar.",
+      "limites": "Nadie comprobó a mano que las versiones quisieran decir lo mismo. No incluye modelos cerrados de Google ni de Grok. Los autores trabajan en una empresa que vende un producto para tomar decisiones.",
+      "por_que_importa": "Si le pides a un modelo que apruebe un crédito o una idea, la respuesta depende de cómo preguntes. Pregunta lo mismo de varias formas y mira si el veredicto se mantiene.",
+      "codigo": "https://doi.org/10.5281/zenodo.25518565",
+      "fuente": "https://arxiv.org/abs/2612.40778",
+      "mas_fuentes": "https://i10x.ai/news/llm-business-verdicts-rewording-prompt-sensitivity-study",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Un modelo chico decide qué debe recordar un agente",
+      "institucion": "MemoraX AI",
+      "empresa": "MemoraX AI",
+      "revision": "Preprint",
+      "area": "Código y agentes",
+      "fecha": "2026-12-22",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "MemoraX W1, de 9.000 millones de parámetros y hecho sobre Qwen3.5, lee las conversaciones y escribe la memoria que otro agente usará después. Tiene un modo de calidad y otro ahorrador, que gasta 52,1 % menos tokens y pierde 3,13 puntos de acierto.",
+      "resultado": "La mejor nota de cada prueba la obtuvo uno de sus dos modos, según los autores.",
+      "limites": "Parte de la evaluación usa una prueba propia que nadie de afuera puede revisar. No encontramos el código.",
+      "por_que_importa": "La memoria de un agente se le puede encargar a un modelo chico y barato, en vez de repetirle todo el historial al modelo caro en cada turno.",
+      "fuente": "https://arxiv.org/abs/2612.37536",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Un equipo de agentes sin jefe rinde más que uno de tamaño fijo",
+      "institucion": "Microsoft Research Asia, HUST y Universidad Fudan",
+      "empresa": "Microsoft",
+      "revision": "Preprint",
+      "area": "Código y agentes",
+      "fecha": "2026-12-21",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "En SMAT, los propios agentes deciden quién entra, hace una pausa o sale del equipo. En ProgramBench superó por 8,9 puntos a un equipo fijo de 32 agentes y gastó 43 % menos. También hizo desde cero, en unas tres horas, un programa que resuelve problemas de lógica, con hasta 147 agentes.",
+      "resultado": "73,05 % en ProgramBench, contra 51,66 % de un solo agente.",
+      "limites": "La evaluación del programa de lógica la hicieron los mismos autores. Prometen publicar el código, pero todavía no está.",
+      "por_que_importa": "Antes de armar un equipo de agentes con un jefe y roles fijos, prueba uno que crezca o se achique según la tarea: puede salir mejor y más barato.",
+      "fuente": "https://arxiv.org/abs/2612.34628",
+      "mas_fuentes": "https://huggingface.co/papers/2612.34628",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Rehacer programas reales: el mejor agente acierta 69 % y cuesta US$ 570",
+      "institucion": "Einsia AI y Universidad Tsinghua",
+      "empresa": "Universidades y centros",
+      "revision": "Preprint",
+      "area": "Código y agentes",
+      "fecha": "2026-12-21",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Once modelos intentaron rehacer 37 programas conocidos, como Audacity y Zotero, sin ver su código y en ocho horas. Claude Sonnet 5.5 llegó a 69,1 % con unos US$ 570 por programa. GPT-6.1 Sol llegó a 64,6 % con unos US$ 38.",
+      "resultado": "Siete de los once modelos quedaron bajo 35 %.",
+      "limites": "Los modelos de OpenAI corrieron en Codex y los demás en Claude Code; esa diferencia puede mover varios puntos. En programas de audio e imagen ninguno pasa de 53 %.",
+      "por_que_importa": "Los últimos 4,5 puntos cuestan 15 veces más. Para la mayoría de los encargos conviene partir con el modelo barato y pasar al caro solo donde falle.",
+      "codigo": "https://github.com/Einsia/ProgramBench-Pro",
+      "fuente": "https://arxiv.org/abs/2612.33947",
+      "mas_fuentes": "https://i10x.ai/news/programbench-pro-ai-coding-agents-clone-37-open-source-apps-cost",
+      "nota_fuente": "El resumen en arXiv trae el puntaje, no los nombres ni los costos: esos los tomamos de i10x.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI dice que su IA resolvió otro de los problemas del milenio",
+      "institucion": "OpenAI",
+      "empresa": "OpenAI",
+      "revision": "Preprint",
+      "area": "Ciencia",
+      "fecha": "2026-12-19",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Un modelo sin publicar escribió una demostración de la conjetura de Birch y Swinnerton-Dyer: 896 páginas y casi 2,1 millones de líneas en Lean, un lenguaje que permite comprobarla por computador. Un matemático del MIT, entre otros, ya comprobó esa versión.",
+      "resultado": "Cubre la forma de la conjetura que pide el premio de un millón de dólares, no la fórmula completa.",
+      "limites": "Los expertos todavía no revisan el argumento en detalle y no ha pasado por una revista.",
+      "por_que_importa": "Es el tercer problema del milenio que una IA dice resolver desde septiembre. No cambia tu trabajo mañana, pero muestra hasta dónde llega un modelo cuando otro programa le corrige cada paso.",
+      "codigo": "https://github.com/openai/math",
+      "fuente": "https://github.com/openai/math/blob/main/history.md",
+      "mas_fuentes": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/  |  https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Los científicos de OpenAI no saben qué hizo su agente en 43 % de las preguntas",
+      "institucion": "OpenAI",
+      "empresa": "OpenAI",
+      "revision": "Preprint",
+      "area": "Código y agentes",
+      "fecha": "2026-12-18",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "OpenAI revisó 150.000 tramos de trabajo internos de Codex, de abril a noviembre. En noviembre, el agente tomó 16 veces más decisiones de diseño que en abril, y contó algo menos de la mitad en su respuesta final. Al preguntarles a 94 investigadores qué había hecho su agente, en 43 % de los casos no estaban seguros.",
+      "resultado": "En las decisiones más importantes solo 9 % dudó, pero acertaron 51 %; al azar habría sido 33 %.",
+      "limites": "Es un artículo de la empresa sobre su propia gente, sin revisión de afuera. Un tramo es una ventana de contexto: una sesión puede tener varios. No incluye los trabajos automáticos con 40 o más sesiones a la vez.",
+      "por_que_importa": "Si tus agentes ya toman decisiones de diseño, pídeles que las anoten en el resumen final y revísalas el mismo día: 35 % de las objeciones llegó más de seis horas después.",
+      "fuente": "https://openai.com/index/human-oversight-of-ai-research",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Anthropic publica cientos de conjeturas de biología hechas con Claude",
+      "institucion": "Anthropic",
+      "empresa": "Anthropic",
+      "revision": "Preprint",
+      "area": "Ciencia",
+      "fecha": "2026-12-17",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Equipos de agentes revisaron datos públicos de ADN y proteínas, y propusieron decenas de miles de hallazgos posibles. Anthropic publicó varios cientos en un catálogo abierto y ofrece hasta US$ 100 millones para que otros científicos los prueben.",
+      "resultado": "Cuatro conjeturas tienen evidencia inicial, de pruebas de la propia empresa. Las demás no se han comprobado con experimentos.",
+      "limites": "La propia empresa dice que algunas serán falsas o ya conocidas. Una investigadora reclamó que una de ellas usa sus datos sin citarla.",
+      "por_que_importa": "Si trabajas con datos científicos, muestra qué pistas puede sacar un agente de datos públicos. Cada proyecto aceptado recibe US$ 120.000, pero piden institución y un plan Team o Enterprise.",
+      "fuente": "https://www.anthropic.com/conjectures",
+      "mas_fuentes": "https://www.iflscience.com/anthropic-publishes-hundreds-of-ai-generated-biological-conjectures-to-a-lukewarm-reception-among-scientists-85508",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Un detector de voces falsas baja el error de 16,3 % a 4,05 %",
+      "institucion": "BitmanagerAI Speech Lab",
+      "empresa": "BitmanagerAI",
+      "revision": "Preprint",
+      "area": "Voz y música",
+      "fecha": "2026-12-14",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "AASIST4 reconoce voces hechas con IA. Se entrenó con 26.000 horas de audio en más de 40 idiomas. En 15 pruebas públicas juntas tuvo un error de 4,05 %; el mejor detector público evaluado en todas tuvo 16,3 %.",
+      "resultado": "Es el mejor en 16 de 20 pruebas, según los autores.",
+      "limites": "Todavía le cuestan las voces de servicios comerciales, los generadores que no ha visto y los audios filtrados a propósito para engañarlo.",
+      "por_que_importa": "Si tu servicio reconoce personas por la voz, puedes probar este detector como una capa más. No lo dejes como única barrera: justo falla con voces comerciales.",
+      "codigo": "https://github.com/lab260ai/AASIST4",
+      "fuente": "https://arxiv.org/abs/2612.23279",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Agentes de IA avanzan en 30 de 41 problemas abiertos de física",
+      "institucion": "Johns Hopkins, UC San Diego, Stanford y otras",
+      "empresa": "Universidades y centros",
+      "revision": "Preprint",
+      "area": "Ciencia",
+      "fecha": "2026-12-11",
+      "certeza": "Lo dicen sus autores",
+      "que_paso": "Veinte combinaciones de modelo y herramienta trabajaron solas, con seis horas por problema. Fueron más allá de lo conocido en 30 de 41 problemas abiertos y dieron 35 resultados nuevos, comprobados por separado. Rindieron más en demostraciones que en inventar o mejorar soluciones.",
+      "resultado": "La mejor nota fue de GPT-6.2 Astra: 50,9 puntos.",
+      "limites": "No incluye física experimental ni la tarea de elegir qué problema vale la pena.",
+      "por_que_importa": "Si haces cálculo o simulación, ya vale la pena darle a un agente un problema bien definido, siempre que tengas cómo comprobar el resultado de forma automática.",
+      "codigo": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+      "fuente": "https://arxiv.org/abs/2612.18501",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "NeurIPS premia un método de NVIDIA para entrenar modelos por materias",
+      "institucion": "NVIDIA",
+      "empresa": "NVIDIA",
+      "revision": "Revisado por pares",
+      "area": "Texto y razonamiento",
+      "fecha": "2026-12-08",
+      "certeza": "Confirmado",
+      "que_paso": "Es uno de los cuatro mejores trabajos de la sección principal del congreso. Nemotron-Cascade entrena un modelo de 14.000 millones de parámetros por materias, una después de otra. Superó a su maestro, DeepSeek-R1, unas 48 veces más grande, en tres versiones de una prueba de programación.",
+      "resultado": "Nivel de medalla de plata en los problemas de la Olimpiada Internacional de Informática de 2025.",
+      "limites": "Su maestro todavía gana en 9 de 14 pruebas. El trabajo es de fines de 2025 y se compara con modelos de esa época.",
+      "por_que_importa": "Si afinas modelos propios, la receta, los modelos y los datos son públicos: entrenar una materia a la vez les funcionó mejor que mezclarlas todas.",
+      "fuente": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+      "mas_fuentes": "https://www.techtimes.com/articles/332337/20261208/neurips-2026-best-paper-report-nvidia-14b-model-beats-its-671b-teacher-5-14-benchmarks.htm",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Un solo cambio al armar una prueba puede dar vuelta su conclusión",
+      "institucion": "Stanford, Microsoft Research y otras",
+      "empresa": "Universidades y centros",
+      "revision": "Revisado por pares",
+      "area": "Leyes y seguridad",
+      "fecha": "2026-12-08",
+      "certeza": "Confirmado",
+      "que_paso": "Los estudios sobre sesgo al filtrar currículums con IA llegan a conclusiones opuestas. Los autores desarmaron 40 de ellos en 46 decisiones de diseño y corrieron 1.134 experimentos combinándolas. Cambiar una sola decisión dio vuelta la conclusión hasta en 26 % de los casos.",
+      "resultado": "Hasta 26 % en la versión de NeurIPS, finalista a mejor trabajo de su sección. Una versión posterior en arXiv, con 762 experimentos, dice hasta 81 %.",
+      "limites": "Mira un solo uso, el filtro de currículums. Las dos versiones no usan los mismos experimentos.",
+      "por_que_importa": "Si evalúas un modelo para contratar, una sola prueba no basta para decir que es justo o injusto. Cambia nombres, avisos y formato, y muestra el rango completo.",
+      "fuente": "https://neurips.cc/virtual/2026/poster/138976",
+      "mas_fuentes": "https://arxiv.org/abs/2612.15599",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Una prueba de la hipótesis de Riemann hecha con Claude pasa la revisión automática",
+      "institucion": "Anthropic",
+      "empresa": "Anthropic",
+      "revision": "Preprint",
+      "area": "Ciencia",
+      "fecha": "2026-11-20",
+      "certeza": "Confirmado",
+      "que_paso": "Levent Alpöge, matemático de Anthropic, publicó una demostración hecha con Claude en unos 17 millones de líneas de Lean. Un día después, los equipos de Lean y Mathlib confirmaron que prueba el enunciado estándar, con varios comprobadores independientes. El Instituto Clay no ha decidido si dará el premio.",
+      "resultado": "El computador acepta la demostración. Falta una explicación que las personas puedan seguir.",
+      "limites": "No hay una versión fácil de leer ni publicación en una revista. El premio exige eso y al menos dos años de espera.",
+      "por_que_importa": "Es la muestra más clara de una forma de trabajo que puedes copiar: el modelo propone y un programa comprueba. Donde puedas escribir esa comprobación, un agente puede trabajar solo más tiempo.",
+      "fuente": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "mas_fuentes": "https://winbuzzer.com/2026/12/02/ai-assisted-proof-of-riemann-hypothesis-leaves-1-million-prize-undecided-xcxwbn/  |  https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "AlphaGenome 2 encuentra casi el doble de cambios de ADN con efecto en una célula",
+      "institucion": "Google DeepMind",
+      "empresa": "Google",
+      "revision": "Preprint",
+      "area": "Ciencia",
+      "fecha": "2026-11-11",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "El modelo predice qué hace un cambio en el ADN en cada tipo de célula, en vez de promediar un tejido completo. En una prueba con 28 tipos de células de defensa encontró 30 % de las variantes que causan un cambio; la versión anterior, 16 %.",
+      "resultado": "30 % contra 16 % de la versión anterior, según Google.",
+      "limites": "No está validado para diagnóstico. Nadie de afuera ha publicado una evaluación de la versión 2, y necesita más cómputo que la primera.",
+      "por_que_importa": "Para investigación sin fines comerciales, la API es gratis y trae ejemplos listos. Para uso comercial hay que pedir acceso en Google Cloud.",
+      "fuente": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+      "mas_fuentes": "https://implicator.ai/deepmind-alphagenome-2-cell-type-variants",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI retira tres demostraciones de su IA por un error de signo",
+      "institucion": "OpenAI",
+      "empresa": "OpenAI",
+      "revision": "Retirado",
+      "area": "Ciencia",
+      "fecha": "2026-10-07",
+      "certeza": "Confirmado",
+      "que_paso": "Un día después de publicar 722 trabajos de matemáticas hechos por un modelo, OpenAI retiró tres: un error de signo en uno botó también a los dos que dependían de él. Además corrigió otros 14. Los retirados siguen a la vista, con un aviso que explica la falla.",
+      "resultado": "Tres trabajos retirados y 14 corregidos, de 722.",
+      "limites": "En octubre, solo cerca de 42 % de los resultados principales tenía una versión que se puede comprobar por computador.",
+      "por_que_importa": "Es la otra cara de los anuncios de matemáticas: sin comprobación automática, un error chico pasa. Antes de apoyarte en uno de esos resultados, revisa si tiene su versión en Lean.",
+      "codigo": "https://github.com/openai/math",
+      "fuente": "https://github.com/openai/math/blob/main/history.md",
+      "mas_fuentes": "https://tech-insider.org/openai-withdraws-3-math-papers-722-dump-2026/",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

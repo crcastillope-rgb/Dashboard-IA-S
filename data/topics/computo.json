@@ -1,0 +1,325 @@
+{
+  "id": "computo",
+  "titulo": "Chips y centros de datos",
+  "categoria": "Empresas",
+  "icono": "servidor",
+  "orden": 33,
+  "sugerido": true,
+  "descripcion": "Lo que no es NVIDIA: los chips de AMD, Amazon, Google y Huawei, la memoria, la electricidad y los grandes centros de datos. Un gigavatio es, más o menos, lo que produce una central grande.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "tipo": {
+      "etiqueta": "Tipo",
+      "tipo": "categoria"
+    },
+    "tamano": {
+      "etiqueta": "Tamaño",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "estado",
+      "tonos": {
+        "Confirmado": "ok",
+        "Lo dice la empresa": "neutral",
+        "Lo dicen sus autores": "neutral",
+        "Sin confirmar": "warn"
+      }
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "tipo"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "noticias",
+      "regla": "count"
+    },
+    {
+      "titulo": "sobre chips",
+      "regla": "count",
+      "donde": {
+        "tipo": "Chips"
+      }
+    },
+    {
+      "titulo": "sobre energía",
+      "regla": "count",
+      "donde": {
+        "tipo": "Energía"
+      }
+    },
+    {
+      "titulo": "la más nueva",
+      "regla": "max",
+      "campo": "fecha",
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué tratan",
+      "campo": "tipo",
+      "span": 4
+    },
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa",
+      "campo": "empresa",
+      "span": 5
+    },
+    {
+      "tipo": "donut",
+      "titulo": "Qué tan confirmado está",
+      "campo": "certeza",
+      "span": 3
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo pasó",
+      "fecha": "fecha",
+      "color": "tipo",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las noticias",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "empresa",
+        "tipo",
+        "tamano",
+        "fecha",
+        "certeza",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "A la mayor red eléctrica de Estados Unidos le faltará energía para 2029",
+      "empresa": "PJM",
+      "area": "Chips y centros de datos",
+      "tipo": "Energía",
+      "tamano": "Faltan 16.313 megavatios",
+      "fecha": "2026-12-22",
+      "certeza": "Confirmado",
+      "que_paso": "PJM, la mayor red eléctrica del país, no consiguió toda la capacidad que necesita entre junio de 2029 y mayo de 2030, aunque pagó el precio máximo permitido. Dice que la demanda crece sobre todo por los centros de datos. En zonas con poca infraestructura podría haber cortes controlados en los días de más consumo, desde el verano de 2027.",
+      "por_que_importa": "La electricidad, y no los chips, puede ser lo que frene la IA. Si eliges dónde alojar un servicio crítico, no lo pongas todo en Virginia.",
+      "que_viene": "PJM quiere hacer otra compra de energía desde marzo de 2027, si el regulador la autoriza.",
+      "fuente": "https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html",
+      "mas_fuentes": "https://www.techtimes.com/articles/332972/20261224/data-center-power-cuts-spare-homes-unapproved-pjm-grid-auction-falls-16-gw-short.htm",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI y Etched muestran avances con un chip que no es de NVIDIA",
+      "empresa": "OpenAI",
+      "area": "Chips y centros de datos",
+      "tipo": "Chips",
+      "fecha": "2026-12-18",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Los modelos de OpenAI escribieron, a partir de la documentación, programas de bajo nivel para el primer chip de Etched. Según OpenAI, en 28 horas llegaron a 97 % del máximo estimado, y mejoraron la velocidad de modelos como Kimi K3 y DeepSeek en ese equipo. No anunciaron fecha de venta ni precio.",
+      "por_que_importa": "Adaptar un modelo a un chip nuevo tomaba meses de especialistas. Si un agente lo hace en un día, cambiarse de NVIDIA a otra marca sale mucho más barato.",
+      "fuente": "https://openai.com/index/faster-inference-with-etched",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Micron ya vendió toda su memoria para IA de 2027",
+      "empresa": "Micron",
+      "area": "Chips y centros de datos",
+      "tipo": "Memoria",
+      "tamano": "US$ 63.600 millones en ventas en tres meses",
+      "fecha": "2026-12-17",
+      "certeza": "Confirmado",
+      "que_paso": "La fabricante dijo a sus inversionistas que la memoria HBM, la que llevan los chips de IA, está vendida para todo 2027, con precios cerrados. Sus ventas fueron más de cuatro veces las de un año antes. Espera que la memoria siga justa también en 2028.",
+      "por_que_importa": "La memoria encarece todo: servidores, notebooks y teléfonos. Si piensas renovar equipos para correr modelos en casa o en la oficina, esperar no te va a salir más barato.",
+      "fuente": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Amazon abre a todos su región de nube en Chile",
+      "empresa": "Amazon",
+      "area": "Chips y centros de datos",
+      "tipo": "Centro de datos",
+      "tamano": "Tres zonas; más de US$ 4.000 millones",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "que_paso": "Cualquier cliente puede usar desde ese día los centros de datos de la Región Metropolitana, con el código sa-west-1. Es la tercera región de AWS en América Latina, después de São Paulo y México. Los servicios de IA, como Bedrock y SageMaker, llegarán durante el primer año.",
+      "por_que_importa": "Puedes guardar datos en Chile y responder más rápido a usuarios locales. Para usar modelos por Bedrock todavía tienes que conectarte a otra región: revisa si eso te sirve legalmente.",
+      "que_viene": "Bedrock y SageMaker en Chile, durante el primer año. Sin fecha exacta.",
+      "fuente": "https://aws.amazon.com/blogs/infrastructure-sustainability/now-open-aws-south-america-chile-region/",
+      "mas_fuentes": "https://chocale.cl/2026/11/aws-inaugura-anuncia-millonaria-inversion-y-abre-tres-data-centers-en-chile/",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Oracle termina antes de tiempo el gran centro de datos de OpenAI en Texas",
+      "empresa": "Oracle",
+      "area": "Chips y centros de datos",
+      "tipo": "Centro de datos",
+      "tamano": "455.000 GPU",
+      "fecha": "2026-12-14",
+      "certeza": "Confirmado",
+      "que_paso": "El campus de Abilene quedó completo, con chips GB200 de NVIDIA. Oracle contó además que revendió en pocas horas, y 12 % más caras, unas GPU que Microsoft había devuelto. Gastó US$ 30.800 millones en inversiones en el trimestre.",
+      "por_que_importa": "Que unas GPU devueltas se coloquen más caras en horas dice que falta capacidad. No esperes rebajas en el arriendo a comienzos de 2027.",
+      "fuente": "https://thenextweb.com/news/oracle-results-q2-cash-30-8bn-capex-abilene-microsoft-gpus",
+      "mas_fuentes": "https://futurumgroup.com/insights/oracle-q2-fy-2027-faster-cloud-deployments-accelerate-revenue-growth/",
+      "nota_fuente": "Prensa que resume los resultados de Oracle del 14 de diciembre.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Huawei dice que despachó más de un millón de chips Ascend en 2026",
+      "empresa": "Huawei",
+      "area": "Chips y centros de datos",
+      "tipo": "Chips",
+      "tamano": "Más de un millón de unidades, sin aclarar de qué tipo",
+      "fecha": "2026-12-11",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Lo contó su presidente rotativo a los proveedores, y les pidió preparar más capacidad con tiempo. La cifra no aclara si cuenta chips, tarjetas o equipos completos. El sistema más grande que ofrece hoy une 1.024 chips, no los 8.192 que había prometido.",
+      "por_que_importa": "Los modelos chinos ya se preparan para correr en estos chips. Lo más probable es que te toque por el precio de esos modelos, más que por comprar el equipo.",
+      "fuente": "https://thenextweb.com/news/huawei-says-it-shipped-more-than-1-million-ascend-ai-products-in-2026",
+      "mas_fuentes": "https://www.scmp.com/tech/big-tech/article/3377825/huawei-projects-tenfold-surge-ascend-ai-chip-shipments-despite-us-export-controls  |  https://i10x.ai/news/huawei-ascend-shipments-1-million-2026-atlas-950-superpod-1024-npus",
+      "nota_fuente": "Solo prensa. El dato de los 1.024 chips es de i10x, que comparó el discurso con la ficha del producto.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "OpenAI publica cuánta luz y agua gasta una consulta a ChatGPT",
+      "empresa": "OpenAI",
+      "area": "Chips y centros de datos",
+      "tipo": "Energía",
+      "tamano": "0,33 Wh la consulta típica; 2,9 Wh en promedio",
+      "fecha": "2026-12-09",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "La mitad de las consultas gasta menos de 0,33 vatios-hora, pero el promedio es casi nueve veces mayor, por las tareas largas. En agua, el promedio es de 0,97 mililitros en el centro de datos; generar la electricidad usa otros 11, calculados solo para Estados Unidos. No incluye entrenar modelos, fabricar chips ni el uso por API.",
+      "por_que_importa": "Para un informe de sustentabilidad, usa el promedio y no la mediana, y aclara lo que falta. Los agentes que trabajan horas gastan mucho más que una pregunta.",
+      "fuente": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Helios, el armario de chips de AMD, ya está disponible en HPE",
+      "empresa": "AMD",
+      "area": "Chips y centros de datos",
+      "tipo": "Chips",
+      "fecha": "2026-12-02",
+      "certeza": "Confirmado",
+      "que_paso": "HPE dijo que su diseño validado ya está disponible. Es la respuesta de AMD a los armarios de NVIDIA. En noviembre, AMD informó que Anthropic, Meta, Microsoft, OpenAI y Oracle ya corren modelos en los primeros equipos, sin decir cuántos son.",
+      "por_que_importa": "Por fin hay un segundo proveedor para sistemas grandes. Si vas a comprar o a arrendar en 2027, pide cotización de AMD aunque termines eligiendo NVIDIA: ayuda a negociar.",
+      "fuente": "https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-and-amd-accelerate-open-at-scale-ai-infrastructure-solutions.html",
+      "mas_fuentes": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results  |  https://www.ventureatlas.org/company/amd",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Amazon estrena un chip que responde más rápido y suma a OpenAI como cliente",
+      "empresa": "Amazon",
+      "area": "Chips y centros de datos",
+      "tipo": "Chips",
+      "tamano": "OpenAI usará 2 gigavatios desde 2027",
+      "fecha": "2026-12-01",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Trainium3SR se une a los Trainium3 para escribir las respuestas. Según Amazon, su modelo Ergo pasa de unos 400 a 2.200 tokens por segundo. Está en vista previa limitada. Trainium4, el siguiente, llegará en la segunda mitad de 2027.",
+      "por_que_importa": "A esa velocidad un agente deja de hacerte esperar. Si usas Bedrock, prueba Ergo antes de pagar por un modelo «rápido» de otra marca.",
+      "que_viene": "Trainium4, en la segunda mitad de 2027.",
+      "fuente": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "CoreWeave sube fuerte el arriendo de GPU por hora",
+      "empresa": "CoreWeave",
+      "area": "Chips y centros de datos",
+      "tipo": "Precios",
+      "tamano": "H100: de US$ 6,16 a 8,07",
+      "fecha": "2026-12-01",
+      "certeza": "Confirmado",
+      "que_paso": "Un registro que lee los precios todos los días anotó el alza: la H100 subió 31 % y la B200, 67 %, de US$ 8,60 a 14,38. Entre fines de octubre y mediados de diciembre contó 98 alzas en 12 proveedores. Otro índice, en cambio, ve la mediana del mercado sin cambios.",
+      "por_que_importa": "Los precios sin contrato se mueven cada semana. Compara antes de cada entrenamiento largo: en el mismo período, Amazon, Google, Microsoft y Oracle no tocaron los suyos.",
+      "fuente": "https://www.cloudzero.com/blog/ai-pricing-changes",
+      "nota_fuente": "El dato es de GPU Ledger, un registro independiente que cita CloudZero. CoreWeave no lo anunció.",
+      "revisado": "2026-12-27"
+    },
+    {
+      "titular": "Google suma dos chips TPU y llega a cuatro en un año",
+      "empresa": "Google",
+      "area": "Chips y centros de datos",
+      "tipo": "Chips",
+      "fecha": "2026-11-09",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "TPU 8i Max está hecho para textos muy largos y TPU 8tx para trabajar con datos confidenciales. Se suman a los que Google presentó en abril para entrenar y para responder. El anuncio no dice desde cuándo los podrán usar los clientes.",
+      "por_que_importa": "Si manejas datos de salud o de banca, un chip que los mantiene aislados mientras los usa puede destrabar proyectos en la nube. Pregunta por fechas antes de contar con él.",
+      "fuente": "https://datacenterdynamics.com/en/news/google-expands-eighth-generation-tpu-portfolio-with-two-new-tpu-systems",
+      "mas_fuentes": "https://blog.google/intl/zh-tw/products/cloud/-tpu-8i-max-and-8tx/",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

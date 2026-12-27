@@ -1,0 +1,558 @@
+{
+  "id": "apagados",
+  "titulo": "Precios y apagados",
+  "categoria": "Riesgos y fechas",
+  "icono": "apagado",
+  "orden": 60,
+  "sugerido": true,
+  "descripcion": "Modelos que dejan de funcionar, y cambios de precio y de límites. Si tu código nombra alguno de estos modelos, aquí está la fecha y el reemplazo que recomienda la empresa.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué cambia",
+      "tipo": "texto"
+    },
+    "modelo": {
+      "etiqueta": "Modelo o servicio",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "tipo_cambio": {
+      "etiqueta": "Tipo de cambio",
+      "tipo": "estado",
+      "tonos": {
+        "Se apaga": "bad",
+        "Cambia de precio o de límite": "warn",
+        "Ya se apagó": "neutral"
+      }
+    },
+    "que_es": {
+      "etiqueta": "Qué es",
+      "tipo": "categoria"
+    },
+    "fecha_efectiva": {
+      "etiqueta": "Desde cuándo",
+      "tipo": "fecha"
+    },
+    "fecha": {
+      "etiqueta": "Fecha del aviso",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "categoria"
+    },
+    "reemplazo": {
+      "etiqueta": "Reemplazo recomendado",
+      "tipo": "texto"
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "fecha_futura": {
+      "etiqueta": "Próxima fecha",
+      "tipo": "fecha",
+      "derivado": true,
+      "opcional": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    },
+    {
+      "campo": "tipo_cambio"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "se apagan",
+      "regla": "count",
+      "donde": {
+        "tipo_cambio": "Se apaga"
+      }
+    },
+    {
+      "titulo": "cambian de precio o de límite",
+      "regla": "count",
+      "donde": {
+        "tipo_cambio": "Cambia de precio o de límite"
+      }
+    },
+    {
+      "titulo": "ya se apagaron",
+      "regla": "count",
+      "donde": {
+        "tipo_cambio": "Ya se apagó"
+      }
+    },
+    {
+      "titulo": "próxima fecha",
+      "regla": "min",
+      "campo": "fecha_efectiva",
+      "donde": {
+        "fecha_efectiva": {
+          "desde": "hoy"
+        }
+      },
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo ocurre cada cambio",
+      "fecha": "fecha_efectiva",
+      "color": "tipo_cambio",
+      "span": 8
+    },
+    {
+      "tipo": "donut",
+      "titulo": "Qué tipo de cambio es",
+      "campo": "tipo_cambio",
+      "span": 4
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todos los cambios",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "empresa",
+        "tipo_cambio",
+        "fecha_efectiva",
+        "reemplazo",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Moonshot retira la serie Kimi K2 a fin de diciembre",
+      "modelo": "Kimi K2 (toda la serie)",
+      "empresa": "Moonshot AI",
+      "area": "Código y agentes",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-10-31",
+      "fecha_efectiva": "2026-12-31",
+      "fecha_futura": "2026-12-31",
+      "certeza": "Confirmado",
+      "reemplazo": "Kimi K3.1 Pro, el más parecido",
+      "que_paso": "Desde el 31 de octubre la API no acepta usuarios nuevos en los modelos K2, y Moonshot planea retirarlos todos antes de que termine diciembre. No da un día exacto: aquí usamos el último del mes.",
+      "por_que_importa": "Quedan pocos días. Los pesos de K2 que ya descargaste siguen funcionando en tus equipos; lo que se corta es la API de Moonshot.",
+      "fuente": "https://platform.kimi.ai/docs/pricing/chat",
+      "revisado": "2026-12-27",
+      "mas_fuentes": "https://www.usagepricing.com/blueprint/activity/moonshot-ai-2026-10-31-k2-series-retirement-notice",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Termina el 30 % de descuento de Copilot Fusion",
+      "modelo": "GitHub Copilot Fusion",
+      "empresa": "Microsoft",
+      "area": "Código y agentes",
+      "tipo_cambio": "Cambia de precio o de límite",
+      "fecha": "2026-12-07",
+      "fecha_efectiva": "2026-12-31",
+      "fecha_futura": "2026-12-31",
+      "certeza": "Confirmado",
+      "reemplazo": "Precio normal de cada modelo que use Fusion",
+      "que_paso": "Fusion elige en cada turno qué modelos usar y cobra la tarifa normal de cada uno. Los planes pagados tienen 30 % de descuento sobre ese costo hasta el 31 de diciembre.",
+      "por_que_importa": "Desde enero, el mismo trabajo te costará cerca de 43 % más que con el descuento (1 dividido por 0,7). Mide ahora tu gasto para tener con qué comparar.",
+      "fuente": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "mas_fuentes": "https://qcode.cc/en/ai-api-price-changes-january-2027",
+      "revisado": "2026-12-27",
+      "que_es": "Precio o límite"
+    },
+    {
+      "titular": "Gemini 3.8 Flash y 3.6 Flash duplican su precio el 1 de enero",
+      "modelo": "Gemini 3.8 Flash y 3.6 Flash",
+      "empresa": "Google",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Cambia de precio o de límite",
+      "fecha": "2026-09-02",
+      "fecha_efectiva": "2027-01-01",
+      "fecha_futura": "2027-01-01",
+      "certeza": "Confirmado",
+      "reemplazo": "Google no indica uno; Gemini Helium y Gemini 4 Hydrogen quedan al mismo precio",
+      "que_paso": "Termina el precio de lanzamiento que Google fijó en septiembre. Por millón de tokens, la entrada sube de US$ 0,75 a 1,50 y la salida, de US$ 3,75 a 7,50. También se duplican la caché y su almacenamiento.",
+      "por_que_importa": "Tu cuenta de enero se duplica si no haces nada. Al nuevo precio, Gemini Helium cuesta lo mismo y es más nuevo: vale la pena probar el cambio antes del 1 de enero.",
+      "fuente": "https://ai.google.dev/gemini-api/docs/pricing?authuser=9",
+      "mas_fuentes": "https://www.cloudzero.com/blog/ai-pricing-changes  |  https://qcode.cc/en/ai-api-price-changes-january-2027",
+      "revisado": "2026-12-27",
+      "que_es": "Precio o límite"
+    },
+    {
+      "titular": "OpenAI apaga las voces tts-1, tts-1-hd y gpt-4o-mini-tts",
+      "modelo": "tts-1, tts-1-hd y gpt-4o-mini-tts",
+      "empresa": "OpenAI",
+      "area": "Voz y música",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-10-01",
+      "fecha_efectiva": "2027-01-06",
+      "fecha_futura": "2027-01-06",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-realtime-2.1-mini",
+      "que_paso": "OpenAI retira de la API sus tres modelos que convierten texto en voz. El reemplazo que indica es un modelo de conversación en tiempo real, no otro lector de texto.",
+      "por_que_importa": "Es el apagado más cercano. El reemplazo funciona de otra forma, así que no basta con cambiar el nombre: prueba la calidad, el costo y los formatos de audio.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Google empezará a cobrar por guardar en caché con Gemini 4",
+      "modelo": "Gemini 4 (caché de instrucciones)",
+      "empresa": "Google",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Cambia de precio o de límite",
+      "fecha": "2026-12-11",
+      "fecha_efectiva": "2027-01-12",
+      "fecha_futura": "2027-01-12",
+      "certeza": "Confirmado",
+      "reemplazo": "Se puede apagar en cada llamada: cache_control en modo «off»",
+      "que_paso": "Hoy guardar texto en caché no tiene recargo. Desde el 12 de enero, en todos los modelos Gemini 4 costará 1,25 veces el precio de entrada, y lo guardado durará al menos cinco minutos. Leer de la caché sigue con 95 % de descuento. Los trabajos por lotes no cambian por ahora.",
+      "por_que_importa": "Si mandas instrucciones largas que casi nunca se repiten, pagarás 25 % más por esa parte. Si repites el mismo contexto, sigue conviniendo.",
+      "fuente": "https://aistudio.google.com/docs/caching",
+      "mas_fuentes": "https://www.usagepricing.com/blueprint/activity/google-gemini-2026-12-11-gemini-4-cache-write-fee",
+      "revisado": "2026-12-27",
+      "que_es": "Precio o límite"
+    },
+    {
+      "titular": "GPT-4o y GPT-4o mini salen de la API el 14 de enero",
+      "modelo": "GPT-4o y GPT-4o mini",
+      "empresa": "OpenAI",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-10-14",
+      "fecha_efectiva": "2027-01-14",
+      "fecha_futura": "2027-01-14",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-6-luna",
+      "que_paso": "OpenAI avisó con tres meses que retirará gpt-4o y gpt-4o-mini, incluidas sus versiones con fecha. Recomienda pasar los dos a GPT-6 Luna, que cuesta US$ 0,10 de entrada y 0,50 de salida por millón de tokens.",
+      "por_que_importa": "Son dos de los nombres más repetidos en código antiguo: búscalos en tus proyectos y en las herramientas de terceros. Las llamadas fallarán desde esa fecha.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "mas_fuentes": "https://developers.openai.com/api/docs/models",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "GPT-4.1 y GPT-4.1 mini salen de la API el 14 de enero",
+      "modelo": "GPT-4.1 y GPT-4.1 mini",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-10-14",
+      "fecha_efectiva": "2027-01-14",
+      "fecha_futura": "2027-01-14",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-6-luna",
+      "que_paso": "Van en el mismo aviso que GPT-4o. OpenAI también los manda a GPT-6 Luna, su modelo más chico y barato.",
+      "por_que_importa": "Si elegiste GPT-4.1 por su largo de contexto o porque no razona, prueba Luna con tus casos: cambia el estilo de respuesta y puede romper formatos que dabas por fijos.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "OpenAI apaga gpt-realtime, gpt-audio y las voces de GPT-4o",
+      "modelo": "gpt-realtime, gpt-audio y sus versiones mini",
+      "empresa": "OpenAI",
+      "area": "Voz y música",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-07-20",
+      "fecha_efectiva": "2027-01-20",
+      "fecha_futura": "2027-01-20",
+      "certeza": "Confirmado",
+      "reemplazo": "Para gpt-realtime, gpt-realtime-2.1 (y su mini); para gpt-audio, gpt-audio-1.5",
+      "que_paso": "Sale de la API la primera generación de modelos de voz en tiempo real, junto con las variantes de audio de GPT-4o y GPT-4o mini.",
+      "por_que_importa": "Afecta a asistentes telefónicos y de voz que ya están en producción. Haz la migración con llamadas de prueba: cambian las voces y los tiempos de respuesta.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Claude Opus 4.5 se retira el 22 de enero",
+      "modelo": "Claude Opus 4.5",
+      "empresa": "Anthropic",
+      "area": "Código y agentes",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-11-23",
+      "fecha_efectiva": "2027-01-22",
+      "fecha_futura": "2027-01-22",
+      "certeza": "Confirmado",
+      "reemplazo": "claude-opus-5-6",
+      "que_paso": "Anthropic avisó con dos meses que retirará Opus 4.5. Recomienda pasar a Opus 5.6, o a Opus 5.5 si tu organización no puede aceptar la regla de guardado de datos que exige el 5.6.",
+      "por_que_importa": "Opus 5.6 no deja apagar el razonamiento: si tu código lo desactiva, la llamada dará error. Revisa eso antes de cambiar el nombre.",
+      "fuente": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "mas_fuentes": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "OpenAI retira gpt-image-2 el 10 de febrero",
+      "modelo": "gpt-image-2",
+      "empresa": "OpenAI",
+      "area": "Imagen y video",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-11-10",
+      "fecha_efectiva": "2027-02-10",
+      "fecha_futura": "2027-02-10",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-image-2.6-sunburst o gpt-image-2.6-flare",
+      "que_paso": "OpenAI retira su modelo de imágenes anterior seis días después de lanzar la versión 2.6. Los reemplazos son Sunburst, de más calidad, y Flare, más rápido.",
+      "por_que_importa": "Si generas piezas de marca con instrucciones afinadas, el resultado va a cambiar. Rehace tus ejemplos con los dos reemplazos y elige antes de febrero.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Whisper y gpt-4o-transcribe se apagan en la API el 26 de febrero",
+      "modelo": "whisper-1 y gpt-4o-transcribe",
+      "empresa": "OpenAI",
+      "area": "Voz y música",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-08-26",
+      "fecha_efectiva": "2027-02-26",
+      "fecha_futura": "2027-02-26",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-live-transcribe o gpt-transcribe",
+      "que_paso": "OpenAI cierra en su API los modelos que pasan voz a texto: whisper-1 y la familia gpt-4o-transcribe. El mismo día se cierra la dirección de la API que traduce audio.",
+      "por_que_importa": "whisper-1 está en miles de guiones de transcripción. El aviso es sobre la API de OpenAI: las copias de Whisper que ya descargaste y corres por tu cuenta no dependen de ella.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Gemini 2.5 Flash Image se apaga el 15 de marzo",
+      "modelo": "Gemini 2.5 Flash Image (Nano Banana)",
+      "empresa": "Google",
+      "area": "Imagen y video",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-10-22",
+      "fecha_efectiva": "2027-03-15",
+      "fecha_futura": "2027-03-15",
+      "certeza": "Confirmado",
+      "reemplazo": "gemini-3.1-flash-lite-image",
+      "que_paso": "El primer Nano Banana tiene fecha de cierre. Google la publica como la fecha más temprana posible y promete avisar el día exacto. La fecha del aviso es la de la versión más antigua de la página en que la vimos.",
+      "por_que_importa": "Tienes casi tres meses. Como la fecha puede moverse, vuelve a mirar la página oficial en febrero.",
+      "fuente": "https://aistudio.google.com/docs/deprecations",
+      "mas_fuentes": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "GPT-5.1, GPT-5.3-Codex y GPT-5.4 nano se apagan en abril",
+      "modelo": "GPT-5.1, GPT-5.3-Codex y GPT-5.4 nano",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-10-01",
+      "fecha_efectiva": "2027-04-01",
+      "fecha_futura": "2027-04-01",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-6.2-sol para los dos primeros y gpt-6-luna para nano",
+      "que_paso": "OpenAI dio seis meses de aviso para tres modelos de la familia GPT-5.",
+      "por_que_importa": "La familia GPT-5 completa va de salida. Si vas a migrar GPT-4o ahora, no te detengas en un GPT-5: tendrías que migrar otra vez en abril.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "gpt-realtime-2 y gpt-live-1 se apagan en junio",
+      "modelo": "gpt-realtime-2 y gpt-live-1",
+      "empresa": "OpenAI",
+      "area": "Voz y música",
+      "tipo_cambio": "Se apaga",
+      "fecha": "2026-12-01",
+      "fecha_efectiva": "2027-06-01",
+      "fecha_futura": "2027-06-01",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-realtime-2.1 y gpt-live-1.1",
+      "que_paso": "OpenAI anunció el 1 de diciembre el retiro de estas dos versiones de voz, con seis meses de plazo.",
+      "por_que_importa": "Si estás migrando desde gpt-realtime por el cierre de enero, salta directo a la versión 2.1.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "ChatGPT y Codex retiran GPT-5.6 Sol y Terra",
+      "modelo": "GPT-5.6 Sol y GPT-5.6 Terra",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-12-23",
+      "fecha_efectiva": "2026-12-23",
+      "certeza": "Confirmado",
+      "reemplazo": "GPT-6.2 Sol y GPT-6.1 Terra. GPT-5.6 Luna sigue en Work y Codex",
+      "que_paso": "OpenAI puso el 23 de diciembre como fecha para sacarlos: Sol sale de Chat, y Sol y Terra, de Work y Codex. En Codex, las conversaciones pasan solas a los reemplazos. Para la API no hay fecha de cierre. Algunas cuentas de seguridad y de Emiratos los conservan.",
+      "por_que_importa": "Si tu equipo los tenía elegidos en Codex, revisa qué modelo quedó puesto y cuánto gasta. Para usar GPT-6.3 Astra desde la consola necesitas Codex CLI 0.177.1 o más nuevo.",
+      "fuente": "https://www.notebookcheck.net/ChatGPT-retires-GPT-5-6-Sol-today-What-to-save-before-it-goes.1486925.0.html",
+      "mas_fuentes": "https://i10x.ai/news/chatgpt-merges-chat-work-plus-retires-gpt-5-6-sol-terra",
+      "nota_fuente": "Prensa que cita las notas de OpenAI. Esa página no se puede leer de forma automática.",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27",
+      "que_es": "Función o servicio"
+    },
+    {
+      "titular": "Gemini 4 Argon ya no se ofrece: Google manda sus llamadas a Carbon",
+      "modelo": "Gemini 4 Argon",
+      "empresa": "Google",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-12-01",
+      "fecha_efectiva": "2026-12-15",
+      "certeza": "Confirmado",
+      "reemplazo": "gemini-4-carbon (automático) o gemini-4-neon, más barato",
+      "que_paso": "Google retiró Argon nueve semanas después de lanzarlo. Desde el 15 de diciembre no aparece en AI Studio y las llamadas a gemini-4-argon van solas a Gemini 4 Carbon, al mismo precio por token. Los proyectos nuevos ya no pueden usarlo.",
+      "por_que_importa": "Tu código sigue andando, pero con otro modelo que piensa más: el gasto por consulta puede subir. Si buscas ahorrar, pide Neon con su nombre.",
+      "fuente": "https://aistudio.google.com/docs/deprecations",
+      "mas_fuentes": "https://www.usagepricing.com/blueprint/activity/google-gemini-2026-12-01-gemini-4-argon-deprecation",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "OpenAI cerró el ajuste fino por cuenta propia",
+      "modelo": "Ajuste fino (fine-tuning) en la API",
+      "empresa": "OpenAI",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-05-07",
+      "fecha_efectiva": "2026-12-15",
+      "certeza": "Confirmado",
+      "reemplazo": "Usar los modelos ya ajustados mientras existan",
+      "que_paso": "El 15 de diciembre cerraron la API y la página del panel para ajustar modelos con datos propios. Los modelos que ya existían siguen respondiendo hasta que se apague el modelo en que se basan. El historial de trabajos ya no se puede ver.",
+      "por_que_importa": "Si tu producto depende de afinar modelos, necesitas otra vía: un modelo de pesos abiertos o un servicio que todavía lo permita.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Función o servicio"
+    },
+    {
+      "titular": "GPT-5, o3 y sus versiones dejaron la API",
+      "modelo": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 y o3-pro",
+      "empresa": "OpenAI",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-06-11",
+      "fecha_efectiva": "2026-12-11",
+      "certeza": "Confirmado",
+      "reemplazo": "gpt-6.2-sol, gpt-6.1-terra o gpt-6-luna, según el tamaño",
+      "que_paso": "OpenAI apagó la primera generación de GPT-5 y los modelos o3 el mismo día en que lanzó GPT-6.3 Astra. Había avisado seis meses antes.",
+      "por_que_importa": "Si algo dejó de responder desde el 11 de diciembre, esta es una causa probable. Revisa también las integraciones de terceros que tenían un modelo fijo.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Los créditos prepagados de Claude ahora vencen a los 12 meses",
+      "modelo": "Créditos de uso de Claude",
+      "empresa": "Anthropic",
+      "area": "Negocio",
+      "tipo_cambio": "Cambia de precio o de límite",
+      "fecha": "2026-11-06",
+      "fecha_efectiva": "2026-12-07",
+      "certeza": "Confirmado",
+      "reemplazo": "No aplica",
+      "que_paso": "Los créditos comprados desde el 7 de diciembre vencen un año después, también los de la recarga automática. Los anteriores no vencen. En Japón el plazo es de seis meses; en Canadá y Taiwán no hay vencimiento.",
+      "por_que_importa": "No conviene comprar de una vez un saldo grande que no vas a gastar en el año.",
+      "fuente": "https://www.anthropic.com/legal/consumer-credit-terms",
+      "revisado": "2026-12-27",
+      "que_es": "Precio o límite"
+    },
+    {
+      "titular": "Gemini 2.5 Pro y Flash ya no responden: otros modelos contestan por ellos",
+      "modelo": "Gemini 2.5 Pro y Gemini 2.5 Flash",
+      "empresa": "Google",
+      "area": "Texto y razonamiento",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-11-02",
+      "fecha_efectiva": "2026-12-01",
+      "certeza": "Confirmado",
+      "reemplazo": "gemini-3.8-flash para Pro y gemini-3.5-flash-lite para Flash, automáticos",
+      "que_paso": "Google lo avisó el 2 de noviembre. Desde el 1 de diciembre, las llamadas a gemini-2.5-pro van solas a Gemini 3.8 Flash, y las de gemini-2.5-flash, a Gemini 3.5 Flash-Lite, con el precio del modelo nuevo. Gemini 2.5 Flash-Lite sigue disponible.",
+      "por_que_importa": "Tu código no falla, pero responde otro modelo: prueba de nuevo tus casos importantes. Si usabas 2.5 Pro, el precio que pagas en diciembre se duplica el 1 de enero.",
+      "fuente": "https://aistudio.google.com/docs/deprecations",
+      "mas_fuentes": "https://www.usagepricing.com/blueprint/activity/google-gemini-2026-11-02-gemini-25-pro-flash-deprecation",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "Claude Sonnet 4.5 se retiró el 30 de noviembre",
+      "modelo": "Claude Sonnet 4.5",
+      "empresa": "Anthropic",
+      "area": "Código y agentes",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-09-30",
+      "fecha_efectiva": "2026-11-30",
+      "certeza": "Confirmado",
+      "reemplazo": "claude-sonnet-5-6",
+      "que_paso": "Ya no funciona en las plataformas que opera Anthropic. En Amazon Bedrock sigue disponible como modelo en retiro.",
+      "por_que_importa": "Si lo usas por Bedrock tienes un tiempo extra, pero sin una fecha clara. Pasa a Sonnet 5.6, que revisa mejor su trabajo y cuesta US$ 2 y 10 por millón de tokens.",
+      "fuente": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "mas_fuentes": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "revisado": "2026-12-27",
+      "que_es": "Modelo"
+    },
+    {
+      "titular": "OpenAI cerró Agent Builder, Evals y las instrucciones guardadas",
+      "modelo": "Agent Builder, Evals y /v1/prompts",
+      "empresa": "OpenAI",
+      "area": "Código y agentes",
+      "tipo_cambio": "Ya se apagó",
+      "fecha": "2026-06-03",
+      "fecha_efectiva": "2026-11-30",
+      "certeza": "Confirmado",
+      "reemplazo": "Agents SDK o Workspace Agents; Promptfoo para evaluar; instrucciones dentro del código",
+      "que_paso": "OpenAI apagó el 30 de noviembre varias herramientas de su panel: el armador visual de agentes, las evaluaciones con sus conjuntos de datos y el guardado de instrucciones reutilizables.",
+      "por_que_importa": "Si guardabas ahí tus evaluaciones, llévalas a tu propio repositorio. Es un recordatorio de no dejar las pruebas de calidad solo en el panel de un proveedor.",
+      "fuente": "https://developers.openai.com/api/docs/deprecations",
+      "revisado": "2026-12-27",
+      "que_es": "Función o servicio"
+    }
+  ],
+  "ordenado": "Lo más próximo primero"
+}

@@ -1,0 +1,195 @@
+{
+  "_instrucciones": [
+    "1) Copia este archivo dentro de data/topics/ con un nombre corto (ej. data/topics/robots.json).",
+    "2) Cambia id, titulo y descripcion, y reemplaza los registros de «datos». Los de aquí son solo el formato: no los publiques.",
+    "3) npm run dev para verlo; npm run build para exportarlo. No hay que tocar código.",
+    "Solo «datos» es obligatorio. Si borras campos, filtros, kpis o visuales, la página los arma sola.",
+    "Tipos de columna: texto, categoria, estado (con «tonos» ok/warn/bad/neutral; una sola por tema), numero, fecha (AAAA-MM-DD), url (la fuente), urls (varias, con «separador»), enlace (una descarga o una licencia), registro (apunta a otro: «tema.id»).",
+    "\"opcional\": true en una columna: puede faltar sin que se muestre «Sin dato».",
+    "Filtros: «global» conecta la columna con los de arriba (empresa, area, fecha, certeza). Sin «global» queda como filtro del tema.",
+    "Cifras (kpis): regla count, sum, unique, max o min. «donde» cuenta solo algunos registros, ej. {\"certeza\": \"Confirmado\"} o {\"fecha\": {\"desde\": \"hoy\"}}.",
+    "Gráficos (visuales): bar, horizontal-bar, donut, timeline, table, cards. «span» = ancho de 1 a 12 (12 = toda la fila).",
+    "Certeza: «Confirmado», «Lo dice la empresa» o «Lo dicen sus autores». Lo que no está confirmado va solo en data/topics/filtraciones.json.",
+    "Si un registro cambia: pon «fecha_actualizado» y «cambios» con el antes y el ahora de cada columna. No borres nada.",
+    "Las claves que empiezan con _ (como esta) se ignoran."
+  ],
+  "id": "ejemplo",
+  "titulo": "Tema de ejemplo",
+  "categoria": "Empresas",
+  "icono": "engranaje",
+  "orden": 39,
+  "descripcion": "Una línea que dice qué hay en este tema.",
+  "actualizado": "2026-12-27",
+  "campos": {
+    "titular": {
+      "etiqueta": "Qué pasó en una línea",
+      "tipo": "texto"
+    },
+    "empresa": {
+      "etiqueta": "Empresa",
+      "tipo": "categoria",
+      "separador": "|"
+    },
+    "area": {
+      "etiqueta": "Área",
+      "tipo": "categoria"
+    },
+    "fecha": {
+      "etiqueta": "Fecha",
+      "tipo": "fecha"
+    },
+    "certeza": {
+      "etiqueta": "Certeza",
+      "tipo": "estado",
+      "tonos": {
+        "Confirmado": "ok",
+        "Lo dice la empresa": "neutral",
+        "Lo dicen sus autores": "neutral"
+      }
+    },
+    "que_paso": {
+      "etiqueta": "Qué pasó",
+      "tipo": "texto"
+    },
+    "por_que_importa": {
+      "etiqueta": "Por qué te importa",
+      "tipo": "texto",
+      "destacado": true
+    },
+    "que_viene": {
+      "etiqueta": "Qué viene",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "fecha_futura": {
+      "etiqueta": "Próxima fecha",
+      "tipo": "fecha",
+      "opcional": true
+    },
+    "hito": {
+      "etiqueta": "Qué pasa ese día",
+      "tipo": "texto",
+      "derivado": true
+    },
+    "fuente": {
+      "etiqueta": "Fuente",
+      "tipo": "url"
+    },
+    "mas_fuentes": {
+      "etiqueta": "Más fuentes",
+      "tipo": "urls",
+      "separador": "|",
+      "opcional": true
+    },
+    "nota_fuente": {
+      "etiqueta": "Sobre la fuente",
+      "tipo": "texto",
+      "opcional": true
+    },
+    "revisado": {
+      "etiqueta": "Fuente revisada",
+      "tipo": "fecha"
+    }
+  },
+  "filtros": [
+    {
+      "campo": "empresa",
+      "global": "empresa"
+    },
+    {
+      "campo": "area",
+      "global": "area"
+    },
+    {
+      "campo": "fecha",
+      "global": "fecha"
+    },
+    {
+      "campo": "certeza",
+      "global": "certeza"
+    }
+  ],
+  "kpis": [
+    {
+      "titulo": "noticias",
+      "regla": "count"
+    },
+    {
+      "titulo": "confirmadas",
+      "regla": "count",
+      "donde": {
+        "certeza": "Confirmado"
+      }
+    },
+    {
+      "titulo": "la más nueva",
+      "regla": "max",
+      "campo": "fecha",
+      "formato": "fecha"
+    }
+  ],
+  "visuales": [
+    {
+      "tipo": "horizontal-bar",
+      "titulo": "De qué empresa",
+      "campo": "empresa",
+      "span": 6
+    },
+    {
+      "tipo": "donut",
+      "titulo": "Qué tan confirmado está",
+      "campo": "certeza",
+      "span": 6
+    },
+    {
+      "tipo": "timeline",
+      "titulo": "Cuándo pasó",
+      "fecha": "fecha",
+      "color": "certeza",
+      "span": 12
+    },
+    {
+      "tipo": "table",
+      "titulo": "Todas las noticias",
+      "span": 12,
+      "columnas": [
+        "titular",
+        "empresa",
+        "area",
+        "fecha",
+        "certeza",
+        "por_que_importa"
+      ]
+    }
+  ],
+  "datos": [
+    {
+      "titular": "Quién hizo qué, en menos de 90 caracteres",
+      "empresa": "Nombre oficial",
+      "area": "Código y agentes",
+      "fecha": "2026-12-20",
+      "certeza": "Confirmado",
+      "que_paso": "El hecho, con cifras y condiciones. Máximo 60 palabras.",
+      "por_que_importa": "Qué decisión, costo o riesgo cambia para un profesional. Máximo 40 palabras.",
+      "que_viene": "Próximo paso conocido, o null",
+      "fecha_futura": "2027-02-01",
+      "hito": "Qué pasa en la próxima fecha, para el calendario",
+      "fuente": "https://ejemplo.com/fuente-primaria",
+      "mas_fuentes": "https://ejemplo.com/prensa-1  |  https://ejemplo.com/prensa-2",
+      "revisado": "2026-12-27",
+      "nuevo": true,
+      "fecha_detectado": "2026-12-27"
+    },
+    {
+      "titular": "Otro registro, con dos empresas y sin próximo paso",
+      "empresa": "Empresa Uno | Empresa Dos",
+      "area": "Negocio",
+      "fecha": "2026-12-15",
+      "certeza": "Lo dice la empresa",
+      "que_paso": "Lo que afirma el interesado se dice como tal: «según la empresa».",
+      "por_que_importa": "Si dos fuentes se contradicen, muestra las dos y di cuál es más sólida.",
+      "fuente": "https://ejemplo.com/otra-fuente",
+      "revisado": "2026-12-27"
+    }
+  ]
+}

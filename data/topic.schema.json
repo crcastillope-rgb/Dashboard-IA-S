@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ia-al-dia.local/topic.schema.json",
+  "title": "Tema del dashboard",
+  "description": "Un archivo de data/topics/. Solo «datos» es obligatorio (o «deriva», si muestra registros de otro tema): lo demás, si falta, la página lo infiere.",
+  "type": "object",
+  "anyOf": [{ "required": ["datos"] }, { "required": ["deriva"] }],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]+$", "description": "Identificador corto; si falta se usa el nombre del archivo." },
+    "titulo": { "type": "string", "minLength": 1 },
+    "categoria": { "type": "string", "description": "Grupo del menú. Lo que está en «Sin confirmar» se muestra con línea discontinua y no suma con lo demás." },
+    "icono": {
+      "type": "string",
+      "enum": ["cerebro", "trofeo", "candado", "rama", "microscopio", "chip", "cohete", "matraz", "servidor", "oreja", "apagado", "escudo", "balanza", "calendario", "capa", "capas", "edificio", "engranaje", "alerta", "numero", "agente", "web"]
+    },
+    "orden": { "type": "number", "description": "Posición en el menú (menor = más arriba)." },
+    "ordenado": { "type": "string", "description": "Cómo vienen ordenados los registros, en palabras. Si falta, se deduce de la fecha." },
+    "sugerido": { "type": "boolean", "description": "true = muestra la palabra «Sugerido» junto al título." },
+    "descripcion": { "type": "string" },
+    "actualizado": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "panel": {
+      "type": "object",
+      "description": "Opcional. Pone al día a quien llega sin contexto. Cada afirmación sale de un registro del tema.",
+      "required": ["hoy", "disputa", "importa"],
+      "properties": {
+        "hoy": { "type": "string", "minLength": 1, "description": "Dónde estamos." },
+        "disputa": { "type": "string", "minLength": 1, "description": "Qué está en disputa." },
+        "importa": { "type": "string", "minLength": 1, "description": "Por qué te importa." }
+      },
+      "additionalProperties": false
+    },
+    "deriva": {
+      "type": "object",
+      "description": "El tema no tiene datos propios: muestra los registros de otro que cumplen una condición.",
+      "required": ["de"],
+      "properties": { "de": { "type": "string" }, "donde": { "type": "object" } },
+      "additionalProperties": false
+    },
+    "recoge": {
+      "type": "object",
+      "description": "Suma a sus registros los de otros temas que traen esta columna de fecha. «tipo» dice cómo se llama lo que viene de cada tema («*» = los demás).",
+      "required": ["campo"],
+      "properties": { "campo": { "type": "string" }, "tipo": { "type": "object", "additionalProperties": { "type": "string" } } },
+      "additionalProperties": false
+    },
+    "campos": {
+      "type": "object",
+      "description": "Nombre visible y tipo de cada columna.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "etiqueta": { "type": "string" },
+          "tipo": { "enum": ["texto", "categoria", "estado", "numero", "fecha", "url", "urls", "enlace", "registro"], "description": "«url» y «urls» son fuentes. «enlace» es otra dirección (una descarga, una licencia). «registro» apunta a otro registro: «tema.id»." },
+          "tonos": { "type": "object", "additionalProperties": { "enum": ["ok", "warn", "bad", "neutral"] } },
+          "nombres": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Cómo se lee cada valor fuera de su columna: «Sí» → «Uso comercial libre»." },
+          "separador": { "type": "string", "minLength": 1 },
+          "unidad": { "type": "string", "description": "Va después del número. Si parte con «US$», va antes." },
+          "unidadEn": { "type": "string", "description": "Columna que trae la unidad de cada registro." },
+          "derivado": { "type": "boolean", "description": "Columna de apoyo (ordena o agrupa): no se muestra en la ficha." },
+          "opcional": { "type": "boolean", "description": "Puede faltar sin que se muestre «Sin dato»." },
+          "salvo": { "type": "string", "description": "Si esa otra columna trae texto, no se muestra «Sin dato»." },
+          "destacado": { "type": "boolean", "description": "true = se muestra en amarillo, como «Por qué te importa». Si falta, se reconoce por la etiqueta." },
+          "lampara": { "type": "boolean", "description": "true = lleva la lámpara, sin fondo amarillo: lo que significaría una filtración." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "filtros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["campo"],
+        "properties": {
+          "campo": { "type": "string" },
+          "global": { "enum": ["empresa", "area", "fecha", "certeza"] },
+          "etiqueta": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["titulo"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "regla": { "enum": ["count", "sum", "unique", "max", "min"] },
+          "campo": { "type": "string" },
+          "donde": { "type": "object" },
+          "tono": { "enum": ["ok", "warn", "bad", "neutral"] },
+          "formato": { "enum": ["numero", "fecha"] },
+          "unidad": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "visuales": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo"],
+        "properties": {
+          "id": { "type": "string" },
+          "tipo": { "enum": ["bar", "horizontal-bar", "donut", "timeline", "table", "cards"] },
+          "titulo": { "type": "string" },
+          "span": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "campo": { "type": "string" },
+          "medida": { "type": "string", "pattern": "^(count|sum:[A-Za-z0-9_]+)$" },
+          "max": { "type": "integer", "minimum": 2 },
+          "fecha": { "type": "string" },
+          "etiqueta": { "type": "string" },
+          "color": { "type": "string" },
+          "columnas": { "type": "array", "items": { "type": "string" } },
+          "tarjeta": {
+            "type": "object",
+            "properties": {
+              "titulo": { "type": "string" },
+              "subtitulo": { "type": "string" },
+              "valor": { "type": "string" },
+              "badge": { "type": "string" },
+              "lineas": { "type": "array", "items": { "type": "string" } },
+              "enlaces": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "datos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nuevo": { "type": "boolean" },
+          "fecha_detectado": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "fecha_actualizado": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "cambios": {
+            "type": "object",
+            "description": "El antes y el después de un registro que cambió.",
+            "required": ["fecha", "campos"],
+            "properties": {
+              "fecha": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "fuente": { "type": "string" },
+              "nota": { "type": ["string", "null"] },
+              "campos": { "type": "object", "additionalProperties": { "type": "object", "required": ["antes", "ahora"] } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "patternProperties": {
+    "^_": {}
+  },
+  "additionalProperties": false
+}
