@@ -126,6 +126,7 @@
   "kpis": [
     {
       "titulo": "pendientes",
+      "uno": "pendiente",
       "regla": "count",
       "donde": {
         "resultado": "Pendiente"
@@ -133,6 +134,7 @@
     },
     {
       "titulo": "se confirmaron",
+      "uno": "se confirmó",
       "regla": "count",
       "donde": {
         "resultado": "Se confirmó"
@@ -140,6 +142,7 @@
     },
     {
       "titulo": "no se cumplieron",
+      "uno": "no se cumplió",
       "regla": "count",
       "donde": {
         "resultado": "No se cumplió"

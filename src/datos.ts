@@ -3,12 +3,13 @@ import type { CatalogoFuentes, DefRanking, Entidad, FichaEmpresa, Registro } fro
 import { cargarTemas } from './nucleo/cargar.ts';
 import { buscarFila, propias } from './nucleo/tema.ts';
 import { crearIndice } from './nucleo/entidades.ts';
+import { hoyIso } from './nucleo/util.ts';
 import crudoEntidades from '../data/entidades.json';
 import crudoFichas from '../data/fichas.json';
 import crudoFuentes from '../data/fuentes.json';
 import crudoRankings from '../data/rankings.json';
 
-export const { temas, avisos } = cargarTemas(import.meta.glob('../data/topics/*.json', { eager: true, import: 'default' }));
+export const { temas, avisos } = cargarTemas(import.meta.glob('../data/topics/*.json', { eager: true, import: 'default' }), hoyIso());
 /** Lo confirmado y lo filtrado se cuentan siempre por separado. */
 export const confirmados = temas.filter((t) => !t.sinConfirmar);
 export const sinConfirmar = temas.filter((t) => t.sinConfirmar);

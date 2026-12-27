@@ -66,6 +66,7 @@
   "kpis": [
     {
       "titulo": "modelos para descargar",
+      "uno": "modelo para descargar",
       "regla": "count"
     },
     {

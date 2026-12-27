@@ -102,6 +102,7 @@
   "kpis": [
     {
       "titulo": "noticias",
+      "uno": "noticia",
       "regla": "count"
     },
     {

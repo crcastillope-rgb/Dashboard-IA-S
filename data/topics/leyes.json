@@ -29,6 +29,12 @@
         "Aprobada pero aún no rige": "warn",
         "En discusión": "neutral",
         "En juicio": "bad"
+      },
+      "vence": {
+        "fecha": "rige_desde",
+        "de": "Aprobada pero aún no rige",
+        "a": "Vigente",
+        "mismo_dia": true
       }
     },
     "rige_desde": {
@@ -63,7 +69,7 @@
       "opcional": true
     },
     "fecha_futura": {
-      "etiqueta": "Próxima fecha",
+      "etiqueta": "Fecha clave",
       "tipo": "fecha",
       "opcional": true
     },
@@ -119,6 +125,7 @@
   "kpis": [
     {
       "titulo": "ya rigen",
+      "uno": "ya rige",
       "regla": "count",
       "donde": {
         "etapa": "Vigente"
@@ -126,6 +133,7 @@
     },
     {
       "titulo": "aprobadas, por regir",
+      "uno": "aprobada, por regir",
       "regla": "count",
       "donde": {
         "etapa": "Aprobada pero aún no rige"

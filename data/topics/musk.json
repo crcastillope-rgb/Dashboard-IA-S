@@ -45,7 +45,12 @@
     "cumplio": {
       "etiqueta": "¿Se cumplió?",
       "tipo": "categoria",
-      "opcional": true
+      "opcional": true,
+      "vence": {
+        "fecha": "prometido_para",
+        "de": "Todavía no vence",
+        "a": "Venció, falta revisarla"
+      }
     },
     "que_paso": {
       "etiqueta": "Qué pasó",
@@ -62,7 +67,7 @@
       "opcional": true
     },
     "fecha_futura": {
-      "etiqueta": "Próxima fecha",
+      "etiqueta": "Fecha clave",
       "tipo": "fecha",
       "opcional": true
     },
@@ -123,10 +128,12 @@
   "kpis": [
     {
       "titulo": "noticias",
+      "uno": "noticia",
       "regla": "count"
     },
     {
       "titulo": "promesas no cumplidas",
+      "uno": "promesa no cumplida",
       "regla": "count",
       "donde": {
         "cumplio": "No"
@@ -134,6 +141,7 @@
     },
     {
       "titulo": "promesas que no vencen",
+      "uno": "promesa que no vence",
       "regla": "count",
       "donde": {
         "cumplio": "Todavía no vence"

@@ -62,7 +62,7 @@
       "opcional": true
     },
     "fecha_futura": {
-      "etiqueta": "Próxima fecha",
+      "etiqueta": "Fecha clave",
       "tipo": "fecha",
       "opcional": true
     },
@@ -112,10 +112,12 @@
   "kpis": [
     {
       "titulo": "noticias",
+      "uno": "noticia",
       "regla": "count"
     },
     {
       "titulo": "confirmadas",
+      "uno": "confirmada",
       "regla": "count",
       "donde": {
         "certeza": "Confirmado"

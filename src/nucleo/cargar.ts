@@ -4,13 +4,16 @@
 //   "recoge": { "campo": "fecha_futura", "tipo": { "leyes": "Ley o juicio" } }   junta las fechas de todos (Lo que viene)
 import type { Campo, DefKpi, Fila, Registro, Tema, Valor } from './tipos.ts';
 import { filtrarDonde } from './kpis.ts';
-import { anotarOrigen, esObjeto, nombreFila, normalizarTema } from './tema.ts';
+import { anotarOrigen, esObjeto, nombreFila, normalizarTema, ponerAlDia } from './tema.ts';
 import { fechaValida } from './util.ts';
 
 type Crudo = Record<string, unknown>;
 
-/** Lee los módulos JSON que entrega import.meta.glob (o los que lee un script). */
-export function cargarTemas(modulos: Record<string, unknown>): { temas: Tema[]; avisos: string[] } {
+/**
+ * Lee los módulos JSON que entrega import.meta.glob (o los que lee un script).
+ * Con «hoy», lo que tenía fecha y ya pasó cambia de estado; sin él, los datos quedan tal como están escritos.
+ */
+export function cargarTemas(modulos: Record<string, unknown>, hoy?: string): { temas: Tema[]; avisos: string[] } {
   const temas: Tema[] = [];
   const avisos: string[] = [];
   const agregar = (t: Tema, archivo: string) => {
@@ -26,7 +29,9 @@ export function cargarTemas(modulos: Record<string, unknown>): { temas: Tema[]; 
       continue;
     }
     try {
-      agregar(normalizarTema(crudo, archivo, avisos), archivo);
+      const t = normalizarTema(crudo, archivo, avisos);
+      if (hoy) ponerAlDia(t, hoy);
+      agregar(t, archivo);
     } catch (e) {
       avisos.push(`${archivo}.json no se pudo leer: ${(e as Error).message}`);
     }

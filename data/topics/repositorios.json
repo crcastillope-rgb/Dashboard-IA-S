@@ -124,6 +124,7 @@
   "kpis": [
     {
       "titulo": "proyectos",
+      "uno": "proyecto",
       "regla": "count"
     },
     {

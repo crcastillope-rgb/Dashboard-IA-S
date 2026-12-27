@@ -100,10 +100,12 @@
   "kpis": [
     {
       "titulo": "noticias",
+      "uno": "noticia",
       "regla": "count"
     },
     {
       "titulo": "confirmadas",
+      "uno": "confirmada",
       "regla": "count",
       "donde": {
         "certeza": "Confirmado"

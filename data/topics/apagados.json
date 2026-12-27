@@ -32,6 +32,11 @@
         "Se apaga": "bad",
         "Cambia de precio o de límite": "warn",
         "Ya se apagó": "neutral"
+      },
+      "vence": {
+        "fecha": "fecha_efectiva",
+        "de": "Se apaga",
+        "a": "Ya se apagó"
       }
     },
     "que_es": {
@@ -64,7 +69,7 @@
       "destacado": true
     },
     "fecha_futura": {
-      "etiqueta": "Próxima fecha",
+      "etiqueta": "Fecha clave",
       "tipo": "fecha",
       "derivado": true,
       "opcional": true
@@ -113,6 +118,7 @@
   "kpis": [
     {
       "titulo": "se apagan",
+      "uno": "se apaga",
       "regla": "count",
       "donde": {
         "tipo_cambio": "Se apaga"
@@ -120,6 +126,7 @@
     },
     {
       "titulo": "cambian de precio o de límite",
+      "uno": "cambia de precio o de límite",
       "regla": "count",
       "donde": {
         "tipo_cambio": "Cambia de precio o de límite"
@@ -127,6 +134,7 @@
     },
     {
       "titulo": "ya se apagaron",
+      "uno": "ya se apagó",
       "regla": "count",
       "donde": {
         "tipo_cambio": "Ya se apagó"
@@ -382,7 +390,8 @@
       "fuente": "https://aistudio.google.com/docs/deprecations",
       "mas_fuentes": "https://ai.google.dev/gemini-api/docs/deprecations",
       "revisado": "2026-12-27",
-      "que_es": "Modelo"
+      "que_es": "Modelo",
+      "fecha_tentativa": true
     },
     {
       "titular": "GPT-5.1, GPT-5.3-Codex y GPT-5.4 nano se apagan en abril",

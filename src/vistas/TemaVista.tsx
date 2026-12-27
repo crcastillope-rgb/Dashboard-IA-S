@@ -45,7 +45,7 @@ function Cifras({ t, filas }: { t: Tema; filas: Fila[] }) {
               {r.texto}
               {k.unidad || (k.campo && k.regla !== 'unique' && t.campos[k.campo]?.unidad) ? <small> {k.unidad || t.campos[k.campo!]!.unidad}</small> : null}
             </b>
-            <span>{k.titulo}</span>
+            <span>{r.valor === 1 && k.uno ? k.uno : k.titulo}</span>
             {r.sub && !cuenta && <span class="tenue">{r.sub}</span>}
           </>
         );

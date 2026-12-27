@@ -63,7 +63,7 @@
       "opcional": true
     },
     "fecha_futura": {
-      "etiqueta": "Próxima fecha",
+      "etiqueta": "Fecha clave",
       "tipo": "fecha",
       "opcional": true
     },
@@ -116,6 +116,7 @@
   "kpis": [
     {
       "titulo": "críticas",
+      "uno": "crítica",
       "regla": "count",
       "donde": {
         "gravedad": "Crítica"
@@ -123,6 +124,7 @@
     },
     {
       "titulo": "altas",
+      "uno": "alta",
       "regla": "count",
       "donde": {
         "gravedad": "Alta"
@@ -130,6 +132,7 @@
     },
     {
       "titulo": "corregidas",
+      "uno": "corregida",
       "regla": "count",
       "donde": {
         "gravedad": "Corregida"

@@ -43,6 +43,17 @@ export interface Campo {
   tonos?: Record<string, Tono>;
   /** Cómo se lee cada valor fuera de su columna: «Sí» no dice nada solo; «Uso comercial libre», sí. */
   nombres?: Record<string, string>;
+  /** El valor que cambia solo cuando llega la fecha de otra columna: «Se apaga» pasa a «Ya se apagó». */
+  vence?: Vence;
+}
+
+export interface Vence {
+  /** Columna con la fecha. */
+  fecha: string;
+  de: string;
+  a: string;
+  /** Cambia el mismo día (una ley que empieza a regir) y no al día siguiente (un modelo que se apaga). */
+  mismo_dia?: boolean;
 }
 
 export interface Filtro {
@@ -55,6 +66,8 @@ export type Condicion = Valor | Valor[] | { no?: Valor; existe?: boolean; desde?
 
 export interface DefKpi {
   titulo: string;
+  /** Cómo se llama cuando hay uno solo: «noticias» → «noticia». */
+  uno?: string;
   regla?: Regla;
   campo?: string;
   donde?: Record<string, Condicion>;

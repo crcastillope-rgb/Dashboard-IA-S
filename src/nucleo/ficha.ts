@@ -1,7 +1,7 @@
 // Qué se muestra de un registro y en qué orden: datos cortos, textos, por qué te importa y de dónde salió.
 import type { Campo, Fila, Tema, Valor } from './tipos.ts';
-import { campoEstado, esImporta, INTERNOS, nombreFila, SIN_DATO } from './tema.ts';
-import { fechaValida, fmtFecha, fmtNum, fmtPrecio, norm, vacio } from './util.ts';
+import { cambioSolo, campoEstado, esImporta, INTERNOS, nombreFila, SIN_DATO } from './tema.ts';
+import { fechaValida, fmtFecha, fmtFechaLarga, fmtNum, fmtPrecio, norm, vacio } from './util.ts';
 import { camposFuente } from './fuentes.ts';
 import { urlSegura } from './texto.ts';
 
@@ -98,6 +98,9 @@ export function textoPrincipal(p: PartesFicha): Dato | null {
   return p.largos[0] || p.cortos.filter((d) => !d.falta).sort((a, b) => b.texto.length - a.texto.length)[0] || null;
 }
 
+/** Lo que dice la ficha cuando el registro cambió solo al llegar su fecha. */
+export const avisoVencido = (dia: string): string => `El ${fmtFechaLarga(dia)} se cumplió la fecha anunciada y este registro cambió solo. Falta confirmarlo en la fuente.`;
+
 /** Resumen en texto simple para pegar en un correo o en un chat. Lo que no está confirmado lo dice primero. */
 export function resumen(t: Tema, f: Fila, urls: string[]): string {
   const p = partesFicha(t, f);
@@ -106,6 +109,8 @@ export function resumen(t: Tema, f: Fila, urls: string[]): string {
   if (p.fiabilidad) lineas.push(`${t.campos[campoEstado(t)!]!.etiqueta}: ${p.fiabilidad.texto}`);
   for (const d of [...p.cortos.filter((x) => !x.falta), ...p.largos, ...p.enlaces]) lineas.push(`${d.def.etiqueta}: ${d.texto}`);
   for (const d of [...p.importa, ...p.lampara]) lineas.push('', `*${d.def.etiqueta}*`, d.texto);
+  const vencio = cambioSolo(f);
+  if (vencio) lineas.push('', avisoVencido(vencio));
   if (urls.length) lineas.push('', urls.length === 1 ? 'Fuente:' : 'Fuentes:', ...urls);
   // Los espacios que no se cortan sirven en la página, no en un correo ni en un programa.
   return lineas.join('\n').replace(/\u00a0/g, ' ');

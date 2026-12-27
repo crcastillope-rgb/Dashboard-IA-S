@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { CatalogoFuentes, DefRanking, Entidad, Visual } from '../src/nucleo/tipos.ts';
 import { aCsv, enLista, fmtDia, fmtFecha, fmtNum, fmtPrecio, norm, relativo, slug, sumarDias, urlsDe, vacio } from '../src/nucleo/util.ts';
 import { cargarTemas } from '../src/nucleo/cargar.ts';
-import { buscarFila, esImporta, idFila, normalizarTema, origen, propias, tituloNoticia, valores } from '../src/nucleo/tema.ts';
+import { cambioSolo, buscarFila, esImporta, idFila, normalizarTema, origen, propias, tituloNoticia, valores } from '../src/nucleo/tema.ts';
 import { agrupar, alternarFiltro, coincideBusqueda, elegidos, enPeriodo, filtrar, filtrosVacios, opcionesGlobales, opcionesTema } from '../src/nucleo/filtros.ts';
 import { hallazgo } from '../src/nucleo/hallazgo.ts';
 import { calcularKpi } from '../src/nucleo/kpis.ts';
@@ -402,6 +402,41 @@ describe('tiempo', () => {
     expect(s.map((t) => [t.desde, t.et, t.anio, t.ev.length])).toEqual([['2026-11-30', '30', 'nov', 1], ['2026-12-07', '7', 'dic', 1], ['2026-12-14', '14', '', 0], ['2026-12-21', '21', '', 1]]);
     expect(s.at(-1)!.actual).toBe(true);
     expect(tramosDe(ev(['2026-03-27', '2026-12-27']), '2026-12-27')[0]!.clave[0]).toBe('m');
+  });
+});
+
+describe('lo que vence', () => {
+  const crudo = {
+    'apagados.json': {
+      campos: {
+        titular: { etiqueta: 'Qué pasa', tipo: 'texto' },
+        tipo_cambio: { etiqueta: 'Tipo', tipo: 'estado', tonos: { 'Se apaga': 'bad', 'Ya se apagó': 'neutral' }, vence: { fecha: 'fecha_efectiva', de: 'Se apaga', a: 'Ya se apagó' } },
+        fecha_efectiva: { etiqueta: 'Cuándo', tipo: 'fecha' },
+      },
+      datos: [
+        { titular: 'Nube 4 se retira', tipo_cambio: 'Se apaga', fecha_efectiva: '2027-01-14' },
+        { titular: 'Nube 5 se retira, pero el día puede moverse', tipo_cambio: 'Se apaga', fecha_efectiva: '2027-01-14', fecha_tentativa: true },
+        { titular: 'Nube 6 se retira sin fecha', tipo_cambio: 'Se apaga', fecha_efectiva: null },
+      ],
+    },
+    'leyes.json': {
+      campos: { titular: { etiqueta: 'Ley', tipo: 'texto' }, etapa: { etiqueta: 'Etapa', tipo: 'estado', vence: { fecha: 'rige_desde', de: 'Aprobada pero aún no rige', a: 'Vigente', mismo_dia: true } }, rige_desde: { etiqueta: 'Rige desde', tipo: 'fecha' } },
+      datos: [{ titular: 'Ley de nubes', etapa: 'Aprobada pero aún no rige', rige_desde: '2027-01-14' }],
+    },
+  };
+  const estados = (hoy?: string) => cargarTemas(structuredClone(crudo), hoy).temas.flatMap((t) => t.filas.map((f) => f.tipo_cambio ?? f.etapa));
+  const SIN_CAMBIOS = ['Se apaga', 'Se apaga', 'Se apaga', 'Aprobada pero aún no rige'];
+  it('el estado cambia solo cuando llega la fecha', () => {
+    expect(estados('2027-01-13')).toEqual(SIN_CAMBIOS);
+    expect(estados('2027-01-14')).toEqual(['Se apaga', 'Se apaga', 'Se apaga', 'Vigente']);
+    expect(estados('2027-01-15')).toEqual(['Ya se apagó', 'Se apaga', 'Se apaga', 'Vigente']);
+  });
+  it('sin la fecha de hoy, los datos quedan como están escritos', () => expect(estados()).toEqual(SIN_CAMBIOS));
+  it('la ficha y el resumen avisan que falta confirmarlo', () => {
+    const t = cargarTemas(structuredClone(crudo), '2027-02-01').temas.find((x) => x.id === 'apagados')!;
+    expect(t.filas.map(cambioSolo)).toEqual(['2027-01-14', null, null]);
+    expect(resumen(t, t.filas[0]!, [])).toContain('El 14 de enero de 2027 se cumplió la fecha anunciada');
+    expect(resumen(t, t.filas[1]!, [])).not.toContain('se cumplió la fecha');
   });
 });
 

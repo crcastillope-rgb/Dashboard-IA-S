@@ -104,6 +104,7 @@
     },
     {
       "titulo": "puestos con pesos abiertos",
+      "uno": "puesto con pesos abiertos",
       "regla": "count",
       "donde": {
         "acceso": "Pesos abiertos"
